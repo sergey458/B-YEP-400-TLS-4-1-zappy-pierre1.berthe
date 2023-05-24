@@ -5,9 +5,7 @@
 ** main.c
 */
 
-#include "header.h"
-
-int main(void)
+int main(int ac, char **av)
 {
-    return 0;
+    return (0);
 }

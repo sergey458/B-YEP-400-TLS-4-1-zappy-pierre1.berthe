@@ -6,15 +6,36 @@
 ##
 
 ## Variable to be modified
-rm = rm -rf
+rm 		= 	rm -rf
 
-TARGET = ../zappy_gui
+TARGET 	= 	../zappy_gui
 
-CFLAGS =  -std=c++20 -Wall -Wextra -Werror
+CFLAGS 	=  	-std=c++20 -Iincludes -Wall -Wextra -Werror -luuid -ldl
 
-SRC	=	sources/main.cpp
+SRC		=	$(addprefix sources/,					\
+			main.cpp								\
+			app/commands/send.c						\
+			app/parse_command.c 					\
+			app/parse_event.c 						\
+			network/launch_client.c					\
+			network/select_flow.c					\
+			network/read_inputs.c					\
+			network/write_outputs.c					\
+			utils/concat_str.c						\
+			utils/str_to_word_array.c				\
+			utils/free_word_array.c					\
+			utils/generate_uuid.c					\
+			utils/get_file_length.c					\
+			utils/get_sockaddr.c					\
+			utils/inttos.c							\
+			utils/word_array_len.c					\
+			utils/revstr.c							\
+			utils/parse_quotes.c					\
+			utils/str_to_time.c						\
+			utils/is_int.c 							\
+			)
 
-OBJ	=	$(SRC:.cpp=.o)
+OBJ		=	$(SRC:.cpp=.o)
 
 # ---------------------------------------------
 ## Rules

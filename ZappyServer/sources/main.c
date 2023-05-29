@@ -11,24 +11,23 @@
 
 static void print_help(void)
 {
-    printf("USAGE: ./myteams_server port\n\n");
-    printf("\tport is the port number on which the server socket listens.\n");
+    printf("USAGE: ./zappy_server -p port -x width -y height" \
+        "-n name1 name2 ... -c clientsNb -f freq\n");
+    printf("\tport\tis the port number\n");
+    printf("\twidth\tis the width of the world\n");
+    printf("\theight\tis the height of the world\n");
+    printf("\tnameX\tis the name of the team X\n");
+    printf("\tclientsNb\tis the number of authorized clients per team\n");
+    printf("\tfreq\tis the reciprocal of time unit for execution of actions\n");
 }
 
 int main(int ac, char **av)
 {
-    if (ac != 2) {
-        print_help();
-        return 84;
-    }
+    int port = atoi(av[1]);
     if (strcmp(av[1], "-help") == 0) {
         print_help();
         return 0;
     }
-    if (!is_int(av[1])) {
-        printf("Port must be an integer.\n");
-        return 84;
-    }
-    launch_server(atoi(av[1]));
+    launch_server(port);
     return 0;
 }

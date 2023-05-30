@@ -8,32 +8,32 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <sstream>
 #include "client_app.hpp"
 #include "utils.hpp"
 
-cmd_t commands[] = {
-    {"/send", &send_cmd},
-    {NULL, NULL}
-};
-
-int parse_command(const char *input, data_t **user_data, data_t **server_data)
+namespace ZappyGui
 {
-    char *cmd_name = NULL;
-    char *args = NULL;
-    int status = 0;
+    std::vector<CmdHandler> commands = {
+        {"/send", &send_cmd}
+    };
 
-    cmd_name = strtok(strdup(input), " ");
-    if (!cmd_name)
-        return 0;
-    if (strlen(input) > strlen(cmd_name))
-        args = strdup(input + strlen(cmd_name) + 1);
-    for (int i = 0; commands[i].name != NULL; i++)
-        if (strcmp(cmd_name, commands[i].name) == 0) {
-            status = commands[i].func(args, user_data, server_data);
-            break;
-        }
-    free(cmd_name);
-    if (args)
-        free(args);
-    return status;
+    int parse_command(const std::string input, TransmissionDesc &user_data, TransmissionDesc &server_data)
+    {
+        std::string cmd_name = "";
+        std::string args = "";
+        std::istringstream iss(input);
+        int status = 0;
+
+        if (!std::getline(iss, cmd_name, ' '))
+            return 0;
+        if (input.size() > cmd_name.size())
+            args = input.substr(cmd_name.size() + 1, input.size() - cmd_name.size());
+        for (CmdHandler command : commands)
+            if (cmd_name == command.name) {
+                status = command.func(args, user_data, server_data);
+                break;
+            }
+        return status;
+    }
 }

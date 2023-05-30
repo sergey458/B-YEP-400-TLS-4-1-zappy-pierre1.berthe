@@ -5,23 +5,18 @@
 ** str_to_word_array
 */
 
-#include <stdlib.h>
-#include <string.h>
+#include <string>
+#include <vector>
+#include <sstream>
 
-char **str_to_word_array(char *str, char *delim)
+std::vector<std::string> str_to_word_array(std::string str, char delim)
 {
-    char **result = NULL;
-    char *token = NULL;
-    int i = 0;
+    std::vector<std::string> result;
+    std::stringstream ss(str);
+    std::string token;
 
-    result = malloc(sizeof(char *) * (strlen(str) + 1));
-    token = strtok(str, delim);
-    while (token != NULL) {
-        result[i] = malloc(sizeof(char) * (strlen(token) + 1));
-        strcpy(result[i], token);
-        token = strtok(NULL, delim);
-        i++;
+    while (std::getline(ss, token, delim)) {
+        result.push_back(token);
     }
-    result[i] = NULL;
     return result;
 }

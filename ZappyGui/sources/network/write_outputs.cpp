@@ -11,17 +11,20 @@
 #include "client_network.hpp"
 #include "utils.hpp"
 
-int write_outputs(data_t **data)
+namespace ZappyGui
 {
-    int status = 0;
+    int ClientNetwork::write_outputs(TransmissionDesc &data)
+    {
+        int status = 0;
+        char flag[] = "%s";
 
-    status = dprintf((*data)->fd, "%s", (*data)->output);
-    free((*data)->output);
-    (*data)->output = strdup("");
-    return status;
-}
+        status = dprintf(data.fd, flag, data.output);
+        data.output = "";
+        return status;
+    }
 
-void add_output(data_t **data, char *output)
-{
-    (*data)->output = concat_str((*data)->output, output);
+    void ClientNetwork::add_output(TransmissionDesc &data, std::string output)
+    {
+        data.output += output;
+    }
 }

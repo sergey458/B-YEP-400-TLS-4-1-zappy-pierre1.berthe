@@ -16,14 +16,9 @@ SRC	=	$(addprefix sources/,					\
 			network/select_flow.cpp					\
 			network/read_inputs.cpp					\
 			network/write_outputs.cpp					\
-			utils/concat_str.cpp						\
 			utils/str_to_word_array.cpp				\
-			utils/free_word_array.cpp					\
-			utils/generate_uuid.cpp					\
 			utils/get_file_length.cpp					\
 			utils/get_sockaddr.cpp					\
-			utils/inttos.cpp							\
-			utils/word_array_len.cpp					\
 			utils/revstr.cpp							\
 			utils/parse_quotes.cpp					\
 			utils/str_to_time.cpp						\

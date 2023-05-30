@@ -17,18 +17,39 @@
     #include <sys/types.h>
     #include <netinet/in.h>
     #include <arpa/inet.h>
+    #include <string>
 
-struct data_s {
-    int fd;
-    char *input;
-    char *output;
+
+namespace ZappyGui
+{
+    struct TransmissionDesc {
+        int fd;
+        std::string input;
+        std::string output;
+    };
+
+    class ClientNetwork
+    {
+        public:
+            ClientNetwork(std::string address, unsigned int port);
+            ~ClientNetwork();
+
+            void launch_client();
+            static void add_output(TransmissionDesc &data, std::string output);
+            static int write_outputs(TransmissionDesc &data);
+
+        private:
+            int select_flow();
+            int read_user_input();
+            int read_server_input();
+            std::string read_input(const int fd);
+            void listen_to_inputs();
+            void get_fd_sets(fd_set *read_fd_set, fd_set *write_fd_set);
+
+        private:
+            TransmissionDesc _userTransmission;
+            TransmissionDesc _serverTransmission;
+    };
 }
-
-int launch_client(char *address, unsigned int port);
-int select_flow(data_t **socket_data, data_t **server_data);
-int read_user_input(data_t **user_data, data_t **server_data);
-int read_server_input(data_t **user_data, data_t **server_data);
-int write_outputs(data_t **data);
-void add_output(data_t **data, char *output);
 
 #endif /* MYTEAMS_SERVER_NETWORK_H */

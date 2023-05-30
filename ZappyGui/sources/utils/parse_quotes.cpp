@@ -8,17 +8,19 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <vector>
+#include <string>
 
-static void add_word(char **result, const char *str, int *i, int n)
+static void add_word(std::vector<std::string> &result, const std::string str, int &i)
 {
-    int j = *i + 1;
+    int j = i + 1;
 
     for (; str[j] != '\"'; j++);
-    result[n] = strndup(str + *i + 1, j - *i - 1);
-    *i = j;
+    result.push_back(str.substr(i + 1, j - i - 1));
+    i = j;
 }
 
-int even_quotes(const char *str)
+int even_quotes(const std::string str)
 {
     int n = 0;
 
@@ -29,20 +31,16 @@ int even_quotes(const char *str)
     return n % 2 == 0;
 }
 
-char **parse_quotes(const char *str)
+std::vector<std::string> parse_quotes(const std::string str)
 {
-    char **result = NULL;
-    int n = 0;
+    std::vector<std::string> result;
 
     if (!even_quotes(str))
-        return NULL;
-    result = malloc(sizeof(char *) * (strlen(str) + 1));
+        return result;
     for (int i = 0; str[i] != '\0'; i++) {
         if (str[i] == '\"') {
-            add_word(result, str, &i, n);
-            n++;
+            add_word(result, str, i);
         }
     }
-    result[n] = NULL;
     return result;
 }

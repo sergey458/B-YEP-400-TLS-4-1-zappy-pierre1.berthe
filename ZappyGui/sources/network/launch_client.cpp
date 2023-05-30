@@ -13,54 +13,44 @@
 #include <unistd.h>
 #include <errno.h>
 #include <string.h>
+#include <string>
+#include <stdexcept>
 #include "client_network.hpp"
 #include "utils.hpp"
 
-static int listen_to_inputs(data_t **user_data, data_t **server_data)
+namespace ZappyGui
 {
-    while (1) {
-        if (select_flow(user_data, server_data) >= 1) {
-            break;
+    ClientNetwork::ClientNetwork(std::string address, unsigned int port)
+    {
+        int sockFd = socket(PF_INET, SOCK_STREAM, 0);
+        struct sockaddr_in my_addr = get_sockaddr(inet_addr(address.c_str()), port);
+        int connect_status = connect(sockFd, (const struct sockaddr *) &my_addr,
+        sizeof(struct sockaddr_in));
+
+        if (connect_status != 0) {
+            throw std::runtime_error("Couldn't connect to server" + std::string(strerror(errno)) + "\n");
+        }
+        _userTransmission.fd = 0;
+        _serverTransmission.fd = sockFd;
+    }
+
+    ClientNetwork::~ClientNetwork()
+    {
+        close(_userTransmission.fd);
+        close(_serverTransmission.fd);
+    }
+
+    void ClientNetwork::listen_to_inputs()
+    {
+        while (1) {
+            if (select_flow() >= 1) {
+                break;
+            }
         }
     }
-    return 0;
-}
 
-static data_t init_data(const int fd)
-{
-    data_t data = {0};
-
-    data.fd = fd;
-    data.input = "";
-    data.output = "";
-    return data;
-}
-
-static void free_data(data_t *data)
-{
-    free(data->input);
-    free(data->output);
-    free(data);
-}
-
-int launch_client(char *address, unsigned int port)
-{
-    int sock_fd = socket(PF_INET, SOCK_STREAM, 0);
-    struct sockaddr_in my_addr = get_sockaddr(inet_addr(address), port);
-    int connect_status = connect(sock_fd, (const struct sockaddr *) &my_addr,
-    sizeof(struct sockaddr_in));
-    data_t *user_data = NULL;
-    data_t *server_data = NULL;
-
-    if (connect_status != 0) {
-        fprintf(stderr, "Couldn't connect to server: %s\n", strerror(errno));
-        return 84;
+    void ClientNetwork::launch_client()
+    {
+        listen_to_inputs();
     }
-    user_data = init_data(0);
-    server_data = init_data(sock_fd);
-    listen_to_inputs(&user_data, &server_data);
-    close(sock_fd);
-    free_data(user_data);
-    free_data(server_data);
-    return 0;
 }

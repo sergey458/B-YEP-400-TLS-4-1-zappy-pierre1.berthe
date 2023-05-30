@@ -32,6 +32,7 @@ int main(int ac, char **av)
         printf("Port must be an integer.\n");
         return 84;
     }
-    launch_client(av[1], atoi(av[2]));
+    ZappyGui::ClientNetwork client(av[1], atoi(av[2]));
+    client.launch_client();
     return 0;
 }

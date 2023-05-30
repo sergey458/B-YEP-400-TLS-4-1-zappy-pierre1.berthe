@@ -8,17 +8,17 @@
 #ifndef MYTEAMS_CLIENT_APP_H
     #define MYTEAMS_CLIENT_APP_H
 
-    #include "client_network.h"
+    #include "client_network.hpp"
 
-    typedef struct cmd_s {
+    struct cmd_s {
         char *name;
         int (*func)(char *args, data_t **user_data, data_t **server_data);
-    } cmd_t;
+    }
 
-    typedef struct srv_event_s {
+    struct srv_event_s {
         char *name;
         int (*func)(char **args, data_t **user_data, data_t **server_data);
-    } srv_event_t;
+    }
 
     int parse_command(const char *input, data_t **user_data,
         data_t **server_data);

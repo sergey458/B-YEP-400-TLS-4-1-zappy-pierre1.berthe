@@ -8,24 +8,11 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include "client_app.h"
-#include "utils.h"
+#include "client_app.hpp"
+#include "utils.hpp"
 
 cmd_t commands[] = {
-    {"/help", &help},
-    {"/login", &login},
-    {"/logout", &logout},
-    {"/subscribed", &subscribed_cmd},
-    {"/messages", &messages_cmd},
-    {"/use", &use},
-    {"/user", &user},
-    {"/users", &users},
     {"/send", &send_cmd},
-    {"/info", &info},
-    {"/create", &create},
-    {"/list", &list},
-    {"/subscribe", &subscribe},
-    {"/unsubscribe", &unsubscribe},
     {NULL, NULL}
 };
 

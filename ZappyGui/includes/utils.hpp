@@ -13,8 +13,6 @@
     #include <netinet/in.h>
 
     #define UUID_LENGTH 37
-    #define __USE_XOPEN
-    #define _GNU_SOURCE
 
     char *concat_str(char *str1, const char *str2);
     struct sockaddr_in get_sockaddr(in_addr_t address, unsigned int port);

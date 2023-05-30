@@ -10,7 +10,7 @@
 #include <unistd.h>
 #include <string.h>
 #include <stdlib.h>
-#include "client_network.h"
+#include "client_network.hpp"
 
 void get_fd_sets(fd_set *read_fd_set, fd_set *write_fd_set,
     data_t *user_data, data_t *server_data)

@@ -7,7 +7,7 @@
 
 #include <uuid/uuid.h>
 #include <stdlib.h>
-#include "utils.h"
+#include "utils.hpp"
 
 char *generate_uuid(void)
 {

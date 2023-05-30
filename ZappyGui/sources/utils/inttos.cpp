@@ -8,7 +8,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
-#include "utils.h"
+#include "utils.hpp"
 
 static int my_intlen(int nbr)
 {

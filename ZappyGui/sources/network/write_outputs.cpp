@@ -8,8 +8,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include "client_network.h"
-#include "utils.h"
+#include "client_network.hpp"
+#include "utils.hpp"
 
 int write_outputs(data_t **data)
 {

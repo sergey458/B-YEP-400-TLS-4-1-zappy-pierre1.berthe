@@ -13,8 +13,8 @@
 #include <unistd.h>
 #include <errno.h>
 #include <string.h>
-#include "client_network.h"
-#include "utils.h"
+#include "client_network.hpp"
+#include "utils.hpp"
 
 static int listen_to_inputs(data_t **user_data, data_t **server_data)
 {
@@ -26,14 +26,13 @@ static int listen_to_inputs(data_t **user_data, data_t **server_data)
     return 0;
 }
 
-static data_t *init_data(const int fd)
+static data_t init_data(const int fd)
 {
-    data_t *data = NULL;
+    data_t data = {0};
 
-    data = malloc(sizeof(data_t));
-    data->fd = fd;
-    data->input = strdup("");
-    data->output = strdup("");
+    data.fd = fd;
+    data.input = "";
+    data.output = "";
     return data;
 }
 

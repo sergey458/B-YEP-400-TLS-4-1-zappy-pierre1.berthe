@@ -7,7 +7,7 @@
 
 #include <string.h>
 #include <stdio.h>
-#include "utils.h"
+#include "utils.hpp"
 #include <time.h>
 
 time_t str_to_time(char *str)

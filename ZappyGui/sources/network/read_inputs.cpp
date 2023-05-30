@@ -9,8 +9,8 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "client_app.h"
-#include "utils.h"
+#include "client_app.hpp"
+#include "utils.hpp"
 
 static char *read_input(const int fd)
 {

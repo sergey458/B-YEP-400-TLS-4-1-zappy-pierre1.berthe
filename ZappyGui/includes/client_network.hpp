@@ -18,11 +18,11 @@
     #include <netinet/in.h>
     #include <arpa/inet.h>
 
-typedef struct data_s {
+struct data_s {
     int fd;
     char *input;
     char *output;
-} data_t;
+}
 
 int launch_client(char *address, unsigned int port);
 int select_flow(data_t **socket_data, data_t **server_data);

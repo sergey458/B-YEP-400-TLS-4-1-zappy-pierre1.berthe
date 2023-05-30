@@ -6,9 +6,8 @@
 */
 
 #include <stdio.h>
-#include "logging_client.h"
-#include "client_network.h"
-#include "utils.h"
+#include "client_network.hpp"
+#include "utils.hpp"
 
 int send_cmd(__attribute__ ((unused)) char *args,
     __attribute__ ((unused)) data_t **user_data, data_t **server_data)
@@ -26,6 +25,5 @@ int send_event(char **args, __attribute__ ((unused)) data_t **user_data,
 {
     if (!args && word_array_len(args) != 2)
         return 0;
-    client_event_private_message_received(args[0], args[1]);
     return 0;
 }

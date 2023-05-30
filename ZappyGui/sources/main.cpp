@@ -6,8 +6,8 @@
 */
 
 #include <string.h>
-#include "client_network.h"
-#include "utils.h"
+#include "client_network.hpp"
+#include "utils.hpp"
 
 static void print_help(void)
 {

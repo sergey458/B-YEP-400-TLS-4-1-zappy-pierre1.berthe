@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include "server_network.h"
 #include "utils.h"
+#include "args_parsing.h"
 
 static void print_help(void)
 {
@@ -28,6 +29,8 @@ int main(int ac, char **av)
         print_help();
         return 0;
     }
-    launch_server(port);
+    struct zappy_arg zappy_arg_v = args_parser(ac, av);
+    print_zappy_arg(zappy_arg_v);
+    launch_server(zappy_arg_v.port);
     return 0;
 }

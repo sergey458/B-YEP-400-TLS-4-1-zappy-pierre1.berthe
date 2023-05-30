@@ -10,6 +10,7 @@ SRC			=	$(addprefix sources/,						\
 				main.c										\
 				app/instructions/send.c						\
 				app/parse_instruction.c 					\
+				app/args_parsing.c							\
 			   	network/launch_server.c						\
 			   	network/handle_clients.c 					\
 				network/single_client_lifecycle.c			\
@@ -50,7 +51,7 @@ TESTBIN		=	unit_test
 ## flags
 CFLAGS		=	-Wextra -Wall $(addprefix -I, $(INCLUDEPATH))
 LDFLAGS		=	$(foreach lib, $(LIBS), $(addprefix -L, $(dir $(lib)))\
-				$(addprefix -l, $(subst lib,,$(basename $(notdir $(lib)))))) -luuid -ldl
+				$(addprefix -l, $(subst lib,,$(basename $(notdir $(lib))))))  -ldl #-luuid
 DEBUGFLAGS	=	-g3
 TESTFLAGS	=	-lcriterion
 

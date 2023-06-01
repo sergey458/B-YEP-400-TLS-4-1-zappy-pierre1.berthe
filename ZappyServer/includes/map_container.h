@@ -16,7 +16,7 @@ typedef struct map_box_s {
 typedef struct globase_map_s {
     int x;
     int y;
-    map_box_t **container;
+    map_box_t **map;
 } global_map_t;
 
 

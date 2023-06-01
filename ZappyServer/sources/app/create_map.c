@@ -19,6 +19,16 @@ void alloc_map(global_map_t *my_map) {
         }
 }
 
+void free_map(global_map_t *my_map) {
+    for (int i = 0; i < my_map->height; i++) {
+        for (int j = 0; j < my_map->width; j++) {
+            free(my_map->map[i][j]);
+        }
+        free(my_map->map[i]);
+    }
+    free(my_map->map);
+}
+
 void create_map(struct zappy_arg zappy_arg_v) {
     global_map_t *my_map;
     my_map = malloc(sizeof(* global_map_t));

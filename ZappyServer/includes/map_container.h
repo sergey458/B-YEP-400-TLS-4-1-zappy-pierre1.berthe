@@ -11,7 +11,7 @@
 #include "args_parsing.h"
 
 typedef struct map_box_s {
-    
+
 } map_box_t;
 
 typedef struct globase_map_s {

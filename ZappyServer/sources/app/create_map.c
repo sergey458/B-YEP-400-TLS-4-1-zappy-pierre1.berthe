@@ -38,4 +38,3 @@ void create_map(zappy_arg_t *zappy_arg_v) {
     my_map->height = zappy_arg_v->height;
     alloc_map(my_map);
 }
-

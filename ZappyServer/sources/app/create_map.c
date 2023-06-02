@@ -9,7 +9,6 @@
 #include <stdio.h>
 #include <string.h>
 #include "../../includes/map_container.h"
-#include "../../includes/args_parsing.h"
 
 void alloc_map(global_map_t *my_map) {
     my_map->map = malloc(sizeof(* my_map->map) * my_map->height);
@@ -38,6 +37,5 @@ void create_map(zappy_arg_t *zappy_arg_v) {
     my_map->width = zappy_arg_v->width;
     my_map->height = zappy_arg_v->height;
     alloc_map(my_map);
-    free(my_map);
 }
 

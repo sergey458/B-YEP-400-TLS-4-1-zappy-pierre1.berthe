@@ -7,19 +7,20 @@
 
 #include "window.hpp"
 
-window::window(int screenWidth, int screenHeight, const char *title)
+Window::Window(int screenWidth, int screenHeight, const char *title)
 {
     this->screenWidth = screenWidth;
     this->screenHeight = screenHeight;
     this->title = title;
 }
 
-window::~window()
+Window::~Window()
 {
     CloseWindow();
 }
 
-void window::InitWindow(int screenWidth, int screenHeight, const char *title)
+void Window::init(int screenWidth, int screenHeight, const char *title)
 {
     InitWindow(screenWidth, screenHeight, title);
+    std::cout << "Window initialized" << std::endl;
 }

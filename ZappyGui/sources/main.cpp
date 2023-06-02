@@ -7,18 +7,20 @@
 
 #include "raylib.h"
 #include "window.hpp"
+#include "text.hpp"
 
 int main(void)
 {
-    window window(800, 450, "Zappy");
+    Window window(1300, 800, "Zappy");
+    Text text("Hello World");
 
-    InitWindow(window.screenWidth, window.screenHeight, window.title);
-
+    window.init(window.screenWidth, window.screenHeight, window.title);
     while (!WindowShouldClose())
     {
         BeginDrawing();
-            ClearBackground(RAYWHITE);
-            DrawText("Congrats! You created your first window!", 190, 200, 20, LIGHTGRAY);
+        ClearBackground(RAYWHITE);
+        text.write("Hello World", 10, 10, 20, RED);
+        text.write("Test", 10, 100, 20, BLUE);
         EndDrawing();
     }
 

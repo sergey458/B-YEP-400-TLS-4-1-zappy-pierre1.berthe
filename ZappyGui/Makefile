@@ -13,7 +13,8 @@ TARGET = ../zappy_gui
 CFLAGS =  -std=c++20 -Wall -Wextra -Werror -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 SRC	=	sources/main.cpp	\
-		sources/window.cpp
+		sources/window.cpp	\
+		sources/text.cpp	\
 
 OBJ	=	$(SRC:.cpp=.o)
 

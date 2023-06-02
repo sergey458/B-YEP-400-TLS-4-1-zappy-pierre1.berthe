@@ -9,18 +9,19 @@
 #define WINDOW_HPP_
 
 #include <raylib.h>
+#include <iostream>
 
-class window {
+class Window {
     public:
         int screenWidth;
         int screenHeight;
         const char *title;
-        window(int screenWidth, int screenHeight, const char *title);
-        ~window();
+        Window(int screenWidth, int screenHeight, const char *title);
+        ~Window();
+        void init(int screenWidth, int screenHeight, const char *title);
     private:
     protected:
 
-    void InitWindow(int screenWidth, int screenHeight, const char *title);
 };
 
 

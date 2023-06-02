@@ -10,11 +10,26 @@
 
 #include "args_parsing.h"
 
+#define FOOD_DENSITY 0.5
+#define LINEMATE_DENSITY 0.3
+#define DERAUMERE_DENSITY 0.15
+#define SIBUR_DENSITY 0.1
+#define MENDIANE_DENSITY 0.1
+#define PHIRAS_DENSITY 0.08
+#define THYSTAME_DENSITY 0.05
+
 typedef struct map_box_s {
-    
+    int food;
+    int linemate;
+    int deraumere;
+    int sibur;
+    int mendiane;
+    int phiras;
+    int thystame;
 } map_box_t;
 
 typedef struct globase_map_s {
+    int time; // to change (time in ms)
     int width;
     int height;
     map_box_t ***map;
@@ -22,5 +37,6 @@ typedef struct globase_map_s {
 
 void create_map(zappy_arg_t *zappy_arg_v);
 void free_map(global_map_t *my_map);
+void fill_map(global_map_t *my_map);
 
 #endif /* !MAP_CONTAINER_H_ */

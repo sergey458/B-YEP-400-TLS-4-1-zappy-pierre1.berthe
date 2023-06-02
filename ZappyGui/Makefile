@@ -15,6 +15,7 @@ CFLAGS =  -std=c++20 -Wall -Wextra -Werror -lraylib -lGL -lm -lpthread -ldl -lrt
 SRC	=	sources/main.cpp	\
 		sources/window.cpp	\
 		sources/text.cpp	\
+		sources/camera.cpp	\
 
 OBJ	=	$(SRC:.cpp=.o)
 

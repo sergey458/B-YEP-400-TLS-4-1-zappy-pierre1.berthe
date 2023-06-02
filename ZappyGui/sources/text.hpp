@@ -12,13 +12,17 @@
 #include <raylib.h>
 #include <string>
 
-class Text {
-    public:
-        Text(std::string text);
-        ~Text();
-        void write(std::string text, int x, int y, int fontSize, Color color);
-    private:
-    protected:
-};
+namespace Zappy_gui
+{
+    class Text {
+        public:
+            Text(std::string text);
+            ~Text();
+            void write(std::string text, int x, int y, int fontSize, Color color);
+        private:
+        protected:
+
+    };
+}
 
 #endif /* !TEXT_HPP_ */

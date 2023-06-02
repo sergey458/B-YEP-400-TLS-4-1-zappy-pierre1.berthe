@@ -7,15 +7,18 @@
 
 #include "text.hpp"
 
-Text::Text(std::string text)
+namespace Zappy_gui
 {
-}
+    Text::Text(std::string text)
+    {
+    }
 
-Text::~Text()
-{
-}
+    Text::~Text()
+    {
+    }
 
-void Text::write(std::string text, int x, int y, int fontSize, Color color)
-{
-    DrawText(text.c_str(), x, y, fontSize, color);
+    void Text::write(std::string text, int x, int y, int fontSize, Color color)
+    {
+        DrawText(text.c_str(), x, y, fontSize, color);
+    }
 }

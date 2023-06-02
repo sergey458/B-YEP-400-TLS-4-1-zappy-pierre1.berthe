@@ -7,20 +7,23 @@
 
 #include "window.hpp"
 
-Window::Window(int screenWidth, int screenHeight, const char *title)
+namespace Zappy_gui
 {
-    this->screenWidth = screenWidth;
-    this->screenHeight = screenHeight;
-    this->title = title;
-}
+    Window::Window(int screenWidth, int screenHeight, const char *title)
+    {
+        this->screenWidth = screenWidth;
+        this->screenHeight = screenHeight;
+        this->title = title;
+    }
 
-Window::~Window()
-{
-    CloseWindow();
-}
+    Window::~Window()
+    {
+        CloseWindow();
+    }
 
-void Window::init(int screenWidth, int screenHeight, const char *title)
-{
-    InitWindow(screenWidth, screenHeight, title);
-    std::cout << "Window initialized" << std::endl;
+    void Window::init(int screenWidth, int screenHeight, const char *title)
+    {
+        InitWindow(screenWidth, screenHeight, title);
+        std::cout << "Window initialized" << std::endl;
+    }
 }

@@ -11,18 +11,20 @@
 #include <raylib.h>
 #include <iostream>
 
-class Window {
-    public:
-        int screenWidth;
-        int screenHeight;
-        const char *title;
-        Window(int screenWidth, int screenHeight, const char *title);
-        ~Window();
-        void init(int screenWidth, int screenHeight, const char *title);
-    private:
-    protected:
+namespace Zappy_gui
+{
+    class Window {
+        public:
+            int screenWidth;
+            int screenHeight;
+            const char *title;
+            Window(int screenWidth, int screenHeight, const char *title);
+            ~Window();
+            void init(int screenWidth, int screenHeight, const char *title);
+        private:
+        protected:
 
-};
-
+    };
+}
 
 #endif /* !WINDOW_HPP_ */

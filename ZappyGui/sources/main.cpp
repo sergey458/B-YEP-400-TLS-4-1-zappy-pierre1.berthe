@@ -8,19 +8,27 @@
 #include "raylib.h"
 #include "window.hpp"
 #include "text.hpp"
+#include "camera.hpp"
 
 int main(void)
 {
-    Window window(1300, 800, "Zappy");
-    Text text("Hello World");
+    Zappy_gui::Window window(1300, 800, "Zappy");
+    Zappy_gui::Text text("Hello World");
+    Zappy_gui::Camera camera(0, 10, 10, 0, 0, 0, 0, 1, 0, 0, 45, 0);
+
+    SetTargetFPS(60);  
 
     window.init(window.screenWidth, window.screenHeight, window.title);
     while (!WindowShouldClose())
     {
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        text.write("Hello World", 10, 10, 20, RED);
-        text.write("Test", 10, 100, 20, BLUE);
+        camera.InitCamera();
+
+
+        DrawGrid(10, 1.0f);
+        EndMode3D();
+
         EndDrawing();
     }
 

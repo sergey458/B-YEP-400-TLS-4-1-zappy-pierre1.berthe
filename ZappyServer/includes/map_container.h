@@ -14,10 +14,9 @@ typedef struct map_box_s {
 } map_box_t;
 
 typedef struct globase_map_s {
-    int x;
-    int y;
-    map_box_t **map;
+    int width;
+    int height;
+    map_box_t ***map;
 } global_map_t;
-
 
 #endif /* !MAP_CONTAINER_H_ */

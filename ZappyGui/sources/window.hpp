@@ -21,6 +21,8 @@ namespace Zappy_gui
             Window(int screenWidth, int screenHeight, const char *title);
             ~Window();
             void init(int screenWidth, int screenHeight, const char *title);
+            void StartDrawing();
+            void StopDrawing();
         private:
         protected:
 

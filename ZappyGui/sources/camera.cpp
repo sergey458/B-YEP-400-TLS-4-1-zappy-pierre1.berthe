@@ -27,4 +27,24 @@ namespace Zappy_gui
     {
         BeginMode3D(this->camera);
     }
+
+    void Camera::SetBackgroundColor(Color color)
+    {
+        ClearBackground(color);
+    }
+
+    void Camera::GridDraw(int slices, float spacing)
+    {
+        DrawGrid(slices, spacing);
+    }
+
+    void Camera::Stop3DMode()
+    {
+        EndMode3D();
+    }
+
+    void Camera::SetFPS(int fps)
+    {
+        SetTargetFPS(fps);
+    }
 }

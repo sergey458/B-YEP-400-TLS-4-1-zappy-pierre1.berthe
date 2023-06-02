@@ -20,6 +20,10 @@ namespace Zappy_gui
             Camera(int posX, int posY, int posZ, int targetX, int targetY, int targetZ, int upX, int upY, int upZ, int fovX, int fovY, int fovZ);
             ~Camera();
             void InitCamera();
+            void SetBackgroundColor(Color color);
+            void GridDraw(int slices, float spacing);
+            void Stop3DMode();
+            void SetFPS(int fps);
         private:
         protected:
 

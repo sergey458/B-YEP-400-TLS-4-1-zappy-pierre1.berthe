@@ -16,20 +16,17 @@ int main(void)
     Zappy_gui::Text text("Hello World");
     Zappy_gui::Camera camera(0, 10, 10, 0, 0, 0, 0, 1, 0, 0, 45, 0);
 
-    SetTargetFPS(60);  
-
+    camera.SetFPS(60);
     window.init(window.screenWidth, window.screenHeight, window.title);
-    while (!WindowShouldClose())
-    {
-        BeginDrawing();
-        ClearBackground(RAYWHITE);
+    while (!WindowShouldClose()) {
+        window.StartDrawing();
+        camera.SetBackgroundColor(RAYWHITE);
         camera.InitCamera();
 
+        camera.GridDraw(10, 1.0f);
 
-        DrawGrid(10, 1.0f);
-        EndMode3D();
-
-        EndDrawing();
+        camera.Stop3DMode();
+        window.StopDrawing();
     }
 
     return 0;

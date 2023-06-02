@@ -26,4 +26,14 @@ namespace Zappy_gui
         InitWindow(screenWidth, screenHeight, title);
         std::cout << "Window initialized" << std::endl;
     }
+
+    void Window::StartDrawing()
+    {
+        BeginDrawing();
+    }
+
+    void Window::StopDrawing()
+    {
+        EndDrawing();
+    }
 }

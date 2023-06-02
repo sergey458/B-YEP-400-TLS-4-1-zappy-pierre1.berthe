@@ -11,6 +11,7 @@
 #include "camera.hpp"
 #include "cube.hpp"
 #include "map.hpp"
+#include "sphere.hpp"
 
 int main(void)
 {
@@ -21,7 +22,12 @@ int main(void)
     Zappy_gui::Cube cube2(3.0, 1.0, 1.0, 0.5, 0.5, 0.5, BLUE);
     Zappy_gui::Cube cube3(1.0, 1.0, 4.0, 0.5, 0.5, 0.5, GREEN);
     Zappy_gui::Cube cube4(2.0, 1.0, 8.0, 0.5, 0.5, 0.5, YELLOW);
-    Zappy_gui::Map map(11, 20);
+    Zappy_gui::Map map(20, 20);
+    Zappy_gui::Sphere sphere1(5, 5, 5, 0.2, BLUE);
+    Zappy_gui::Sphere sphere2(5, 5, 15, 0.2, GREEN);
+    Zappy_gui::Sphere sphere3(15, 5, 15, 0.2, YELLOW);
+    Zappy_gui::Sphere sphere4(15, 15, 5, 0.2, YELLOW);
+
 
 
     camera.SetFPS(60);
@@ -32,12 +38,17 @@ int main(void)
         window.StartDrawing();
         camera.SetBackgroundColor(BLACK);
         camera.InitCamera();
+
         map.Draw();
 
         cube1.Draw();
         cube2.Draw();
         cube3.Draw();
         cube4.Draw();
+        sphere1.Draw();
+        sphere2.Draw();
+        sphere3.Draw();
+        sphere4.Draw();
 
         camera.Stop3DMode();
         window.StopDrawing();

@@ -10,63 +10,67 @@
 #include <math.h>
 #include <stdlib.h>
 
-static void fill_food_linemate(global_map_t *my_map, int food_nbr, int linemate_nbr)
+static void fill_food_linemate(global_map_t *my_map, int food,
+    int linemate)
 {
     int x = 0;
     int y = 0;
 
-    for (int i = 0; i < food_nbr; i++) {
+    for (int i = 0; i < food; i++) {
         x = rand() % my_map->width;
         y = rand() % my_map->height;
         my_map->map[y][x]->food++;
     }
-    for (int i = 0; i < linemate_nbr; i++) {
+    for (int i = 0; i < linemate; i++) {
         x = rand() % my_map->width;
         y = rand() % my_map->height;
         my_map->map[y][x]->linemate++;
     }
 }
 
-static void fill_deraumere_sibur(global_map_t *my_map, int deraumere_nbr, int sibur_nbr)
+static void fill_deraumere_sibur(global_map_t *my_map, int deraumere,
+    int sibur)
 {
     int x = 0;
     int y = 0;
 
-    for (int i = 0; i < deraumere_nbr; i++) {
+    for (int i = 0; i < deraumere; i++) {
         x = rand() % my_map->width;
         y = rand() % my_map->height;
         my_map->map[y][x]->deraumere++;
     }
-    for (int i = 0; i < sibur_nbr; i++) {
+    for (int i = 0; i < sibur; i++) {
         x = rand() % my_map->width;
         y = rand() % my_map->height;
         my_map->map[y][x]->sibur++;
     }
 }
 
-static void fill_mendiane_phiras(global_map_t *my_map, int mendiane_nbr, int phiras_nbr)
+static void fill_mendiane_phiras(global_map_t *my_map, int mendiane,
+    int phiras)
 {
     int x = 0;
     int y = 0;
 
-    for (int i = 0; i < mendiane_nbr; i++) {
+    for (int i = 0; i < mendiane; i++) {
         x = rand() % my_map->width;
         y = rand() % my_map->height;
         my_map->map[y][x]->mendiane++;
     }
-    for (int i = 0; i < phiras_nbr; i++) {
+    for (int i = 0; i < phiras; i++) {
         x = rand() % my_map->width;
         y = rand() % my_map->height;
         my_map->map[y][x]->phiras++;
     }
 }
 
-static void fill_thystame(global_map_t *my_map, int thystame_nbr)
+static void fill_thystame(global_map_t *my_map,
+    int thystame)
 {
     int x = 0;
     int y = 0;
 
-    for (int i = 0; i < thystame_nbr; i++) {
+    for (int i = 0; i < thystame; i++) {
         x = rand() % my_map->width;
         y = rand() % my_map->height;
         my_map->map[y][x]->thystame++;
@@ -74,16 +78,16 @@ static void fill_thystame(global_map_t *my_map, int thystame_nbr)
 }
 
 void fill_map(global_map_t *my_map) {
-    int food_nbr = ceil(my_map->width * my_map->height * FOOD_DENSITY);
-    int linemate_nbr = ceil(my_map->width * my_map->height * LINEMATE_DENSITY);
-    int deraumere_nbr = ceil(my_map->width * my_map->height * DERAUMERE_DENSITY);
-    int sibur_nbr = ceil(my_map->width * my_map->height * SIBUR_DENSITY);
-    int mendiane_nbr = ceil(my_map->width * my_map->height * MENDIANE_DENSITY);
-    int phiras_nbr = ceil(my_map->width * my_map->height * PHIRAS_DENSITY);
-    int thystame_nbr = ceil(my_map->width * my_map->height * THYSTAME_DENSITY);
+    int food = ceil(my_map->width * my_map->height * FOOD_DENSITY);
+    int linemate = ceil(my_map->width * my_map->height * LINEMATE_DENSITY);
+    int deraumere = ceil(my_map->width * my_map->height * DERAUMERE_DENSITY);
+    int sibur = ceil(my_map->width * my_map->height * SIBUR_DENSITY);
+    int mendiane = ceil(my_map->width * my_map->height * MENDIANE_DENSITY);
+    int phiras = ceil(my_map->width * my_map->height * PHIRAS_DENSITY);
+    int thystame = ceil(my_map->width * my_map->height * THYSTAME_DENSITY);
 
-    fill_food_linemate(my_map, food_nbr, linemate_nbr);
-    fill_deraumere_sibur(my_map, deraumere_nbr, sibur_nbr);
-    fill_mendiane_phiras(my_map, mendiane_nbr, phiras_nbr);
-    fill_thystame(my_map, thystame_nbr);
+    fill_food_linemate(my_map, food, linemate);
+    fill_deraumere_sibur(my_map, deraumere, sibur);
+    fill_mendiane_phiras(my_map, mendiane, phiras);
+    fill_thystame(my_map, thystame);
 }

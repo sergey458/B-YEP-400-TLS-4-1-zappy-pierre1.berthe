@@ -5,34 +5,27 @@
 ** main.c
 */
 
-#include <string.h>
 #include "client_network.hpp"
 #include "utils.hpp"
-
-static void print_help(void)
-{
-    printf("USAGE: ./myteams_cli ip port\n\n");
-    printf("\tip\tis the server ip address on ");
-    printf("which the server socket listens\n");
-    printf("\tport\tis the port number on which ");
-    printf("the server socket listens\n");
-}
+#include "parsing.hpp"
+#include <iostream>
 
 int main(int ac, char **av)
 {
-    if (ac != 3) {
-        print_help();
-        return 84;
+    parsingGUI parser;
+    int retValue = 0;
+
+    retValue = parser.parseArgs(ac, av);
+    if (retValue == 84 || retValue == 1) {
+        parser.print_help();
+        if (retValue == 84)
+            return 84;
+        if (retValue == 1)
+            return 0;
     }
-    if (strcmp(av[1], "-help") == 0) {
-        print_help();
-        return 0;
-    }
-    if (!is_int(av[2])) {
-        printf("Port must be an integer.\n");
-        return 84;
-    }
-    ZappyGui::ClientNetwork client(av[1], atoi(av[2]));
+    std::cout << "ip: " << parser.get_nameMachine() << std::endl;
+    std::cout << "port: " << parser.get_port() << std::endl;
+    ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
     client.launch_client();
     return 0;
 }

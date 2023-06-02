@@ -8,13 +8,20 @@
 
 parsingGUI::parsingGUI()
 {
-    port = -1;
-    nameMachine = "";
 }
 
 parsingGUI::~parsingGUI()
 {
 
+}
+
+void parsingGUI::print_help(void)
+{
+    printf("USAGE: ./myteams_cli ip port\n\n");
+    printf("\tip\tis the server ip address on ");
+    printf("which the server socket listens\n");
+    printf("\tport\tis the port number on which ");
+    printf("the server socket listens\n");
 }
 
 int parsingGUI::get_port(void)
@@ -39,10 +46,10 @@ int parsingGUI::error_handling(int argc, char **argv)
     for (int i = 0; i < argc; i++)
         allArgs.push_back(std::string(argv[i]));
 
-    for (int i = 0; i < allArgs.size(); i++) {
+    for (long unsigned int i = 0; i < allArgs.size(); i++) {
         if (allArgs[i] == "-p") {
             try {
-                int num = std::stoi(allArgs[i + 1]);
+                std::stoi(allArgs[i + 1]);
             } catch (const std::invalid_argument& e) {
                 return 84;
             }
@@ -63,11 +70,13 @@ int parsingGUI::parseArgs(int argc, char **argv)
     for (int i = 0; i < argc; i++)
         allArgs.push_back(std::string(argv[i]));
 
-    for (int i = 0; i < allArgs.size(); i++) {
+    for (long unsigned int i = 0; i < allArgs.size(); i++) {
         if (allArgs[i] == "-p")
             port = stoi(allArgs[i + 1]);
         if (allArgs[i] == "-h")
             nameMachine = allArgs[i + 1];
+        if (allArgs[i] == "--help")
+            return 1;
     }
     return 0;
 }

@@ -9,6 +9,7 @@ CXXFLAGS	=	-std=c++20 -Wall -Wextra -Wpedantic -Iincludes -MMD
 
 SRC	=	$(addprefix sources/,					\
 			main.cpp								\
+			parsing.cpp								\
 			app/commands/send.cpp						\
 			app/parse_command.cpp 					\
 			app/parse_event.cpp 						\

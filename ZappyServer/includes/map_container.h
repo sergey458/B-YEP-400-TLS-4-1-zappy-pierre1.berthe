@@ -29,6 +29,13 @@ typedef struct map_box_s {
 } map_box_t;
 
 typedef struct globase_map_s {
+    int total_food;
+    int total_linemate;
+    int total_deraumere;
+    int total_sibur;
+    int total_mendiane;
+    int total_phiras;
+    int total_thystame;
     int time; // to change (time in ms)
     int width;
     int height;

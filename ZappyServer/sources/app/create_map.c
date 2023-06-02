@@ -17,17 +17,17 @@ void fill_map(global_map_t *my_map);
 
 void alloc_map_line(global_map_t *my_map, int i) {
     for (int j = 0; j < my_map->width; j++) {
-            my_map->map[i][j] = malloc(sizeof(* my_map->map[i][j]));
-            if (my_map->map[i][j] == NULL)
-                exit(ERROR_LEAVE);
-            my_map->map[i][j]->food = 0;
-            my_map->map[i][j]->linemate = 0;
-            my_map->map[i][j]->deraumere = 0;
-            my_map->map[i][j]->sibur = 0;
-            my_map->map[i][j]->mendiane = 0;
-            my_map->map[i][j]->phiras = 0;
-            my_map->map[i][j]->thystame = 0;
-        }
+        my_map->map[i][j] = malloc(sizeof(* my_map->map[i][j]));
+        if (my_map->map[i][j] == NULL)
+            exit(ERROR_LEAVE);
+        my_map->map[i][j]->food = 0;
+        my_map->map[i][j]->linemate = 0;
+        my_map->map[i][j]->deraumere = 0;
+        my_map->map[i][j]->sibur = 0;
+        my_map->map[i][j]->mendiane = 0;
+        my_map->map[i][j]->phiras = 0;
+        my_map->map[i][j]->thystame = 0;
+    }
 }
 
 void alloc_map(global_map_t *my_map) {
@@ -40,6 +40,13 @@ void alloc_map(global_map_t *my_map) {
             exit(ERROR_LEAVE);
         alloc_map_line(my_map, i);
     }
+    my_map->total_food = 0;
+    my_map->total_linemate = 0;
+    my_map->total_deraumere = 0;
+    my_map->total_sibur = 0;
+    my_map->total_mendiane = 0;
+    my_map->total_phiras = 0;
+    my_map->total_thystame = 0;
     fill_map(my_map);
 }
 

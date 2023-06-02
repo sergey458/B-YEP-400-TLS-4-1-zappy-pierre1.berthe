@@ -24,6 +24,8 @@ namespace Zappy_gui
             void GridDraw(int slices, float spacing);
             void Stop3DMode();
             void SetFPS(int fps);
+            void MoveCamera();
+            void CheckForRecentering();
         private:
         protected:
 

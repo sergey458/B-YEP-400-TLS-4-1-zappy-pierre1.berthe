@@ -47,4 +47,19 @@ namespace Zappy_gui
     {
         SetTargetFPS(fps);
     }
+
+    void Camera::MoveCamera()
+    {
+        UpdateCamera(&camera, CAMERA_FREE);
+    }
+
+    void Camera::CheckForRecentering()
+    {
+        if (IsKeyDown('R')) {
+            this->camera.target = (Vector3){ 0.0f, 0.0f, 0.0f };
+            this->camera.position = (Vector3){ 10.0f, 10.0f, 10.0f };
+            this->camera.up = (Vector3){ 0.0f, 1.0f, 0.0f };
+            this->camera.fovy = 45.0f;
+        }
+    }
 }

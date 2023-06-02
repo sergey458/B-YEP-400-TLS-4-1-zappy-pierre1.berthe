@@ -24,6 +24,9 @@ static void print_help(void)
 
 int main(int ac, char **av)
 {
+    if (ac < 11) {
+        return 84;
+    }
     int port = atoi(av[1]);
     if (strcmp(av[1], "-help") == 0) {
         print_help();

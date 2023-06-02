@@ -10,16 +10,17 @@
 
 #include <string>
 #include <vector>
-//#include <iostream>
 #include <sstream>
 
 class parsingGUI {
     private:
-        int port;
-        std::string nameMachine;
+        int port = 4242;
+        std::string nameMachine = "127.0.0.1";
     public:
         parsingGUI();
         ~parsingGUI();
+
+        void print_help(void);
         int parseArgs(int argc, char **argv);
         int get_port(void);
         std::string get_nameMachine(void);

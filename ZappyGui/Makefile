@@ -1,43 +1,52 @@
 ##
-## EPITECH PROJECT, 2021
-## <DON'T FORGET TO PUT PROJECT NAME HERE!!!!>
+## EPITECH PROJECT, 2023
+## B-YEP-400-TLS-4-1-zappy-pierre1.berthe
 ## File description:
 ## Makefile
 ##
 
-## Variable to be modified
-rm = rm -rf
+CXXFLAGS	=	-std=c++20 -Wall -Wextra -Wpedantic -Iincludes -MMD
 
-TARGET = ../zappy_gui
-
-CFLAGS =  -std=c++20 -Wall -Wextra -Werror
-
-SRC	=	sources/main.cpp
+SRC	=	$(addprefix sources/,					\
+			main.cpp								\
+			parsing.cpp								\
+			app/commands/send.cpp						\
+			app/parse_command.cpp 					\
+			app/parse_event.cpp 						\
+			network/launch_client.cpp					\
+			network/select_flow.cpp					\
+			network/read_inputs.cpp					\
+			network/write_outputs.cpp					\
+			utils/str_to_word_array.cpp				\
+			utils/get_file_length.cpp					\
+			utils/get_sockaddr.cpp					\
+			utils/revstr.cpp							\
+			utils/parse_quotes.cpp					\
+			utils/str_to_time.cpp						\
+			utils/is_int.cpp 							\
+			)
 
 OBJ	=	$(SRC:.cpp=.o)
+DEPENDS	=	$(SRC:.cpp=.d)
 
-# ---------------------------------------------
-## Rules
-# ---------------------------------------------
+NAME	=	../zappy_gui
 
-all:	$(TARGET)
+all:	$(NAME)
 
-%.o: %.cpp
-	@g++ -c -o $@ $^
-
-$(TARGET): $(OBJ)
-	g++ -o $@ $^ $(CFLAGS)
-	@echo -e "\e[1;36mFinished compiling $@\e[0m"
-
-debug: CFLAGS += -g3
-debug: clean all
+$(NAME):	$(OBJ)
+	$(CXX)	-o $@	$(OBJ)	$(LDFLAGS)
 
 clean:
-	@$(rm) $(OBJ)
+	$(RM)	$(OBJ)	$(DEPENDS)
 
-fclean: clean
-	@$(rm) $(TARGET)
+fclean:	clean
+	$(RM)	$(NAME)
 
-re: fclean all
+re:	fclean
+	$(MAKE)
 
-.PHONY:	all	fclean	clean	re
+debug:	CXXFLAGS+=-g3
+debug:	re
+
+.PHONY:	all	clean	re	debug
+-include $(DEPENDS)

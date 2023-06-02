@@ -17,6 +17,7 @@ SRC	=	sources/main.cpp	\
 		sources/text.cpp	\
 		sources/camera.cpp	\
 		sources/cube.cpp	\
+		sources/map.cpp		\
 
 OBJ	=	$(SRC:.cpp=.o)
 

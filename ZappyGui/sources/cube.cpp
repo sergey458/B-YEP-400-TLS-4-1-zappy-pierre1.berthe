@@ -27,7 +27,7 @@ namespace Zappy_gui
 
     void Cube::Draw()
     {
-        DrawCube(Vector3{cubeX - semi_length, 0.5, cubeZ - semi_length}, cubeWidth, cubeHeight, cubeLength, cubeColor);
-        DrawCubeWires(Vector3{cubeX - semi_length, 0.5, cubeZ - semi_length}, cubeWidth, cubeHeight, cubeLength, BLACK);
+        DrawCube(Vector3{cubeX - semi_length, 0.25, cubeZ - semi_length}, cubeWidth, cubeHeight, cubeLength, cubeColor);
+        DrawCubeWires(Vector3{cubeX - semi_length, 0.25, cubeZ - semi_length}, cubeWidth, cubeHeight, cubeLength, BLACK);
     }
 }

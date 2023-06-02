@@ -10,16 +10,18 @@
 #include "text.hpp"
 #include "camera.hpp"
 #include "cube.hpp"
+#include "map.hpp"
 
 int main(void)
 {
     Zappy_gui::Window window(1300, 800, "Zappy");
     Zappy_gui::Text text("Hello World");
     Zappy_gui::Camera camera(10, 10, 10, 0, 0, 0, 0, 1, 0, 0, 45, 0);
-    Zappy_gui::Cube cube1(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, RED);
-    Zappy_gui::Cube cube2(3.0, 1.0, 1.0, 1.0, 1.0, 1.0, BLUE);
-    Zappy_gui::Cube cube3(1.0, 1.0, 4.0, 1.0, 1.0, 1.0, GREEN);
-    Zappy_gui::Cube cube4(2.0, 1.0, 3.0, 1.0, 1.0, 1.0, YELLOW);
+    Zappy_gui::Cube cube1(2.0, 1.0, 1.0, 0.5, 0.5, 0.5, RED);
+    Zappy_gui::Cube cube2(3.0, 1.0, 1.0, 0.5, 0.5, 0.5, BLUE);
+    Zappy_gui::Cube cube3(1.0, 1.0, 4.0, 0.5, 0.5, 0.5, GREEN);
+    Zappy_gui::Cube cube4(2.0, 1.0, 8.0, 0.5, 0.5, 0.5, YELLOW);
+    Zappy_gui::Map map(11, 20);
 
 
     camera.SetFPS(60);
@@ -28,17 +30,16 @@ int main(void)
         camera.MoveCamera();
         camera.CheckForRecentering();
         window.StartDrawing();
-        camera.SetBackgroundColor(RAYWHITE);
+        camera.SetBackgroundColor(BLACK);
         camera.InitCamera();
+        map.Draw();
 
         cube1.Draw();
         cube2.Draw();
         cube3.Draw();
         cube4.Draw();
-        camera.GridDraw(10, 1.0f);
 
         camera.Stop3DMode();
-        DrawText("Free camera default controls:", 20, 20, 10, BLACK);
         window.StopDrawing();
     }
 

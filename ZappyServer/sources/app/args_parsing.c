@@ -15,7 +15,7 @@ void free_array(char **array)
     free(array);
 }
 
-void handle_names(struct zappy_arg *zappy_arg_v, int argc, char **argv, int i)
+void handle_names(zappy_arg_t *zappy_arg_v, int argc, char **argv, int i)
 {
     if (zappy_arg_v->names != NULL)
         free_array(zappy_arg_v->names);
@@ -35,9 +35,9 @@ void handle_names(struct zappy_arg *zappy_arg_v, int argc, char **argv, int i)
     zappy_arg_v->names[j] = NULL;
 }
 
-struct zappy_arg zappy_arg_init(int argc, char **argv)
+zappy_arg_t zappy_arg_init(int argc, char **argv)
 {
-    struct zappy_arg zappy_arg_v = {0, 0, 0, NULL, 0, 0, 0};
+    zappy_arg_t zappy_arg_v = {0, 0, 0, NULL, 0, 0, 0};
 
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "-p") == 0)
@@ -58,7 +58,7 @@ struct zappy_arg zappy_arg_init(int argc, char **argv)
     return (zappy_arg_v);
 }
 
-void print_zappy_arg(struct zappy_arg zappy_arg_v) {
+void print_zappy_arg(zappy_arg_t zappy_arg_v) {
     printf("port: %d\n", zappy_arg_v.port);
     printf("width: %d\n", zappy_arg_v.width);
     printf("height: %d\n", zappy_arg_v.height);
@@ -71,9 +71,9 @@ void print_zappy_arg(struct zappy_arg zappy_arg_v) {
     }
 }
 
-struct zappy_arg args_parser(int argc, char **argv)
+zappy_arg_t args_parser(int argc, char **argv)
 {
-    struct zappy_arg zappy_arg_v = zappy_arg_init(argc, argv);
+    zappy_arg_t zappy_arg_v = zappy_arg_init(argc, argv);
     if (zappy_arg_v.debug == 1)
         print_zappy_arg(zappy_arg_v);
     return (zappy_arg_v);

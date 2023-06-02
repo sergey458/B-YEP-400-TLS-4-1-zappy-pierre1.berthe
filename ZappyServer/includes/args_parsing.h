@@ -11,10 +11,8 @@
     #include <stdio.h>
     #include <stdlib.h>
 
-struct zappy_arg args_parser(int argc, char **argv);
-
 // @define Make a struct with all the arguments
-struct zappy_arg {
+typedef struct zappy_arg_s {
     int port;
     int width;
     int height;
@@ -22,6 +20,8 @@ struct zappy_arg {
     int clientsNb;
     int freq;
     int debug;
-};
+} zappy_arg_t;
+
+zappy_arg_t args_parser(int argc, char **argv);
 
 #endif // !_HEADER_H_

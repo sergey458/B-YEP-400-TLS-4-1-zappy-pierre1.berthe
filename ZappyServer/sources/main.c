@@ -29,7 +29,7 @@ int main(int ac, char **av)
         print_help();
         return 0;
     }
-    struct zappy_arg zappy_arg_v = args_parser(ac, av);
+    zappy_arg_t zappy_arg_v = args_parser(ac, av);
     print_zappy_arg(zappy_arg_v);
     launch_server(zappy_arg_v.port);
     return 0;

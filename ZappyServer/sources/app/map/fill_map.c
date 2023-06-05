@@ -5,8 +5,9 @@
 ** fill_map
 */
 
-#include "../../includes/map_container.h"
-#include "../../includes/args_parsing.h"
+#include "../../../includes/map_container.h"
+#include "../../../includes/args_parsing.h"
+
 #include <math.h>
 #include <stdlib.h>
 

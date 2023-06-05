@@ -26,9 +26,9 @@ namespace Zappy_gui
         for (float y = 0.0; y < this->mapY; y +=1) {
             for (float x = 0.0; x < this->mapX; x +=1) {
                 if (color_changer % 2 == 0) {
-                    DrawCube((Vector3){x - half_block, -0.1f, y - half_block}, 1.0f, 0.1f, 1.0f, WHITE);
+                    DrawCube((Vector3){x - half_block, -0.1f, y - half_block}, 1.0f, 0.1f, 1.0f, GREEN);
                 } else {
-                    DrawCube((Vector3){x - half_block, -0.1f, y - half_block}, 1.0f, 0.1f, 1.0f, RED);
+                    DrawCube((Vector3){x - half_block, -0.1f, y - half_block}, 1.0f, 0.1f, 1.0f, LIME);
                 }
                 color_changer += 1;
             }

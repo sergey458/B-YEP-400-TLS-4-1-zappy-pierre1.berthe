@@ -8,6 +8,13 @@
 #include <errno.h>
 #include "server_network.h"
 
+static void handshake_selected_client(client_t **client)
+{
+    char *welcome_msg = "WELCOME\n";
+
+    add_output(client, welcome_msg);
+}
+
 void welcome_selected_client(struct sockaddr *addr, int server_fd,
 client_t **clients)
 {
@@ -22,6 +29,7 @@ client_t **clients)
     for (int i = 0; i < MAX_CONNECTIONS; i++) {
         if (clients[i]->fd < 0) {
             clients[i]->fd = client_fd;
+            handshake_selected_client(&(clients[i]));
             break;
         }
     }

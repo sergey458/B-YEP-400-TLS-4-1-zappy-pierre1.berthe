@@ -18,7 +18,7 @@ namespace ZappyGui
         int status = 0;
         char flag[] = "%s";
 
-        status = dprintf(data.fd, flag, data.output);
+        status = dprintf(data.fd, flag, data.output.c_str());
         data.output = "";
         return status;
     }

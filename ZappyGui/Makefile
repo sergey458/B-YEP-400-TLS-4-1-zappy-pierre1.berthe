@@ -7,23 +7,23 @@
 
 CXXFLAGS	=	-std=c++20 -Wall -Wextra -Wpedantic -Iincludes -MMD
 
-SRC	=	$(addprefix sources/,					\
+SRC	=	$(addprefix sources/,						\
 			main.cpp								\
 			parsing.cpp								\
-			app/commands/send.cpp						\
-			app/parse_command.cpp 					\
-			app/parse_event.cpp 						\
-			network/launch_client.cpp					\
+			network/commands/send.cpp				\
+			network/parse_command.cpp 				\
+			network/parse_event.cpp 				\
+			network/launch_client.cpp				\
 			network/select_flow.cpp					\
 			network/read_inputs.cpp					\
-			network/write_outputs.cpp					\
+			network/write_outputs.cpp				\
 			utils/str_to_word_array.cpp				\
-			utils/get_file_length.cpp					\
+			utils/get_file_length.cpp				\
 			utils/get_sockaddr.cpp					\
-			utils/revstr.cpp							\
+			utils/revstr.cpp						\
 			utils/parse_quotes.cpp					\
-			utils/str_to_time.cpp						\
-			utils/is_int.cpp 							\
+			utils/str_to_time.cpp					\
+			utils/is_int.cpp 						\
 			)
 
 OBJ	=	$(SRC:.cpp=.o)

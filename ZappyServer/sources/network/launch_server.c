@@ -22,6 +22,7 @@ data_t *init_data(void)
 
     data->current_client_index = -1;
     data->clients = init_clients();
+    // TODO set teams
     return data;
 }
 

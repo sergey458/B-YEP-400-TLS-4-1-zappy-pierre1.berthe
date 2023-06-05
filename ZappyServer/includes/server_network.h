@@ -20,26 +20,33 @@
 
     #define MAX_CONNECTIONS 1000
 
+    enum cl_type {
+        UNDEFINED,
+        GRAPHIC,
+        AI
+    };
+
     typedef struct client_s {
         int fd;
-        char *username;
-        char *uuid;
         char *input;
         char *output;
-        char *team_uuid;
-        char *channel_uuid;
-        char *thread_uuid;
+        char *uuid;
+        char *username;
+        char *team_name;
+        int is_init;
+        enum cl_type type;
     } client_t;
 
     typedef struct data_s {
         int current_client_index;
         client_t **clients;
+        char **teams;
     } data_t;
 
-    typedef struct instruction_s {
+    typedef struct command_s {
         char *name;
         int (*func)(data_t *data, char **args);
-    } instruction_t;
+    } command_t;
 
     int launch_server(unsigned int port);
     void init_single_client(client_t **client);

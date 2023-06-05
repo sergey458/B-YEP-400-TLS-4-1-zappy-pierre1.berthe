@@ -6,14 +6,10 @@
 */
 
 #include "../../includes/trantors.h"
-//#include "../../includes/args_parsing.h"
+#include "../../includes/args_parsing.h"
 #include "../../includes/macro.h"
 #include <stdlib.h>
 #include <stdio.h>
-
-typedef struct zappy_arg_s {
-    int clientsNb;
-} zappy_arg_t;
 
 void create_trantors(zappy_arg_t *zappy) {
     trantors_t **trantors;
@@ -33,4 +29,13 @@ void free_trantors(trantors_t **trantors, int clientsNb) {
         free(trantors[i]);
     }
     free(trantors);
+}
+
+void init_trantors(zappy_arg_t *zappy, trantors_t **trantors) {
+    for (int i = 0; i < zappy->clientsNb; i++) {
+        trantors[i]->x = rand() % zappy->width;
+        trantors[i]->y = rand() % zappy->height;
+        trantors[i]->orientation = rand() % 4;
+        trantors[i]->level = 1;
+    }
 }

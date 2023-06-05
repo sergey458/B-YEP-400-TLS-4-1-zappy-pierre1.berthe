@@ -13,10 +13,10 @@ typedef struct trantors_s {
     int y;
     int level;
     int id;
-    int orientation;
     int inventory[7];
     int team;
     int isEgg;
+    enum {NORTH, EAST, SOUTH, WEST} orientation;
 } trantors_t;
 
 #endif /* !TRANTORS_HPP_ */

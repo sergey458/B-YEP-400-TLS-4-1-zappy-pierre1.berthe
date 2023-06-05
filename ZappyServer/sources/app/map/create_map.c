@@ -10,12 +10,13 @@
 #include <string.h>
 #include <math.h>
 #include <stdlib.h>
-#include "macro.h"
-#include "map_container.h"
+#include "../../../includes/macro.h"
+#include "../../../includes/map_container.h"
 
 void fill_map(global_map_t *my_map);
 
-void alloc_map_line(global_map_t *my_map, int i) {
+void alloc_map_line(global_map_t *my_map, int i)
+{
     for (int j = 0; j < my_map->width; j++) {
         my_map->map[i][j] = malloc(sizeof(* my_map->map[i][j]));
         if (my_map->map[i][j] == NULL)
@@ -30,7 +31,8 @@ void alloc_map_line(global_map_t *my_map, int i) {
     }
 }
 
-void alloc_map(global_map_t *my_map) {
+void alloc_map(global_map_t *my_map)
+{
     my_map->map = malloc(sizeof(* my_map->map) * my_map->height);
     if (my_map->map == NULL)
         exit(ERROR_LEAVE);
@@ -50,7 +52,8 @@ void alloc_map(global_map_t *my_map) {
     fill_map(my_map);
 }
 
-void free_map(global_map_t *my_map) {
+void free_map(global_map_t *my_map)
+{
     for (int i = 0; i < my_map->height; i++) {
         for (int j = 0; j < my_map->width; j++) {
             free(my_map->map[i][j]);
@@ -60,7 +63,8 @@ void free_map(global_map_t *my_map) {
     free(my_map->map);
 }
 
-void create_map(zappy_arg_t *zappy_arg_v) {
+void create_map(zappy_arg_t *zappy_arg_v)
+{
     global_map_t *my_map;
 
     my_map = malloc(sizeof(global_map_t));

@@ -1,0 +1,36 @@
+/*
+** EPITECH PROJECT, 2023
+** B-YEP-400-TLS-4-1-zappy-pierre1.berthe
+** File description:
+** trantors
+*/
+
+#include "../../includes/trantors.h"
+//#include "../../includes/args_parsing.h"
+#include "../../includes/macro.h"
+#include <stdlib.h>
+#include <stdio.h>
+
+typedef struct zappy_arg_s {
+    int clientsNb;
+} zappy_arg_t;
+
+void create_trantors(zappy_arg_t *zappy) {
+    trantors_t **trantors;
+    trantors = malloc(sizeof(trantors_t *) * zappy->clientsNb);
+    if (trantors == NULL)
+        exit(ERROR_LEAVE);
+    for (int i = 0; i < zappy->clientsNb; i++) {
+        printf("trantors created\n");
+        trantors[i] = malloc(sizeof(trantors_t));
+        if (trantors[i] == NULL)
+            exit(ERROR_LEAVE);
+    }
+}
+
+void free_trantors(trantors_t **trantors, int clientsNb) {
+    for (int i = 0; i < clientsNb; i++) {
+        free(trantors[i]);
+    }
+    free(trantors);
+}

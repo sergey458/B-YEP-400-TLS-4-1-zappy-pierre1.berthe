@@ -72,5 +72,6 @@ void create_map(zappy_arg_t *zappy_arg_v)
         exit(ERROR_LEAVE);
     my_map->width = zappy_arg_v->width;
     my_map->height = zappy_arg_v->height;
+    my_map->nb_clients = zappy_arg_v->clientsNb;
     alloc_map(my_map);
 }

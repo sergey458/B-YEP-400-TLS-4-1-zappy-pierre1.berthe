@@ -5,10 +5,21 @@
 ## Makefile
 ##
 
-CXXFLAGS	=	-std=c++20 -Wall -Wextra -Wpedantic -Iincludes -MMD
+## Variable to be modified
+rm = rm -rf
+
+TARGET = ../zappy_gui
+
+CXXFLAGS	=	-std=c++20 -Wall -Wextra -Wpedantic -Iincludes -MMD -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 SRC	=	$(addprefix sources/,						\
 			main.cpp						        		\
+      window.cpp	                    \
+      text.cpp	                      \
+      camera.cpp	                    \
+      cube.cpp	                      \
+      map.cpp		                      \
+      sphere.cpp	                    \
 			parsing.cpp							      	\
 			network/commands/send.cpp				\
 			network/parse_command.cpp 			\

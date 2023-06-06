@@ -5,6 +5,7 @@
 ** main
 */
 
+#include <iostream>
 #include "raylib.h"
 #include "window.hpp"
 #include "text.hpp"
@@ -12,10 +13,25 @@
 #include "cube.hpp"
 #include "map.hpp"
 #include "sphere.hpp"
+#include "parsing.hpp"
 
-int main(void)
+int main(int ac, char **av)
 {
-    Zappy_gui::Window window(1300, 800, "Zappy");
+    parsingGUI parser;
+    int retValue = 0;
+
+    retValue = parser.parseArgs(ac, av);
+    // if (retValue == 84 || retValue == 1) {
+    //     if (retValue == 84)
+    //         return 84;
+    //     if (retValue == 1)
+    //         return 0;
+    // }
+    std::cout << "ip: " << parser.get_nameMachine() << std::endl;
+    std::cout << "port: " << parser.get_port() << std::endl;
+    //ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
+    //client.launch_client();
+  Zappy_gui::Window window(1300, 800, "Zappy");
     Zappy_gui::Text text("Hello World");
     Zappy_gui::Camera camera(10, 10, 10, 0, 0, 0, 0, 1, 0, 0, 45, 0);
     Zappy_gui::Map map(10, 10);

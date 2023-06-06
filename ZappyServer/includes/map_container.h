@@ -18,6 +18,16 @@
 #define PHIRAS_DENSITY 0.08
 #define THYSTAME_DENSITY 0.05
 
+typedef enum food_type_e {
+    FOOD,
+    LINEMATE,
+    DERAUMERE,
+    SIBUR,
+    MENDIANE,
+    PHIRAS,
+    THYSTAME
+} food_type_t;
+
 typedef struct map_box_s {
     int food;
     int linemate;
@@ -39,6 +49,7 @@ typedef struct globase_map_s {
     int time; // to change (time in ms)
     int width;
     int height;
+    int nb_clients;
     map_box_t ***map;
 } global_map_t;
 

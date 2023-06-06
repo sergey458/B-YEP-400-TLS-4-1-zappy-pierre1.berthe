@@ -33,6 +33,8 @@ $(ZAPPY_SERVER_EXEC):
 clean:
 	@rm -f *#
 	@rm -f *~
+	@rm -f *.o
+	@rm -f *.d
 	@cd $(ZAPPY_AI_PATH) && $(MAKE) clean
 	@cd $(ZAPPY_GUI_PATH) && $(MAKE) clean
 	@cd $(ZAPPY_SERVER_PATH) && $(MAKE) clean

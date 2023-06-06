@@ -58,7 +58,8 @@ zappy_arg_t zappy_arg_init(int argc, char **argv)
     return (zappy_arg_v);
 }
 
-void print_zappy_arg(zappy_arg_t zappy_arg_v) {
+void print_zappy_arg(zappy_arg_t zappy_arg_v)
+{
     printf("port: %d\n", zappy_arg_v.port);
     printf("width: %d\n", zappy_arg_v.width);
     printf("height: %d\n", zappy_arg_v.height);

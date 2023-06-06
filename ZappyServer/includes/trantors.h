@@ -6,11 +6,11 @@
 */
 
 #ifndef TRANTORS_HPP_
-#define TRANTORS_HPP_
+    #define TRANTORS_HPP_
 
-#include "map_container.h"
-#include "args_parsing.h"
-#include <stdbool.h>
+    #include "map_container.h"
+    #include "args_parsing.h"
+    #include <stdbool.h>
 
 typedef struct trantors_s {
     int x;
@@ -23,6 +23,8 @@ typedef struct trantors_s {
     enum {NORTH, EAST, SOUTH, WEST} orientation;
 } trantors_t;
 
+static bool set_object_three(trantors_t *trantor, global_map_t *my_map,
+    food_type_t type);
 void create_trantors(zappy_arg_t *zappy);
 void free_trantors(trantors_t **trantors, int clientsNb);
 static void init_trantors(zappy_arg_t *zappy, trantors_t **trantors);

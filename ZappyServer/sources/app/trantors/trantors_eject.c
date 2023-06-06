@@ -15,13 +15,15 @@
 
 static void destroy_egg(trantors_t **trantors, int i)
 {
+    if (trantors[i]->isEgg == false)
+        return;
     free(trantors[i]);
     trantors[i] = NULL;
 }
 
-
-static void eject_backward_two(trantors_t *trantor, global_map_t *my_map) {
-    if (trantor->orientation == EAST) {
+static void eject_backward_two(trantors_t *trantor, global_map_t *my_map)
+{
+    if (trantor->orientation == EAST){
         if (trantor->x == 0)
             trantor->x = my_map->width - 1;
         else
@@ -35,7 +37,8 @@ static void eject_backward_two(trantors_t *trantor, global_map_t *my_map) {
     }
 }
 
-static void eject_backward(trantors_t *trantor, global_map_t *my_map) {
+static void eject_backward(trantors_t *trantor, global_map_t *my_map)
+{
     if (trantor->orientation == NORTH) {
         if (trantor->y == 0)
             trantor->y = my_map->height - 1;
@@ -63,11 +66,8 @@ static bool eject(trantors_t **trantors,trantors_t *trantor,
             continue;
         if (tmpx == trantors[i]->x && trantors[i]->y == tmpy) {
             count++;
-            if (trantors[i]->isEgg == false)
-                eject_backward(trantors[i], my_map);
-            else {
-                destroy_egg(trantors, i);
-            }
+            destroy_egg(trantors, i);
+            eject_backward(trantors[i], my_map);
         }
     }
     trantor->x = tmpx;

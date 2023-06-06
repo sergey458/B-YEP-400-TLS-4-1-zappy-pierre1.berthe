@@ -12,14 +12,9 @@
 #include "macro.h"
 #include "map_container.h"
 
-static bool set_object_two(trantors_t *trantor, global_map_t *my_map,
+static bool set_object_three(trantors_t *trantor, global_map_t *my_map,
     food_type_t type)
 {
-    if (type == MENDIANE && trantor->inventory[MENDIANE] > 0) {
-        my_map->map[trantor->y][trantor->x]->mendiane++;
-        trantor->inventory[MENDIANE]--;
-        return true;
-    }
     if (type == PHIRAS && trantor->inventory[PHIRAS] > 0) {
         my_map->map[trantor->y][trantor->x]->phiras++;
         trantor->inventory[PHIRAS]--;
@@ -28,6 +23,22 @@ static bool set_object_two(trantors_t *trantor, global_map_t *my_map,
     if (type == THYSTAME && trantor->inventory[THYSTAME] > 0) {
         my_map->map[trantor->y][trantor->x]->thystame++;
         trantor->inventory[THYSTAME]--;
+        return true;
+    }
+    return false;
+}
+
+static bool set_object_two(trantors_t *trantor, global_map_t *my_map,
+    food_type_t type)
+{
+    if (type == SIBUR && trantor->inventory[SIBUR] > 0) {
+        my_map->map[trantor->y][trantor->x]->sibur++;
+        trantor->inventory[SIBUR]--;
+        return true;
+    }
+    if (type == MENDIANE && trantor->inventory[MENDIANE] > 0) {
+        my_map->map[trantor->y][trantor->x]->mendiane++;
+        trantor->inventory[MENDIANE]--;
         return true;
     }
     return false;
@@ -50,10 +61,8 @@ bool set_object(trantors_t *trantor, global_map_t *my_map, food_type_t type)
         trantor->inventory[DERAUMERE]--;
         return true;
     }
-    if (type == SIBUR && trantor->inventory[SIBUR] > 0) {
-        my_map->map[trantor->y][trantor->x]->sibur++;
-        trantor->inventory[SIBUR]--;
-        return true;
-    }
-    return set_object_two(trantor, my_map, type);
+    if (set_object_two(trantor, my_map, type) == false &&
+        set_object_three(trantor, my_map, type) == false)
+        return false;
+    return true;
 }

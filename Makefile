@@ -25,7 +25,7 @@ $(ZAPPY_AI_EXEC):
 	@cd $(ZAPPY_AI_PATH) && $(MAKE)
 
 $(ZAPPY_GUI_EXEC):
-	@cd $(ZAPPY_GUI_PATH) && $(MAKE)
+	@cd $(ZAPPY_GUI_PATH) && $(MAKE) -j
 
 $(ZAPPY_SERVER_EXEC):
 	@cd $(ZAPPY_SERVER_PATH) && $(MAKE)

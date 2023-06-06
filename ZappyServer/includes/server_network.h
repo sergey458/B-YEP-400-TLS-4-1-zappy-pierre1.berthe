@@ -8,6 +8,7 @@
 #ifndef MYTEAMS_SERVER_NETWORK_H
     #define MYTEAMS_SERVER_NETWORK_H
 
+    #include "args_parsing.h"
     #include <stdio.h>
     #include <stdlib.h>
     #include <string.h>
@@ -48,7 +49,7 @@
         int (*func)(data_t *data, char **args);
     } command_t;
 
-    int launch_server(unsigned int port);
+    int launch_server(zappy_arg_t *zappy_args);
     void init_single_client(client_t **client);
     void close_single_client(client_t *client);
     client_t **init_clients(void);

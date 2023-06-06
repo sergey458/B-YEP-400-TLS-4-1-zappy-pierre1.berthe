@@ -5,8 +5,8 @@
 ** main.c
 */
 
-#include "args_parsing.h"
 #include <stdio.h>
+#include "args_parsing.h"
 
 void free_array(char **array)
 {

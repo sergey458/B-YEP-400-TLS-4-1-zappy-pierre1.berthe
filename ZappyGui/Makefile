@@ -5,25 +5,33 @@
 ## Makefile
 ##
 
-CXXFLAGS	=	-std=c++20 -Wall -Wextra -Wpedantic -Iincludes -MMD
 
-SRC	=	$(addprefix sources/,					\
-			main.cpp								\
-			parsing.cpp								\
-			app/commands/send.cpp						\
-			app/parse_command.cpp 					\
-			app/parse_event.cpp 						\
+CXXFLAGS	=	-std=c++20 -Wall -Wextra -Wpedantic -Iincludes -MMD
+LDFLAGS		=	-lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+
+SRC	=	$(addprefix sources/,							\
+			main.cpp						   			\
+			window.cpp	                    			\
+			text.cpp	                      			\
+			camera.cpp	                    			\
+			cube.cpp	                      			\
+			map.cpp		                      			\
+			sphere.cpp	                    			\
+			parsing.cpp							      	\
+			network/commands/send.cpp					\
+			network/parse_command.cpp 					\
+			network/parse_event.cpp 					\
 			network/launch_client.cpp					\
-			network/select_flow.cpp					\
-			network/read_inputs.cpp					\
+			network/select_flow.cpp						\
+			network/read_inputs.cpp						\
 			network/write_outputs.cpp					\
-			utils/str_to_word_array.cpp				\
+			utils/str_to_word_array.cpp					\
 			utils/get_file_length.cpp					\
-			utils/get_sockaddr.cpp					\
-			utils/revstr.cpp							\
-			utils/parse_quotes.cpp					\
-			utils/str_to_time.cpp						\
-			utils/is_int.cpp 							\
+			utils/get_sockaddr.cpp						\
+			utils/revstr.cpp					    	\
+			utils/parse_quotes.cpp						\
+			utils/str_to_time.cpp				   		\
+			utils/is_int.cpp 				    		\
 			)
 
 OBJ	=	$(SRC:.cpp=.o)
@@ -45,8 +53,7 @@ fclean:	clean
 re:	fclean
 	$(MAKE)
 
-debug:	CXXFLAGS+=-g3
+debug:	CXXFLAGS += -g3
 debug:	re
 
 .PHONY:	all	clean	re	debug
--include $(DEPENDS)

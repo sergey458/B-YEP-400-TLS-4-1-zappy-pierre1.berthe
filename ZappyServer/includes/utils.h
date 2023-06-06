@@ -16,7 +16,13 @@
     #define __USE_XOPEN
     #define _GNU_SOURCE
 
-    char *concat_str(char *str1, const char *str2);
+    /** @brief Concatenates two strings on the first one.
+    * The first string is freed and replaced by the concatenation of the two.
+    * @param str_origin The address of the string that will be modified
+    * @param str_append The string to append to str1
+    * @return int 0 if success, 84 if error
+    */
+    int concat_str(char **str_origin, const char *str_append);
     struct sockaddr_in get_sockaddr(in_addr_t address, unsigned int port);
     char **str_to_word_array(char *str, char *delim);
     void free_word_array(char **words);

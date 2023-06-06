@@ -6,7 +6,7 @@
 */
 
 #include <iostream>
-#include "raylib.h"
+#include <raylib.h>
 #include "window.hpp"
 #include "text.hpp"
 #include "camera.hpp"

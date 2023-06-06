@@ -13,11 +13,12 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-// static void destroy_egg(trantors_t **trantors, trantors_t *trantor)
-// {
-// }
+static void destroy_egg(trantors_t **trantors, int i)
+{
+    free(trantors[i]);
+    trantors[i] = NULL;
+}
 
-// to do destroy egg
 
 static void eject_backward_two(trantors_t *trantor, global_map_t *my_map) {
     if (trantor->orientation == EAST) {
@@ -65,7 +66,7 @@ static bool eject(trantors_t **trantors,trantors_t *trantor,
             if (trantors[i]->isEgg == false)
                 eject_backward(trantors[i], my_map);
             else {
-                //destroy_egg(trantors ,trantors[i]); to do
+                destroy_egg(trantors, i);
             }
         }
     }

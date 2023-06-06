@@ -21,21 +21,21 @@ int main(int ac, char **av)
     int retValue = 0;
 
     retValue = parser.parseArgs(ac, av);
-    // if (retValue == 84 || retValue == 1) {
-    //     if (retValue == 84)
-    //         return 84;
-    //     if (retValue == 1)
-    //         return 0;
-    // }
+    if (retValue == 84 || retValue == 1) {
+        if (retValue == 84)
+            return 84;
+        if (retValue == 1)
+            return 0;
+    }
     std::cout << "ip: " << parser.get_nameMachine() << std::endl;
     std::cout << "port: " << parser.get_port() << std::endl;
-    //ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
+    // ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
     //client.launch_client();
-  Zappy_gui::Window window(1300, 800, "Zappy");
+    Zappy_gui::Window window(1300, 800, "Zappy");
     Zappy_gui::Text text("Hello World");
     Zappy_gui::Camera camera(10, 10, 10, 0, 0, 0, 0, 1, 0, 0, 45, 0);
     Zappy_gui::Map map(10, 10);
-    
+
     std::vector<Zappy_gui::Cube> cubes = {
         Zappy_gui::Cube(2.0, 0.25, 1.0, 0.5, 0.5, 0.5, RED),
         Zappy_gui::Cube(3.0, 0.25, 1.0, 0.5, 0.5, 0.5, BLUE),
@@ -56,8 +56,6 @@ int main(int ac, char **av)
         Zappy_gui::Sphere(15, 5, 15, 0.2, YELLOW),
         Zappy_gui::Sphere(15, 15, 5, 0.2, YELLOW)
     };
-
-
 
     camera.SetFPS(60);
     window.init(window.screenWidth, window.screenHeight, window.title);
@@ -85,6 +83,5 @@ int main(int ac, char **av)
         camera.Stop3DMode();
         window.StopDrawing();
     }
-
     return 0;
 }

@@ -119,8 +119,10 @@ int parsingGUI::parseArgs(int argc, char **argv)
             port = stoi(allArgs[i + 1]);
         if (allArgs[i] == "-h")
             nameMachine = allArgs[i + 1];
-        if (allArgs[i] == "--help")
+        if (allArgs[i] == "--help") {
             print_help();
+            return 1;
+        }
     }
     return 0;
 }

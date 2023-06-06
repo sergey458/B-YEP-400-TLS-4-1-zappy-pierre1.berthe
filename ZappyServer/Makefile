@@ -80,7 +80,7 @@ DEBUGBIN	=	debug
 TESTBIN		=	unit_test
 
 ## flags
-CFLAGS		=	-Wextra -Wall $(addprefix -I, $(INCLUDEPATH))
+CFLAGS		=	-Wextra -Wall $(addprefix -I, $(INCLUDEPATH)) -lm
 LDFLAGS		=	$(foreach lib, $(LIBS), $(addprefix -L, $(dir $(lib)))\
 				$(addprefix -l, $(subst lib,,$(basename $(notdir $(lib))))))  -ldl #-luuid
 DEBUGFLAGS	=	-g3

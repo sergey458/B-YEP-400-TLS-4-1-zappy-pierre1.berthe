@@ -35,4 +35,27 @@ bool forward(trantors_t *trantor, global_map_t *my_map);
 bool turn_left(trantors_t *trantor, global_map_t *my_map);
 bool turn_right(trantors_t *trantor, global_map_t *my_map);
 
+int elevate_level_three(trantors_t **trantors,
+    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate_level_two(trantors_t **trantors,
+    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate_level_four(trantors_t **trantors,
+    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate_level_five(trantors_t **trantors,
+    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate_level_six(trantors_t **trantors,
+    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate_level_seven(trantors_t **trantors,
+    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate_level_height(trantors_t **trantors,
+    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate(trantors_t **trantors, trantors_t *trantor, global_map_t *map);
+int elevate_two(trantors_t **trantors, trantors_t *trantor, global_map_t *map,
+    int nb_players_on_tile);
+static void destroy_egg(trantors_t **trantors, int i);
+static void eject_backward_two(trantors_t *trantor, global_map_t *my_map);
+static void eject_backward(trantors_t *trantor, global_map_t *my_map);
+static bool eject(trantors_t **trantors,trantors_t *trantor,
+    global_map_t *my_map);
+
 #endif /* !TRANTORS_HPP_ */

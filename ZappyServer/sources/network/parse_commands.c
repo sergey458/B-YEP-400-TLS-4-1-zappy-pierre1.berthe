@@ -122,6 +122,7 @@ static int parse_ai_commands(char * command_name, char **args, data_t *data)
     return status;
 }
 
+//need to create a new file more than 5 fonction in this file
 int parse_command(data_t *data)
 {
     char *command_name = NULL;

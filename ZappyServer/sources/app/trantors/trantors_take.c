@@ -21,8 +21,7 @@ static bool take_object_three(trantors_t *trantor, global_map_t *my_map,
         my_map->map[trantor->y][trantor->x]->thystame--;
         trantor->inventory[THYSTAME]++;
         return true;
-    }
-    else if (type == SIBUR &&
+    } else if (type == SIBUR &&
         my_map->map[trantor->y][trantor->x]->sibur > 0) {
         my_map->map[trantor->y][trantor->x]->sibur--;
         trantor->inventory[SIBUR]++;
@@ -34,12 +33,19 @@ static bool take_object_three(trantors_t *trantor, global_map_t *my_map,
 static bool take_object_two(trantors_t *trantor, global_map_t *my_map,
     food_type_t type)
 {
+    if (type == DERAUMERE &&
+        my_map->map[trantor->y][trantor->x]->deraumere > 0) {
+        my_map->map[trantor->y][trantor->x]->deraumere--;
+        trantor->inventory[DERAUMERE]++;
+        return true;
+    }
     if (type == MENDIANE &&
         my_map->map[trantor->y][trantor->x]->mendiane > 0) {
         my_map->map[trantor->y][trantor->x]->mendiane--;
         trantor->inventory[MENDIANE]++;
         return true;
-    } else if (type == PHIRAS &&
+    }
+    if (type == PHIRAS &&
         my_map->map[trantor->y][trantor->x]->phiras > 0) {
         my_map->map[trantor->y][trantor->x]->phiras--;
         trantor->inventory[PHIRAS]++;
@@ -59,11 +65,6 @@ bool take_object(trantors_t *trantor, global_map_t *my_map,
         my_map->map[trantor->y][trantor->x]->linemate > 0) {
         my_map->map[trantor->y][trantor->x]->linemate--;
         trantor->inventory[LINEMATE]++;
-        return true;
-    } else if (type == DERAUMERE &&
-        my_map->map[trantor->y][trantor->x]->deraumere > 0) {
-        my_map->map[trantor->y][trantor->x]->deraumere--;
-        trantor->inventory[DERAUMERE]++;
         return true;
     }
     if (take_object_two(trantor, my_map, type) == false) {

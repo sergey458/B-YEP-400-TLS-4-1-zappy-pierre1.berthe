@@ -15,6 +15,8 @@
 
 static void destroy_egg(trantors_t **trantors, int i)
 {
+    if (trantors[i]->isEgg == false)
+        return;
     free(trantors[i]);
     trantors[i] = NULL;
 }
@@ -64,11 +66,8 @@ static bool eject(trantors_t **trantors,trantors_t *trantor,
             continue;
         if (tmpx == trantors[i]->x && trantors[i]->y == tmpy) {
             count++;
-            if (trantors[i]->isEgg == false)
-                eject_backward(trantors[i], my_map);
-            else {
-                destroy_egg(trantors, i);
-            }
+            destroy_egg(trantors, i);
+            eject_backward(trantors[i], my_map);
         }
     }
     trantor->x = tmpx;

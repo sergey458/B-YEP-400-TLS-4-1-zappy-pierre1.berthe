@@ -43,4 +43,3 @@ void create_trantors(zappy_arg_t *zappy)
     }
     init_trantors(zappy, trantors);
 }
-

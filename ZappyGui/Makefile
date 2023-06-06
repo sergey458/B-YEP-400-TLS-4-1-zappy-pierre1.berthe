@@ -5,12 +5,9 @@
 ## Makefile
 ##
 
-## Variable to be modified
-rm = rm -rf
 
-TARGET = ../zappy_gui
-
-CXXFLAGS	=	-std=c++20 -Wall -Wextra -Wpedantic -Iincludes -MMD -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+CXXFLAGS	=	-std=c++20 -Wall -Wextra -Wpedantic -Iincludes -MMD
+LDFLAGS		=	-lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 SRC	=	$(addprefix sources/,							\
 			main.cpp						   			\
@@ -56,8 +53,7 @@ fclean:	clean
 re:	fclean
 	$(MAKE)
 
-debug:	CXXFLAGS+=-g3
+debug:	CXXFLAGS += -g3
 debug:	re
 
 .PHONY:	all	clean	re	debug
--include $(DEPENDS)

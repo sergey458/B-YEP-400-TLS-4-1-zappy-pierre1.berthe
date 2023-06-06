@@ -5,12 +5,12 @@
 ** trantors
 */
 
-#include "../../../includes/trantors.h"
-#include "../../../includes/args_parsing.h"
-#include "../../../includes/macro.h"
-#include "../../../includes/map_container.h"
 #include <stdlib.h>
 #include <stdio.h>
+#include "trantors.h"
+#include "args_parsing.h"
+#include "macro.h"
+#include "map_container.h"
 
 void free_trantors(trantors_t **trantors, int clientsNb) {
     for (int i = 0; i < clientsNb; i++) {

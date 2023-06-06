@@ -5,11 +5,10 @@
 ** fill_map
 */
 
-#include "../../../includes/map_container.h"
-#include "../../../includes/args_parsing.h"
-
 #include <math.h>
 #include <stdlib.h>
+#include "map_container.h"
+#include "args_parsing.h"
 
 static void fill_food_linemate(global_map_t *my_map, int food,
     int linemate)

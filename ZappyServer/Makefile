@@ -8,7 +8,17 @@
 ## path for each scripts
 SRC			=	$(addprefix sources/,							\
 				main.c											\
-				app/args_parsing.c								\
+				app/parsing/args_parsing.c						\
+				app/map/create_map.c							\
+				app/map/fill_map.c								\
+				app/trantors/trantors_eject.c					\
+				app/trantors/trantors_elevate_level.c			\
+				app/trantors/trantors_elevate.c					\
+				app/trantors/trantors_init.c					\
+				app/trantors/trantors_inventory.c				\
+				app/trantors/trantors_move.c					\
+				app/trantors/trantors_set.c						\
+				app/trantors/trantors_take.c					\
 				network/ai_communication/commands/broadcast.c 	\
 				network/ai_communication/commands/connect_nbr.c \
 				network/ai_communication/commands/eject.c 		\

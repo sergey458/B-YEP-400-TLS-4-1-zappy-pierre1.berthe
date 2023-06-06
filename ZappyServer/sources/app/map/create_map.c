@@ -10,8 +10,8 @@
 #include <string.h>
 #include <math.h>
 #include <stdlib.h>
-#include "../../../includes/macro.h"
-#include "../../../includes/map_container.h"
+#include "macro.h"
+#include "map_container.h"
 
 void fill_map(global_map_t *my_map);
 

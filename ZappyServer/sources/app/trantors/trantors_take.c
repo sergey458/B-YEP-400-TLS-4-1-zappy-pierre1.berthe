@@ -5,13 +5,13 @@
 ** trantors_take
 */
 
-#include "../../../includes/trantors.h"
-#include "../../../includes/args_parsing.h"
-#include "../../../includes/macro.h"
-#include "../../../includes/map_container.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdbool.h>
+#include "trantors.h"
+#include "args_parsing.h"
+#include "macro.h"
+#include "map_container.h"
 
 static bool take_object_three(trantors_t *trantor, global_map_t *my_map,
     food_type_t type)

@@ -14,8 +14,10 @@
 
 class parsingGUI {
     private:
-        int port = 4242;
-        std::string nameMachine = "127.0.0.1";
+        //4242
+        int port;
+        //127.0.0.1
+        std::string nameMachine;
     public:
         parsingGUI();
         ~parsingGUI();
@@ -25,6 +27,8 @@ class parsingGUI {
         int get_port(void);
         std::string get_nameMachine(void);
         int error_handling(int argc, char **argv);
+        bool check_port(std::string port);
+        bool check_nameMachine(std::string nameMachine);
 };
 
 #endif

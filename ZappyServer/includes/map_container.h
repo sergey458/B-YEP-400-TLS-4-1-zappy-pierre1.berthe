@@ -6,17 +6,17 @@
 */
 
 #ifndef MAP_CONTAINER_H_
-#define MAP_CONTAINER_H_
+    #define MAP_CONTAINER_H_
 
-#include "args_parsing.h"
+    #include "args_parsing.h"
 
-#define FOOD_DENSITY 0.5
-#define LINEMATE_DENSITY 0.3
-#define DERAUMERE_DENSITY 0.15
-#define SIBUR_DENSITY 0.1
-#define MENDIANE_DENSITY 0.1
-#define PHIRAS_DENSITY 0.08
-#define THYSTAME_DENSITY 0.05
+    #define FOOD_DENSITY 0.5
+    #define LINEMATE_DENSITY 0.3
+    #define DERAUMERE_DENSITY 0.15
+    #define SIBUR_DENSITY 0.1
+    #define MENDIANE_DENSITY 0.1
+    #define PHIRAS_DENSITY 0.08
+    #define THYSTAME_DENSITY 0.05
 
 typedef enum food_type_e {
     FOOD,

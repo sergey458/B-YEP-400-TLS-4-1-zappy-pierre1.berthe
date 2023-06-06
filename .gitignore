@@ -65,3 +65,6 @@ zappy_gui
 zappy_server
 debug
 unit_test
+
+# script tmp file
+coding-style-report*

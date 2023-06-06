@@ -6,11 +6,11 @@
 */
 
 #ifndef TRANTORS_HPP_
-#define TRANTORS_HPP_
+    #define TRANTORS_HPP_
 
-#include "map_container.h"
-#include "args_parsing.h"
-#include <stdbool.h>
+    #include "map_container.h"
+    #include "args_parsing.h"
+    #include <stdbool.h>
 
 typedef struct trantors_s {
     int x;

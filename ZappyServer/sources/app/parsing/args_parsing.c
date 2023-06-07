@@ -44,7 +44,7 @@ void handle_names(zappy_arg_t *zappy_arg_v, int argc, char **argv, int i)
 
 zappy_arg_t zappy_arg_init(int argc, char **argv)
 {
-    zappy_arg_t zappy_arg_v = {0, 0, 0, NULL, 0, 0, 0};
+    zappy_arg_t zappy_arg_v = {0, 0, 0, NULL, 0, 100, 0};
 
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "-p") == 0)

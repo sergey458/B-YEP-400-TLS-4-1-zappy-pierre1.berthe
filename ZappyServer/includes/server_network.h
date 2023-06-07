@@ -9,6 +9,7 @@
     #define MYTEAMS_SERVER_NETWORK_H
 
     #include "args_parsing.h"
+#include "map_container.h"
     #include <stdio.h>
     #include <stdlib.h>
     #include <string.h>
@@ -20,6 +21,9 @@
     #include <arpa/inet.h>
 
     #define MAX_CONNECTIONS 1000
+
+
+    typedef struct global_map_s global_map_t;
 
     enum cl_type {
         UNDEFINED,
@@ -42,6 +46,8 @@
         int current_client_index;
         client_t **clients;
         char **teams;
+        int team_cli_nbr;
+        global_map_t *map;
     } data_t;
 
     typedef struct command_s {

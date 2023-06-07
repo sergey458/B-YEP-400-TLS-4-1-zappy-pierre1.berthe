@@ -6,19 +6,26 @@
 */
 
 #include <stdio.h>
+#include <string.h>
 #include "args_parsing.h"
+#include "utils.h"
 
-void free_array(char **array)
+static void print_help(void)
 {
-    for (int i = 0; array[i] != NULL; i++)
-        free(array[i]);
-    free(array);
+    printf("USAGE: ./zappy_server -p port -x width -y height" \
+        "-n name1 name2 ... -c clientsNb -f freq\n");
+    printf("\tport\tis the port number\n");
+    printf("\twidth\tis the width of the world\n");
+    printf("\theight\tis the height of the world\n");
+    printf("\tnameX\tis the name of the team X\n");
+    printf("\tclientsNb\tis the number of authorized clients per team\n");
+    printf("\tfreq\tis the reciprocal of time unit for execution of actions\n");
 }
 
 void handle_names(zappy_arg_t *zappy_arg_v, int argc, char **argv, int i)
 {
     if (zappy_arg_v->names != NULL)
-        free_array(zappy_arg_v->names);
+        free_word_array(zappy_arg_v->names);
     zappy_arg_v->names = malloc(sizeof(char *) * (argc - i));
     int j = 0;
     for (; argv[i + j + 1] != NULL; j++) {
@@ -54,6 +61,10 @@ zappy_arg_t zappy_arg_init(int argc, char **argv)
             handle_names(&zappy_arg_v, argc, argv, i);
         if (strcmp(argv[i], "-debug") == 0)
             zappy_arg_v.debug = 1;
+        if (strcmp(argv[i], "--help") == 0) {
+            print_help();
+            exit(0);
+        }
     }
     return (zappy_arg_v);
 }

@@ -7,7 +7,6 @@
 
 ## path for each scripts
 SRC			=	$(addprefix sources/,							\
-				main.c											\
 				app/parsing/args_parsing.c						\
 				app/map/create_map.c							\
 				app/map/fill_map.c								\

@@ -14,6 +14,7 @@
 #include "map.hpp"
 #include "sphere.hpp"
 #include "parsing.hpp"
+#include "client_network.hpp"
 
 int main(int ac, char **av)
 {
@@ -29,8 +30,8 @@ int main(int ac, char **av)
     }
     std::cout << "ip: " << parser.get_nameMachine() << std::endl;
     std::cout << "port: " << parser.get_port() << std::endl;
-    // ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
-    //client.launch_client();
+    ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
+    client.launch_client();
     Zappy_gui::Window window(1300, 800, "Zappy");
     Zappy_gui::Text text("Hello World");
     Zappy_gui::Camera camera(10, 10, 10, 0, 0, 0, 0, 1, 0, 0, 45, 0);

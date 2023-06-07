@@ -23,7 +23,7 @@ int concat_str(char **str_origin, const char *str_append)
         return 84;
     strcpy(result, *str_origin);
     strcat(result, str_append);
-    free(str_origin);
+    free(*str_origin);
     *str_origin = result;
     return 0;
 }

@@ -22,6 +22,7 @@ data_t *init_data(void)
 
     data->current_client_index = -1;
     data->clients = init_clients();
+    // TODO set teams
     return data;
 }
 
@@ -43,21 +44,23 @@ static void listen_to_inputs(struct sockaddr_in *addr, int server_fd)
     free_data(data);
 }
 
-int launch_server(unsigned int port)
+int launch_server(zappy_arg_t *zappy_args)
 {
     int server_fd = socket(PF_INET, SOCK_STREAM, 0);
-    struct sockaddr_in my_addr = get_sockaddr(inet_addr("127.0.0.1"), port);
+    struct sockaddr_in my_addr = get_sockaddr(inet_addr("127.0.0.1"),
+        zappy_args->port);
 
     if (server_fd < 0)
         return 84;
-    setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &(int) { 1 }, sizeof(int));
+    setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR,
+        &(int) { 1 }, sizeof(int));
     if (bind(server_fd, (const struct sockaddr *) &my_addr,
     sizeof(struct sockaddr_in)) < 0)
         return 84;
     if (listen(server_fd, MAX_CONNECTIONS) < 0)
         return 84;
     // init_save_dirs();
-    printf("Listening on port %i...\n", port);
+    printf("Listening on port %i...\n", zappy_args->port);
     listen_to_inputs(&my_addr, server_fd);
     close(server_fd);
     return 0;

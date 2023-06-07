@@ -5,12 +5,12 @@
 ** trantors_move
 */
 
-#include "../../../includes/trantors.h"
-#include "../../../includes/args_parsing.h"
-#include "../../../includes/macro.h"
-#include "../../../includes/map_container.h"
 #include <stdlib.h>
 #include <stdio.h>
+#include "trantors.h"
+#include "args_parsing.h"
+#include "macro.h"
+#include "map_container.h"
 
 static void forward_two(trantors_t *trantor, global_map_t *my_map)
 {
@@ -50,11 +50,11 @@ bool turn_left(trantors_t *trantor, global_map_t *my_map)
 {
     if (trantor->orientation == NORTH)
         trantor->orientation = WEST;
-    else if (trantor->orientation == EAST)
+    if (trantor->orientation == EAST)
         trantor->orientation = NORTH;
-    else if (trantor->orientation == SOUTH)
+    if (trantor->orientation == SOUTH)
         trantor->orientation = EAST;
-    else if (trantor->orientation == WEST)
+    if (trantor->orientation == WEST)
         trantor->orientation = SOUTH;
     return true;
 }
@@ -63,11 +63,11 @@ bool turn_right(trantors_t *trantor, global_map_t *my_map)
 {
     if (trantor->orientation == NORTH)
         trantor->orientation = EAST;
-    else if (trantor->orientation == WEST)
+    if (trantor->orientation == WEST)
         trantor->orientation = NORTH;
-    else if (trantor->orientation == SOUTH)
+    if (trantor->orientation == SOUTH)
         trantor->orientation = WEST;
-    else if (trantor->orientation == EAST)
+    if (trantor->orientation == EAST)
         trantor->orientation = SOUTH;
     return true;
 }

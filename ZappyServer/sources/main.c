@@ -33,7 +33,6 @@ int main(int ac, char **av)
         return 0;
     }
     zappy_arg_t zappy_arg_v = args_parser(ac, av);
-    print_zappy_arg(zappy_arg_v);
-    launch_server(zappy_arg_v.port);
+    launch_server(&zappy_arg_v);
     return 0;
 }

@@ -6,30 +6,61 @@
 ##
 
 ## path for each scripts
-SRC			=	$(addprefix sources/,						\
-				main.c										\
-				app/instructions/send.c						\
-				app/parse_instruction.c 					\
-				app/args_parsing.c							\
-			   	network/launch_server.c						\
-			   	network/handle_clients.c 					\
-				network/single_client_lifecycle.c			\
-				network/welcome_single_client.c				\
-				network/read_client.c						\
-				network/write_to_client.c					\
-				network/get_client.c						\
-				utils/concat_str.c							\
-				utils/str_to_word_array.c					\
-				utils/free_word_array.c						\
-				utils/generate_uuid.c						\
-				utils/get_file_length.c						\
-				utils/get_sockaddr.c						\
-				utils/inttos.c								\
-				utils/word_array_len.c						\
-				utils/revstr.c								\
-				utils/parse_quotes.c						\
-				utils/rm_line_from_file.c					\
-				utils/is_int.c                              \
+SRC			=	$(addprefix sources/,							\
+				main.c											\
+				app/parsing/args_parsing.c						\
+				app/map/create_map.c							\
+				app/map/fill_map.c								\
+				app/trantors/trantors_eject.c					\
+				app/trantors/trantors_elevate_level.c			\
+				app/trantors/trantors_elevate.c					\
+				app/trantors/trantors_init.c					\
+				app/trantors/trantors_inventory.c				\
+				app/trantors/trantors_move.c					\
+				app/trantors/trantors_set.c						\
+				app/trantors/trantors_take.c					\
+				network/ai_communication/commands/broadcast.c 	\
+				network/ai_communication/commands/connect_nbr.c \
+				network/ai_communication/commands/eject.c 		\
+				network/ai_communication/commands/fork.c 		\
+				network/ai_communication/commands/forward.c 	\
+				network/ai_communication/commands/incantation.c \
+				network/ai_communication/commands/inventory.c 	\
+				network/ai_communication/commands/left.c 		\
+				network/ai_communication/commands/look.c 		\
+				network/ai_communication/commands/right.c 		\
+				network/ai_communication/commands/set.c 		\
+				network/ai_communication/commands/take.c 		\
+				network/gui_communication/commands/bct.c 		\
+				network/gui_communication/commands/mct.c 		\
+				network/gui_communication/commands/msz.c 		\
+				network/gui_communication/commands/pin.c 		\
+				network/gui_communication/commands/plv.c 		\
+				network/gui_communication/commands/ppo.c 		\
+				network/gui_communication/commands/send.c		\
+				network/gui_communication/commands/sgt.c 		\
+				network/gui_communication/commands/sst.c 		\
+				network/gui_communication/commands/tna.c 		\
+			   	network/launch_server.c							\
+			   	network/handle_clients.c 						\
+				network/single_client_lifecycle.c				\
+				network/welcome_single_client.c					\
+				network/parse_commands.c 						\
+				network/read_client.c							\
+				network/write_to_client.c						\
+				network/get_client.c							\
+				utils/concat_str.c								\
+				utils/str_to_word_array.c						\
+				utils/free_word_array.c							\
+				utils/generate_uuid.c							\
+				utils/get_file_length.c							\
+				utils/get_sockaddr.c							\
+				utils/inttos.c									\
+				utils/word_array_len.c							\
+				utils/revstr.c									\
+				utils/parse_quotes.c							\
+				utils/rm_line_from_file.c						\
+				utils/is_int.c                              	\
 				)
 MAIN		=	sources/main.c
 TEST		=	tests/unit_test.c
@@ -49,9 +80,10 @@ DEBUGBIN	=	debug
 TESTBIN		=	unit_test
 
 ## flags
-CFLAGS		=	-Wextra -Wall $(addprefix -I, $(INCLUDEPATH))
-LDFLAGS		=	$(foreach lib, $(LIBS), $(addprefix -L, $(dir $(lib)))\
-				$(addprefix -l, $(subst lib,,$(basename $(notdir $(lib))))))  -ldl #-luuid
+CFLAGS		=	-Wextra -Wall $(addprefix -I, $(INCLUDEPATH)) -lm
+LDFLAGS		=	$(foreach lib, $(LIBS), $(addprefix -L, $(dir $(lib)))		\
+				$(addprefix -l, $(subst lib,,$(basename $(notdir $(lib))))))\
+				-ldl #-luuid
 DEBUGFLAGS	=	-g3
 TESTFLAGS	=	-lcriterion
 

@@ -5,24 +5,34 @@
 ## Makefile
 ##
 
-CXXFLAGS	=	-std=c++20 -Wall -Wextra -Wpedantic -Iincludes -MMD
 
-SRC	=		sources/main.cpp								\
-			sources/parsing.cpp								\
-			sources/app/commands/send.cpp						\
-			sources/app/parse_command.cpp 					\
-			sources/app/parse_event.cpp 						\
-			sources/network/launch_client.cpp					\
-			sources/network/select_flow.cpp					\
-			sources/network/read_inputs.cpp					\
-			sources/network/write_outputs.cpp					\
-			sources/utils/str_to_word_array.cpp				\
-			sources/utils/get_file_length.cpp					\
-			sources/utils/get_sockaddr.cpp					\
-			sources/utils/revstr.cpp							\
-			sources/utils/parse_quotes.cpp					\
-			sources/utils/str_to_time.cpp						\
-			sources/utils/is_int.cpp 							\
+CXXFLAGS	=	-std=c++20 -Wall -Wextra -Wpedantic -Iincludes -MMD
+LDFLAGS		=	-lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+
+SRC	=	$(addprefix sources/,							\
+			main.cpp						   			\
+			window.cpp	                    			\
+			text.cpp	                      			\
+			camera.cpp	                    			\
+			cube.cpp	                      			\
+			map.cpp		                      			\
+			sphere.cpp	                    			\
+			parsing.cpp							      	\
+			network/commands/send.cpp					\
+			network/parse_command.cpp 					\
+			network/parse_event.cpp 					\
+			network/launch_client.cpp					\
+			network/select_flow.cpp						\
+			network/read_inputs.cpp						\
+			network/write_outputs.cpp					\
+			utils/str_to_word_array.cpp					\
+			utils/get_file_length.cpp					\
+			utils/get_sockaddr.cpp						\
+			utils/revstr.cpp					    	\
+			utils/parse_quotes.cpp						\
+			utils/str_to_time.cpp				   		\
+			utils/is_int.cpp 				    		\
+			)
 
 OBJ	=	$(SRC:.cpp=.o)
 DEPENDS	=	$(SRC:.cpp=.d)
@@ -43,8 +53,7 @@ fclean:	clean
 re:	fclean
 	$(MAKE)
 
-debug:	CXXFLAGS+=-g3
+debug:	CXXFLAGS += -g3
 debug:	re
 
 .PHONY:	all	clean	re	debug
--include $(DEPENDS)

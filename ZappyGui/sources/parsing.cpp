@@ -48,25 +48,7 @@ bool parsingGUI::check_port(std::string port)
 bool parsingGUI::check_nameMachine(std::string nameMachine)
 {
     for( int i = 0; i < nameMachine.length(); i++ ) {
-        if(nameMachine[i] == '0')
-            continue;
-        if(nameMachine[i] == '1')
-            continue;
-        if(nameMachine[i] == '2')
-            continue;
-        if(nameMachine[i] == '3')
-            continue;
-        if(nameMachine[i] == '4')
-            continue;
-        if(nameMachine[i] == '5')
-            continue;
-        if(nameMachine[i] == '6')
-            continue;
-        if(nameMachine[i] == '7')
-            continue;
-        if(nameMachine[i] == '8')
-            continue;
-        if(nameMachine[i] == '9')
+        if(nameMachine[i] >= '0' && nameMachine[i] <= '9')
             continue;
         if(nameMachine[i] == '.')
             continue;
@@ -119,8 +101,10 @@ int parsingGUI::parseArgs(int argc, char **argv)
             port = stoi(allArgs[i + 1]);
         if (allArgs[i] == "-h")
             nameMachine = allArgs[i + 1];
-        if (allArgs[i] == "--help")
+        if (allArgs[i] == "--help") {
             print_help();
+            return 1;
+        }
     }
     return 0;
 }

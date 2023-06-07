@@ -5,21 +5,23 @@
 ** trantors
 */
 
-#include "../../../includes/trantors.h"
-#include "../../../includes/args_parsing.h"
-#include "../../../includes/macro.h"
-#include "../../../includes/map_container.h"
 #include <stdlib.h>
 #include <stdio.h>
+#include "trantors.h"
+#include "args_parsing.h"
+#include "macro.h"
+#include "map_container.h"
 
-void free_trantors(trantors_t **trantors, int clientsNb) {
+void free_trantors(trantors_t **trantors, int clientsNb)
+{
     for (int i = 0; i < clientsNb; i++) {
         free(trantors[i]);
     }
     free(trantors);
 }
 
-static void init_trantors(zappy_arg_t *zappy, trantors_t **trantors) {
+static void init_trantors(zappy_arg_t *zappy, trantors_t **trantors)
+{
     for (int i = 0; i < zappy->clientsNb; i++) {
         trantors[i]->x = rand() % zappy->width;
         trantors[i]->y = rand() % zappy->height;
@@ -28,7 +30,8 @@ static void init_trantors(zappy_arg_t *zappy, trantors_t **trantors) {
     }
 }
 
-void create_trantors(zappy_arg_t *zappy) {
+void create_trantors(zappy_arg_t *zappy)
+{
     trantors_t **trantors;
     trantors = malloc(sizeof(trantors_t *) * zappy->clientsNb);
     if (trantors == NULL)
@@ -40,4 +43,3 @@ void create_trantors(zappy_arg_t *zappy) {
     }
     init_trantors(zappy, trantors);
 }
-

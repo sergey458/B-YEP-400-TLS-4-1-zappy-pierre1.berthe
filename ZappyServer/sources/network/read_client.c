@@ -24,7 +24,7 @@ const unsigned int size)
     if ((*client)->input == NULL) {
         (*client)->input = strdup(clean_cmd);
     } else {
-        (*client)->input = concat_str((*client)->input, clean_cmd);
+        concat_str(&((*client)->input), clean_cmd);
     }
     free(clean_cmd);
 }
@@ -52,7 +52,7 @@ void read_selected_client(data_t *data)
         bufferize_cmd(&cli, buffer, size);
         if (buffer[size - 1] != '\n')
             return;
-        parse_instruction(data);
+        parse_command(data);
         free(cli->input);
         cli->input = NULL;
     } else if (size == 0) {

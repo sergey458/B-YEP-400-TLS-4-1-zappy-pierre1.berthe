@@ -57,22 +57,23 @@ static int handle_new_client(data_t *data)
 {
     client_t *client = data->clients[data->current_client_index];
 
-    if (client->is_init == 0) {
-        if (strcmp(client->input, "GRAPHIC") == 0) {
-            client->type = GRAPHIC;
-            client->is_init = 1;
-            return 0;
-        }
-        if (does_team_exist(client->team_name, data)) {
-            client->type = AI;
-            client->team_name = strdup(client->input);
-            client->is_init = 1;
-            // TODO  CLIENT-NUM indicates the number of slots available on the server for the TEAM-NAME team.
-            // If this number is greater than or equal to 1, a new client can connect. Otherwise, the connection is
-            // aborted.
-            // TODO  X and Y indicate the world’s dimensions.
-            return 0;
-        }
+    if (client->is_init)
+        return -1;
+    if (strcmp(client->input, "GRAPHIC") == 0) {
+        printf("New graphic client\n");
+        client->type = GRAPHIC;
+        client->is_init = 1;
+        return 0;
+    }
+    if (does_team_exist(client->team_name, data)) {
+        printf("New AI client\n");
+        client->type = AI;
+        client->team_name = strdup(client->input);
+        client->is_init = 1;
+        // TODO  CLIENT-NUM indicates the number of slots available on the server for the TEAM-NAME team.
+        // If this number is greater than or equal to 1, a new client can connect. Otherwise, the connection is
+        // aborted.
+        // TODO  X and Y indicate the world’s dimensions.
         return 0;
     }
     return 0;

@@ -42,7 +42,6 @@ static void listen_to_inputs(struct sockaddr_in *addr, int server_fd, zappy_arg_
 
     data = init_data(zappy_args);
     while (1) {
-        if (data->map->freq)
         select_clients(addr, server_fd, data);
     }
     free_data(data);

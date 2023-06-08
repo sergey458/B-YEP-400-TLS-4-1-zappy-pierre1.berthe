@@ -8,11 +8,11 @@
 
 import sys
 import asyncio
-from enum import StrEnum
+from enum import Enum
 import socket
 
 
-class Command(StrEnum):
+class Command(Enum):
     Forward = "Forward"
     Right = "Right"
     Left = "Left"

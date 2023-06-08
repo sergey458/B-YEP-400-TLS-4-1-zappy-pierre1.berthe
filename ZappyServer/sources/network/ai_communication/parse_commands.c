@@ -6,7 +6,7 @@
 */
 
 #include "server_network.h"
-#include "commands.h"
+#include "ai_commands.h"
 
 static const command_t AI_COMMANDS[] = {
     {"Forward", &cmd_forward},
@@ -36,6 +36,6 @@ int parse_ai_commands(char * command_name, char **args, data_t *data)
         }
     }
     if (AI_COMMANDS[i].name == NULL)
-        status = handle_command_not_found(data);
+        status = error_cmd_not_found(data);
     return status;
 }

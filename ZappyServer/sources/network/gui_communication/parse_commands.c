@@ -7,6 +7,7 @@
 
 #include "server_network.h"
 #include "commands.h"
+#include "gui_commands.h"
 
 static const command_t GUI_COMMANDS[] = {
     {"msz", &cmd_msz},
@@ -33,6 +34,6 @@ int parse_gui_commands(char *command_name, char **args, data_t *data)
         }
     }
     if (GUI_COMMANDS[i].name == NULL)
-        status = handle_command_not_found(data);
+        status = error_cmd_not_found(data);
     return status;
 }

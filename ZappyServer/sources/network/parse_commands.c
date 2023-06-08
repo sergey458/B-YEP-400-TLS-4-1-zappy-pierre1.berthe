@@ -50,18 +50,6 @@ static int handle_new_client(data_t *data)
     return 0;
 }
 
-int handle_command_not_found(data_t *data)
-{
-    client_t *client = data->clients[data->current_client_index];
-
-    if (client->type == GRAPHIC) {
-        add_output(&client, "suc\n");
-    } else if (client->type == AI) {
-        add_output(&client, "ko\n");
-    }
-    return 0;
-}
-
 //need to create a new file more than 5 fonction in this file
 int parse_command(data_t *data)
 {

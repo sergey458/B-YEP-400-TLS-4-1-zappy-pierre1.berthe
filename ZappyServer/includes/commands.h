@@ -9,6 +9,12 @@
     #define COMMANDS_H_
     #include "server_network.h"
 
+    // network/
+    int handle_command_not_found(data_t *data);
+
+    // network/ai_communication/
+    int parse_ai_commands(char * command_name, char **args, data_t *data);
+
     // network/ai_communication/commands/
     int cmd_bct(data_t *data, char **args);
     int cmd_mct(data_t *data, char **args);
@@ -19,6 +25,9 @@
     int cmd_sgt(data_t *data, char **args);
     int cmd_sst(data_t *data, char **args);
     int cmd_tna(data_t *data, char **args);
+
+    // network/gui_communication/
+    int parse_gui_commands(char *command_name, char **args, data_t *data);
 
     // network/gui_communication/commands/
     int cmd_broadcast(data_t *data, char **args);

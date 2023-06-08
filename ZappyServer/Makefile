@@ -18,6 +18,7 @@ SRC			=	$(addprefix sources/,							\
 				app/trantors/trantors_move.c					\
 				app/trantors/trantors_set.c						\
 				app/trantors/trantors_take.c					\
+				network/ai_communication/parse_commands.c 		\
 				network/ai_communication/commands/broadcast.c 	\
 				network/ai_communication/commands/connect_nbr.c \
 				network/ai_communication/commands/eject.c 		\
@@ -30,6 +31,7 @@ SRC			=	$(addprefix sources/,							\
 				network/ai_communication/commands/right.c 		\
 				network/ai_communication/commands/set.c 		\
 				network/ai_communication/commands/take.c 		\
+				network/gui_communication/parse_commands.c 		\
 				network/gui_communication/commands/bct.c 		\
 				network/gui_communication/commands/mct.c 		\
 				network/gui_communication/commands/msz.c 		\

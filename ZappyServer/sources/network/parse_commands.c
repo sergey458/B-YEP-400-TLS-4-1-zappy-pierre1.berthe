@@ -14,35 +14,6 @@
 #include "commands.h"
 #include "utils.h"
 
-static const command_t GUI_COMMANDS[] = {
-    {"msz", &cmd_msz},
-    {"bct", &cmd_bct},
-    {"mct", &cmd_mct},
-    {"tna", &cmd_tna},
-    {"ppo", &cmd_ppo},
-    {"plv", &cmd_plv},
-    {"pin", &cmd_pin},
-    {"sgt", &cmd_sgt},
-    {"sst", &cmd_sst},
-    {NULL, NULL}
-};
-
-static const command_t AI_COMMANDS[] = {
-    {"Forward", &cmd_forward},
-    {"Right", &cmd_right},
-    {"Left", &cmd_left},
-    {"Look", &cmd_look},
-    {"Inventory", &cmd_inventory},
-    {"Broadcast", &cmd_broadcast},
-    {"Connect_nbr", &cmd_connect_nbr},
-    {"Fork", &cmd_fork},
-    {"Eject", &cmd_eject},
-    {"Take", &cmd_take},
-    {"Set", &cmd_set},
-    {"Incantation", &cmd_incantation},
-    {NULL, NULL}
-};
-
 static int does_team_exist(char *team_name, data_t *data)
 {
     if (team_name == NULL)
@@ -79,7 +50,7 @@ static int handle_new_client(data_t *data)
     return 0;
 }
 
-static int handle_command_not_found(data_t *data)
+int handle_command_not_found(data_t *data)
 {
     client_t *client = data->clients[data->current_client_index];
 
@@ -89,38 +60,6 @@ static int handle_command_not_found(data_t *data)
         add_output(&client, "ko\n");
     }
     return 0;
-}
-
-static int parse_gui_commands(char *command_name, char **args, data_t *data)
-{
-    int i = 0;
-    int status = -1;
-
-    for (; GUI_COMMANDS[i].name != NULL; i++) {
-        if (strcmp(command_name, GUI_COMMANDS[i].name) == 0) {
-            status = GUI_COMMANDS[i].func(data, args);
-            break;
-        }
-    }
-    if (GUI_COMMANDS[i].name == NULL)
-        status = handle_command_not_found(data);
-    return status;
-}
-
-static int parse_ai_commands(char * command_name, char **args, data_t *data)
-{
-    int i = 0;
-    int status = -1;
-
-    for (; AI_COMMANDS[i].name != NULL; i++) {
-        if (strcmp(command_name, AI_COMMANDS[i].name) == 0) {
-            status = AI_COMMANDS[i].func(data, args);
-            break;
-        }
-    }
-    if (AI_COMMANDS[i].name == NULL)
-        status = handle_command_not_found(data);
-    return status;
 }
 
 //need to create a new file more than 5 fonction in this file

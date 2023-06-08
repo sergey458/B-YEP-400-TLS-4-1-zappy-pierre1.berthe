@@ -3,17 +3,18 @@
 - [Zappy](#zappy)
   - [Zappy Ai](#zappy-ai)
   - [Zappy Gui](#zappy-gui)
-    - [Installation](#installation)
+    - [Installation on fedora](#installation-on-fedora)
       - [Install required libraries](#install-required-libraries)
       - [Build raylib using make](#build-raylib-using-make)
     - [Build](#build)
+    - [More information](#more-information)
   - [Zappy Server](#zappy-server)
 
 ## Zappy Ai
 
 ## Zappy Gui
 
-### Installation
+### Installation on fedora
 
 #### Install required libraries
 
@@ -50,5 +51,9 @@ If you have an error wen compiling the ZappyGui binary, you can add the raylib l
 ```bash
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 ```
+
+### More information
+
+You can find more information about raylib on the [official website](https://www.raylib.com/) or on the [Github repository](https://github.com/raysan5/raylib).
 
 ## Zappy Server

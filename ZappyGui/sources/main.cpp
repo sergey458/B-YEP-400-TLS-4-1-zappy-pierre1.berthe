@@ -29,44 +29,44 @@ int main(int ac, char **av)
     gui_struct gui;
 
     // Put a trantor and each item on the same case
-    gui.create_trantor(2.0, 0, 1.0, Team_blue);
-    gui.create_item(2, 0, 1, Food);
-    gui.create_item(2, 0, 1, Linemate);
-    gui.create_item(2, 0, 1, Deraumere);
-    gui.create_item(2, 0, 1, Sibur);
-    gui.create_item(2, 0, 1, Mendiane);
-    gui.create_item(2, 0, 1, Phiras);
-    gui.create_item(2, 0, 1, Thystame);
+    gui.create_trantor(2, 1, Team_blue);
+    gui.create_item(2, 1, Food);
+    gui.create_item(2, 1, Linemate);
+    gui.create_item(2, 1, Deraumere);
+    gui.create_item(2, 1, Sibur);
+    gui.create_item(2, 1, Mendiane);
+    gui.create_item(2, 1, Phiras);
+    gui.create_item(2, 1, Thystame);
 
     // Put a trantor and each item on the same case near the previous one
-    gui.create_trantor(3.0, 0, 1.0, Team_red);
-    gui.create_item(3, 0, 1, Food);
-    gui.create_item(3, 0, 1, Linemate);
-    gui.create_item(3, 0, 1, Deraumere);
-    gui.create_item(3, 0, 1, Sibur);
-    gui.create_item(3, 0, 1, Mendiane);
-    gui.create_item(3, 0, 1, Phiras);
-    gui.create_item(3, 0, 1, Thystame);
+    gui.create_trantor(3, 1, Team_red);
+    gui.create_item(3, 1, Food);
+    gui.create_item(3, 1, Linemate);
+    gui.create_item(3, 1, Deraumere);
+    gui.create_item(3, 1, Sibur);
+    gui.create_item(3, 1, Mendiane);
+    gui.create_item(3, 1, Phiras);
+    gui.create_item(3, 1, Thystame);
 
     // Put a trantor and each item on the same case near the previous one
-    gui.create_trantor(2.0, 0, 2.0, Team_lightgray);
-    gui.create_item(2, 0, 2, Food);
-    gui.create_item(2, 0, 2, Linemate);
-    gui.create_item(2, 0, 2, Deraumere);
-    gui.create_item(2, 0, 2, Sibur);
-    gui.create_item(2, 0, 2, Mendiane);
-    gui.create_item(2, 0, 2, Phiras);
-    gui.create_item(2, 0, 2, Thystame);
+    gui.create_trantor(2, 2, Team_lightgray);
+    gui.create_item(2, 2, Food);
+    gui.create_item(2, 2, Linemate);
+    gui.create_item(2, 2, Deraumere);
+    gui.create_item(2, 2, Sibur);
+    gui.create_item(2, 2, Mendiane);
+    gui.create_item(2, 2, Phiras);
+    gui.create_item(2, 2, Thystame);
 
     // Put a trantor and each item on the same case near the previous one
-    gui.create_trantor(3.0, 0, 2.0, Team_yellow);
-    gui.create_item(3, 0, 2, Food);
-    gui.create_item(3, 0, 2, Linemate);
-    gui.create_item(3, 0, 2, Deraumere);
-    gui.create_item(3, 0, 2, Sibur);
-    gui.create_item(3, 0, 2, Mendiane);
-    gui.create_item(3, 0, 2, Phiras);
-    gui.create_item(3, 0, 2, Thystame);
+    gui.create_trantor(3, 2, Team_yellow);
+    gui.create_item(3, 2, Food);
+    gui.create_item(3, 2, Linemate);
+    gui.create_item(3, 2, Deraumere);
+    gui.create_item(3, 2, Sibur);
+    gui.create_item(3, 2, Mendiane);
+    gui.create_item(3, 2, Phiras);
+    gui.create_item(3, 2, Thystame);
 
     gui.loop();
     

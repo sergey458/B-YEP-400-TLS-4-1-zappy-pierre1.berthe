@@ -28,7 +28,7 @@
 #define STATUS_LENGTH 0.5
 
 //Item size
-#define ITEM_RADIUS 0.2
+#define ITEM_RADIUS 0.1
 
 // Team color
 #define NO_TEAM Color{0, 0, 0, 255} //Temporary [TODO]
@@ -55,6 +55,38 @@
 #define Phiras Color{0, 255, 255, 255}// cyan
 #define Thystame Color{255, 255, 255, 255}// white
 
+//Item position
+#define Food_x -0.40
+#define Food_z 0.0
+
+#define Linemate_x 0.40
+#define Linemate_z -0.40
+
+#define Deraumere_x -0.40
+#define Deraumere_z -0.40
+
+#define Sibur_x 0.0
+#define Sibur_z 0.40
+
+#define Mendiane_x 0.40
+#define Mendiane_z 0.40
+
+#define Phiras_x 0.0
+#define Phiras_z -0.40
+
+#define Thystame_x -0.40
+#define Thystame_z 0.40
+
+#define Food_y 0.40
+#define Linemate_y 0.40
+#define Deraumere_y 0.40
+#define Sibur_y 0.40
+#define Mendiane_y 0.40
+#define Phiras_y 0.40
+#define Thystame_y 0.40
+
+
+
 class gui_struct {
     public:
         gui_struct();
@@ -73,6 +105,12 @@ class gui_struct {
         Zappy_gui::Camera camera_;
         Zappy_gui::Map map_;
 
+        int Number_of_team;
+        std::string blue_team_name;
+        std::string red_team_name;
+        std::string lightgray_team_name;
+        std::string yellow_team_name;
+
         // @brief Vector of trantor and there status
         // @brief Trantor colored by team
         // @brief Trantor Status : elevation, pick up, put down, etc...
@@ -83,5 +121,7 @@ class gui_struct {
 
 
 };
+
+bool Compare_Color(Color color1, Color color2);
 
 #endif //ZAPPYGUI_GUI_STRUCT_HPP

@@ -73,7 +73,7 @@ int get_direction(trantors_t *Tsrc, trantors_t *Tdest, int dr, zappy_arg_t *zap)
     return 0;
 }
 
-int calculate_brodcast(trantors_t *Tsrc, trantors_t *Tdest, zappy_arg_t *zap)
+int calculate_broadcast(trantors_t *Tsrc, trantors_t *Tdest, zappy_arg_t *zap)
 {
     float sphere[9];
     int direction0to8 = 0;

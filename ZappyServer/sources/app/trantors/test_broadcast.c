@@ -26,7 +26,7 @@ int main(void)
 
     zappy->width = 10;
     zappy->height = 10;
-    orientationTrantorOUT = calculate_brodcast(trantorsOUT, trantorsIN, zappy);
+    orientationTrantorOUT = calculate_broadcast(trantorsOUT, trantorsIN, zappy);
     for (int i = zappy->height; i > 0; i--) {
         for (int j = 1; j <= zappy->width; j++) {
             if ((i == trantorsOUT->y && j == trantorsOUT->x) || (i == trantorsIN->y && j == trantorsIN->x)) {

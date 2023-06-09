@@ -25,14 +25,21 @@ class gui_struct {
         int loop();
 
         // @brief Create an Trantor on the map
-        // @param x, y, z : position of the Trantor
+        // @param x, z : position of the Trantor
         // @param team_color : color of the Trantor
-        void create_trantor(float x, float z, Color team_color); //Also set status as EGG
+        void create_trantor(int x, int z, Color team_color); //Also set status as EGG
 
         // @brief Create an item on the map
         // @param x, y, z : position of the item
         // @param item_type : type of the item (Food, Linemate, etc...)
-        void create_item(float x, float z, Color item_type); 
+        void create_item(int x, int z, Color item_type); 
+
+        // @brief iterate through each item and calculate the height to add to the item
+        // @param x, z : position of the item
+        // @param item_type : type of the item (Food, Linemate, etc...)
+        int count_item_on_case(int x, int z, Color item_type);
+
+        int count_trantor_on_case(int x, int z);
 
     private:
         Zappy_gui::Window window_;
@@ -49,10 +56,11 @@ class gui_struct {
         // @brief Vector of trantor and there status
         // @brief Trantor colored by team
         // @brief Trantor Status : elevation, pick up, put down, etc...
-        std::vector<std::pair<Zappy_gui::Cube, Zappy_gui::Cube>> trantor_status;
+        std::vector<std::pair<std::pair<Zappy_gui::Cube, Zappy_gui::Cube>,std::pair<int, int>>> trantor_status;
 
         // @brief Vector of item
-        std::vector<Zappy_gui::Sphere> items; //Food and Stones
+        // std::vector<Zappy_gui::Sphere> items; //Food and Stones
+        std::vector<std::pair<std::pair<Zappy_gui::Sphere, Color>, std::pair<int, int>>> items; //Food and Stones
 
 
 };

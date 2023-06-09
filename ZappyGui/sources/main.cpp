@@ -68,6 +68,21 @@ int main(int ac, char **av)
     gui.create_item(3, 2, Phiras);
     gui.create_item(3, 2, Thystame);
 
+    // Put two trantor on the same case and 4 Food
+    gui.create_trantor(7, 3, Team_blue);
+    gui.create_trantor(7, 3, Team_red);
+    gui.create_item(7, 3, Food);
+    gui.create_item(7, 3, Food);
+    gui.create_item(7, 3, Food);
+    gui.create_item(7, 3, Food);
+
+    // Put 5 food on the same case
+    gui.create_item(7, 4, Food);
+    gui.create_item(7, 4, Food);
+    gui.create_item(7, 4, Food);
+    gui.create_item(7, 4, Food);
+    gui.create_item(7, 4, Food);
+
     gui.loop();
     
     return 0;

@@ -25,7 +25,7 @@ namespace Zappy_gui
     void Sphere::Draw()
     {
         float semi_tale = 0.5;
-        DrawSphere(Vector3{sphereX - semi_tale, 0.15, sphereZ - semi_tale}, sphereRadius, sphereColor);
+        DrawSphere(Vector3{sphereX - semi_tale, sphereY, sphereZ - semi_tale}, sphereRadius, sphereColor);
         DrawSphereWires(Vector3{sphereX - semi_tale, 0.15, sphereZ - semi_tale}, sphereRadius, 1, 1, BLACK);
     }
 }

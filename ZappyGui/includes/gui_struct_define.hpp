@@ -15,10 +15,10 @@
 
 //Trantor Team color
 #define NO_TEAM Color{0, 0, 0, 255} //Temporary [TODO]
-#define Team_blue Color{230, 41, 55, 255}
-#define Team_red Color{0, 121, 241, 255}
+#define Team_blue Color{41, 55, 230, 255}
+#define Team_red Color{241, 21, 0, 255}
 #define Team_lightgray Color{200, 200, 200, 255}
-#define Team_yellow Color{253, 249, 0, 255}
+#define Team_yellow Color{255, 249, 0, 255}
 
 // Trantor position
 #define Trantor_y 0.25
@@ -67,6 +67,6 @@
 #define Thystame_x -0.40
 #define Thystame_z 0.40
 
-#define Item_y 0.25
+#define Item_y 0.05
 
 #endif

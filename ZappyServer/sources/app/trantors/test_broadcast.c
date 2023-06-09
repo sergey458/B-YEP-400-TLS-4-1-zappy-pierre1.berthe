@@ -9,7 +9,6 @@
 #include "../../../includes/trantors.h"
 #include "trantors_broadcast.c"
 
-// les diagonales ne marchent pas si il faut changer de monde (sherique)
 int main(void)
 {
     struct trantors_s *trantorsOUT = malloc(sizeof(struct trantors_s));
@@ -18,12 +17,12 @@ int main(void)
     int orientationTrantorOUT = 0;
 
     
-    trantorsOUT->orientation = SOUTH;
-    trantorsOUT->x = 6;
-    trantorsOUT->y = 9;
+    trantorsOUT->orientation = NORTH;
+    trantorsOUT->x = 10;
+    trantorsOUT->y = 7;
 
-    trantorsIN->x = 8;
-    trantorsIN->y = 1;
+    trantorsIN->x = 1;
+    trantorsIN->y = 5;
 
     zappy->width = 10;
     zappy->height = 10;

@@ -7,6 +7,7 @@
 
 #include "../../../includes/args_parsing.h"
 #include "../../../includes/trantors.h"
+#include "trantors_broadcast2.c"
 
 #include <math.h>
 #include <stdio.h>
@@ -48,27 +49,27 @@ int get_direction_depends_of_orintation(int oldDirect, trantors_t *trantorsOUT)
     return oldDirect;
 }
 
-int get_direction_trantor_0to8(trantors_t *trantorsOUT, trantors_t *trantorsIN)
+int get_direction(trantors_t *Tsrc, trantors_t *Tdest, int dr, zappy_arg_t *zap)
 {
-    int x = trantorsOUT->x - trantorsIN->x;
-    int y = trantorsOUT->y - trantorsIN->y;
+    int x = Tsrc->x - (Tdest->x + move_x_destination_trantor(dr, zap));
+    int y = Tsrc->y - (Tdest->y + move_y_destination_trantor(dr, zap));
 
     if (x == 0 && y < 0)
-        return get_direction_depends_of_orintation(1, trantorsOUT);
+        return get_direction_depends_of_orintation(1, Tsrc);
     if (x > 0 && y < 0)
-        return get_direction_depends_of_orintation(2, trantorsOUT);
+        return get_direction_depends_of_orintation(2, Tsrc);
     if (x > 0 && y == 0)
-        return get_direction_depends_of_orintation(3, trantorsOUT);
+        return get_direction_depends_of_orintation(3, Tsrc);
     if (x > 0 && y > 0)
-        return get_direction_depends_of_orintation(4, trantorsOUT);
+        return get_direction_depends_of_orintation(4, Tsrc);
     if (x == 0 && y > 0)
-        return get_direction_depends_of_orintation(5, trantorsOUT);
+        return get_direction_depends_of_orintation(5, Tsrc);
     if (x < 0 && y > 0)
-        return get_direction_depends_of_orintation(6, trantorsOUT);
+        return get_direction_depends_of_orintation(6, Tsrc);
     if (x < 0 && y == 0)
-        return get_direction_depends_of_orintation(7, trantorsOUT);
+        return get_direction_depends_of_orintation(7, Tsrc);
     if (x < 0 && y < 0)
-        return get_direction_depends_of_orintation(8, trantorsOUT);
+        return get_direction_depends_of_orintation(8, Tsrc);
     return 0;
 }
 
@@ -92,6 +93,6 @@ int calculate_brodcast(trantors_t *Tsrc, trantors_t *Tdest, zappy_arg_t *zap)
     sphere[8] = sqrtf(pow(xTdestRight, 2) + pow(yTdestUp, 2));
     direction0to8 = get_direction_sphere_0to8(sphere);
     if (direction0to8 == 0)
-        return get_direction_trantor_0to8(Tsrc, Tdest);
-    return get_direction_depends_of_orintation(direction0to8, Tsrc);
+        return get_direction(Tsrc, Tdest, 0, zap);
+    return get_direction(Tsrc, Tdest, direction0to8, zap);
 }

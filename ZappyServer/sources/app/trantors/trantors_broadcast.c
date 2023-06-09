@@ -7,7 +7,6 @@
 
 #include "../../../includes/args_parsing.h"
 #include "../../../includes/trantors.h"
-#include "trantors_broadcast2.c"
 
 #include <math.h>
 #include <stdio.h>

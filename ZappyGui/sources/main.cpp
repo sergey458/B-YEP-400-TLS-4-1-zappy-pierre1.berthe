@@ -5,22 +5,14 @@
 ** main
 */
 
-#include <iostream>
-#include <raylib.h>
-#include "window.hpp"
-#include "text.hpp"
-#include "camera.hpp"
-#include "cube.hpp"
-#include "map.hpp"
-#include "sphere.hpp"
-#include "parsing.hpp"
-#include "client_network.hpp"
+#include "gui_struct.hpp"
 
 int main(int ac, char **av)
 {
     parsingGUI parser;
     int retValue = 0;
 
+    // [TODO] Uncomment this when graphic is ready
     retValue = parser.parseArgs(ac, av);
     if (retValue == 84 || retValue == 1) {
         if (retValue == 84)
@@ -30,59 +22,69 @@ int main(int ac, char **av)
     }
     std::cout << "ip: " << parser.get_nameMachine() << std::endl;
     std::cout << "port: " << parser.get_port() << std::endl;
+
     ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
     client.launch_client();
-    Zappy_gui::Window window(1300, 800, "Zappy");
-    Zappy_gui::Text text("Hello World");
-    Zappy_gui::Camera camera(10, 10, 10, 0, 0, 0, 0, 1, 0, 0, 45, 0);
-    Zappy_gui::Map map(10, 10);
 
-    std::vector<Zappy_gui::Cube> cubes = {
-        Zappy_gui::Cube(2.0, 0.25, 1.0, 0.5, 0.5, 0.5, RED),
-        Zappy_gui::Cube(3.0, 0.25, 1.0, 0.5, 0.5, 0.5, BLUE),
-        Zappy_gui::Cube(1.0, 0.25, 4.0, 0.5, 0.5, 0.5, LIGHTGRAY),
-        Zappy_gui::Cube(2.0, 0.25, 8.0, 0.5, 0.5, 0.5, YELLOW)
-    };
+    gui_struct gui;
 
-    std::vector<Zappy_gui::Cube> hats = {
-        Zappy_gui::Cube(cubes[0].cubeX, 0.55, cubes[0].cubeZ, cubes[0].cubeWidth, 0.1, cubes[0].cubeLength, WHITE),
-        Zappy_gui::Cube(cubes[1].cubeX, 0.55, cubes[1].cubeZ, cubes[1].cubeWidth, 0.1, cubes[1].cubeLength, YELLOW),
-        Zappy_gui::Cube(cubes[2].cubeX, 0.55, cubes[2].cubeZ, cubes[2].cubeWidth, 0.1, cubes[2].cubeLength, WHITE),
-        Zappy_gui::Cube(cubes[3].cubeX, 0.55, cubes[3].cubeZ, cubes[3].cubeWidth, 0.1, cubes[3].cubeLength, WHITE)
-    };
+// Put a trantor and each item on the same case
+    gui.create_trantor(2, 1, TEAM_BLUE);
+    gui.create_item(2, 1, FOOD);
+    gui.create_item(2, 1, LINEMATE);
+    gui.create_item(2, 1, DERAUMERE);
+    gui.create_item(2, 1, SIBUR);
+    gui.create_item(2, 1, MENDIANE);
+    gui.create_item(2, 1, PHIRAS);
+    gui.create_item(2, 1, THYSTAME);
 
-    std::vector<Zappy_gui::Sphere> spheres = {
-        Zappy_gui::Sphere(5, 5, 5, 0.2, BLUE),
-        Zappy_gui::Sphere(5, 5, 15, 0.2, GREEN),
-        Zappy_gui::Sphere(15, 5, 15, 0.2, YELLOW),
-        Zappy_gui::Sphere(15, 15, 5, 0.2, YELLOW)
-    };
+// Put a trantor and each item on the same case near the previous one
+    gui.create_trantor(3, 1, TEAM_RED);
+    gui.create_item(3, 1, FOOD);
+    gui.create_item(3, 1, LINEMATE);
+    gui.create_item(3, 1, DERAUMERE);
+    gui.create_item(3, 1, SIBUR);
+    gui.create_item(3, 1, MENDIANE);
+    gui.create_item(3, 1, PHIRAS);
+    gui.create_item(3, 1, THYSTAME);
 
-    camera.SetFPS(60);
-    window.init(window.screenWidth, window.screenHeight, window.title);
-    while (!WindowShouldClose()) {
-        camera.MoveCamera();
-        camera.CheckForRecentering();
-        window.StartDrawing();
-        camera.SetBackgroundColor(BLACK);
-        camera.InitCamera();
+// Put a trantor and each item on the same case near the previous one
+    gui.create_trantor(2, 2, TEAM_LIGHTGRAY);
+    gui.create_item(2, 2, FOOD);
+    gui.create_item(2, 2, LINEMATE);
+    gui.create_item(2, 2, DERAUMERE);
+    gui.create_item(2, 2, SIBUR);
+    gui.create_item(2, 2, MENDIANE);
+    gui.create_item(2, 2, PHIRAS);
+    gui.create_item(2, 2, THYSTAME);
 
-        map.Draw();
+// Put a trantor and each item on the same case near the previous one
+    gui.create_trantor(3, 2, TEAM_YELLOW);
+    gui.create_item(3, 2, FOOD);
+    gui.create_item(3, 2, LINEMATE);
+    gui.create_item(3, 2, DERAUMERE);
+    gui.create_item(3, 2, SIBUR);
+    gui.create_item(3, 2, MENDIANE);
+    gui.create_item(3, 2, PHIRAS);
+    gui.create_item(3, 2, THYSTAME);
 
-        for (auto cube = cubes.begin(); cube != cubes.end(); ++cube) {
-            cube->Draw();
-        }
+// Put two trantor on the same case and 4 Food
+    gui.create_trantor(7, 3, TEAM_BLUE);
+    gui.create_trantor(7, 3, TEAM_RED);
+    gui.create_item(7, 3, FOOD);
+    gui.create_item(7, 3, FOOD);
+    gui.create_item(7, 3, FOOD);
+    gui.create_item(7, 3, FOOD);
 
-        for (auto hat = hats.begin(); hat != hats.end(); ++hat) {
-            hat->Draw();
-        }
+// Put 5 food on the same case
+    gui.create_item(7, 4, FOOD);
+    gui.create_item(7, 4, FOOD);
+    gui.create_item(7, 4, FOOD);
+    gui.create_item(7, 4, FOOD);
+    gui.create_item(7, 4, FOOD);
 
-        for (auto sphere = spheres.begin(); sphere != spheres.end(); ++sphere) {
-            sphere->Draw();
-        }
 
-        camera.Stop3DMode();
-        window.StopDrawing();
-    }
+    gui.loop();
+    
     return 0;
 }

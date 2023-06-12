@@ -28,6 +28,7 @@ typedef struct look_s {
     char *look;
     int *tabx;
     int *taby;
+    int i;
 } look_t;
 
 static bool set_object_three(trantors_t *trantor, global_map_t *my_map,

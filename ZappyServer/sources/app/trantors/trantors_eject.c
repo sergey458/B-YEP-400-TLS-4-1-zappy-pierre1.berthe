@@ -13,7 +13,7 @@
 #include "macro.h"
 #include "map_container.h"
 
-static void destroy_egg(trantors_t **trantors, int i)
+static void destroy_egg(trantor_t **trantors, int i)
 {
     if (trantors[i]->isEgg == false)
         return;
@@ -21,7 +21,7 @@ static void destroy_egg(trantors_t **trantors, int i)
     trantors[i] = NULL;
 }
 
-static void eject_backward_two(trantors_t *trantor, global_map_t *my_map)
+static void eject_backward_two(trantor_t *trantor, global_map_t *my_map)
 {
     if (trantor->orientation == EAST){
         if (trantor->x == 0)
@@ -37,7 +37,7 @@ static void eject_backward_two(trantors_t *trantor, global_map_t *my_map)
     }
 }
 
-static void eject_backward(trantors_t *trantor, global_map_t *my_map)
+static void eject_backward(trantor_t *trantor, global_map_t *my_map)
 {
     if (trantor->orientation == NORTH) {
         if (trantor->y == 0)
@@ -54,7 +54,7 @@ static void eject_backward(trantors_t *trantor, global_map_t *my_map)
     eject_backward_two(trantor, my_map);
 }
 
-static bool eject(trantors_t **trantors,trantors_t *trantor,
+static bool eject(trantor_t **trantors,trantor_t *trantor,
     global_map_t *my_map)
 {
     int count = 0;

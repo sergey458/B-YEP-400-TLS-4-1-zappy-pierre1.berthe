@@ -42,7 +42,6 @@ namespace ZappyGui
 
     void ClientNetwork::listen_to_inputs()
     {
-        // TODO Check for welcome message
         while (1) {
             if (select_flow() >= 1) {
                 break;

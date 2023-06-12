@@ -35,7 +35,7 @@ int adjust_direction_of_trator(int oldDirection)
     return oldDirection;
 }
 
-int get_direction_depends_of_orintation(int oldDirect, trantors_t *trantorsOUT)
+int get_direction_depends_of_orintation(int oldDirect, trantor_t *trantorsOUT)
 {
     if (trantorsOUT->orientation == NORTH)
         return oldDirect;
@@ -48,7 +48,7 @@ int get_direction_depends_of_orintation(int oldDirect, trantors_t *trantorsOUT)
     return oldDirect;
 }
 
-int get_direction(trantors_t *Tsrc, trantors_t *Tdest, int dr, zappy_arg_t *zap)
+int get_direction(trantor_t *Tsrc, trantor_t *Tdest, int dr, zappy_arg_t *zap)
 {
     int x = Tsrc->x - (Tdest->x + move_x_destination_trantor(dr, zap));
     int y = Tsrc->y - (Tdest->y + move_y_destination_trantor(dr, zap));
@@ -72,7 +72,7 @@ int get_direction(trantors_t *Tsrc, trantors_t *Tdest, int dr, zappy_arg_t *zap)
     return 0;
 }
 
-int calculate_broadcast(trantors_t *Tsrc, trantors_t *Tdest, zappy_arg_t *zap)
+int calculate_broadcast(trantor_t *Tsrc, trantor_t *Tdest, zappy_arg_t *zap)
 {
     float sphere[9];
     int direction0to8 = 0;

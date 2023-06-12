@@ -88,5 +88,9 @@ zappy_arg_t args_parser(int argc, char **argv)
     zappy_arg_t zappy_arg_v = zappy_arg_init(argc, argv);
     if (zappy_arg_v.debug == 1)
         print_zappy_arg(zappy_arg_v);
+    if (zappy_arg_v.port == 0 || zappy_arg_v.width == 0 ||
+        zappy_arg_v.height == 0 || zappy_arg_v.clientsNb == 0 ||
+        zappy_arg_v.freq == 0 || zappy_arg_v.names == NULL)
+        exit(84);
     return (zappy_arg_v);
 }

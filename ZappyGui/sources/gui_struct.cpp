@@ -7,18 +7,11 @@
 
 #include "gui_struct.hpp"
 #include "gui_struct_define.hpp"
-#include "sphere.hpp"
-#include "window.hpp"
 
 gui_struct::gui_struct() : window_(1300, 800, "Zappy"), text_("Hello World"), camera_(10, 10, 10, 0, 0, 0, 0, 1, 0, 0, 45, 0), map_(10, 10)
 {
     this->camera_.SetFPS(60);
     this->window_.init(this->window_.screenWidth, this->window_.screenHeight, this->window_.title);
-}
-
-gui_struct::~gui_struct()
-{
-    ;
 }
 
 int gui_struct::count_trantor_on_case(int x, int z)
@@ -40,8 +33,8 @@ void gui_struct::create_trantor(int x, int z, Color team_color)
 
     extra_y = (this->count_trantor_on_case(x, z) * pseudo_random_value);
 
-    Zappy_gui::Cube trantor(x, Trantor_y + extra_y, z, TRANTOR_WIDTH, TRANTOR_HEIGHT, TRANTOR_LENGTH, team_color);
-    Zappy_gui::Cube status(x, Status_y + extra_y, z, STATUS_WIDTH, STATUS_HEIGHT, STATUS_LENGTH, Egg);
+    Zappy_gui::Cube trantor(x, TRANTOR_Y + extra_y, z, TRANTOR_WIDTH, TRANTOR_HEIGHT, TRANTOR_LENGTH, team_color);
+    Zappy_gui::Cube status(x, STATUS_Y + extra_y, z, STATUS_WIDTH, STATUS_HEIGHT, STATUS_LENGTH, EGG);
 
     std::pair first  = std::make_pair(trantor, status);
     std::pair second = std::make_pair(x, z);
@@ -54,7 +47,7 @@ int gui_struct::count_item_on_case(int x, int z, Color item_type)
     int count = 0;
 
     for (auto item = this->items.begin(); item != this->items.end(); ++item) {
-        if (item->second.first == x && item->second.second == z && Compare_Color(item->first.second, item_type))
+        if (item->second.first == x && item->second.second == z && compare_color(item->first.second, item_type))
             count++;
     }
     return count;
@@ -67,22 +60,22 @@ void gui_struct::create_item(int x, int z, Color item_type)
 
     extra_y = (this->count_item_on_case(x, z, item_type) * pseudo_random_value);
 
-    Zappy_gui::Sphere item(x, Item_y + extra_y, z, ITEM_RADIUS, item_type);
+    Zappy_gui::Sphere item(x, ITEM_Y + extra_y, z, ITEM_RADIUS, item_type);
 
-    if (Compare_Color(item_type, Food))
-        item = Zappy_gui::Sphere(x + Food_x, Item_y + extra_y, z + Food_z, ITEM_RADIUS, item_type);
-    else if (Compare_Color(item_type, Linemate))
-        item = Zappy_gui::Sphere(x + Linemate_x, Item_y + extra_y, z + Linemate_z, ITEM_RADIUS, item_type);
-    else if (Compare_Color(item_type, Deraumere))
-        item = Zappy_gui::Sphere(x + Deraumere_x, Item_y + extra_y, z + Deraumere_z, ITEM_RADIUS, item_type);
-    else if (Compare_Color(item_type, Sibur))
-        item = Zappy_gui::Sphere(x + Sibur_x, Item_y + extra_y, z + Sibur_z, ITEM_RADIUS, item_type);
-    else if (Compare_Color(item_type, Mendiane))
-        item = Zappy_gui::Sphere(x + Mendiane_x, Item_y + extra_y, z + Mendiane_z, ITEM_RADIUS, item_type);
-    else if (Compare_Color(item_type, Phiras))
-        item = Zappy_gui::Sphere(x + Phiras_x, Item_y + extra_y, z + Phiras_z, ITEM_RADIUS, item_type);
-    else if (Compare_Color(item_type, Thystame))
-        item = Zappy_gui::Sphere(x + Thystame_x, Item_y + extra_y, z + Thystame_z, ITEM_RADIUS, item_type);
+    if (compare_color(item_type, FOOD))
+        item = Zappy_gui::Sphere(x + FOOD_X, ITEM_Y + extra_y, z + FOOD_Z, ITEM_RADIUS, item_type);
+    else if (compare_color(item_type, LINEMATE))
+        item = Zappy_gui::Sphere(x + LINEMATE_X, ITEM_Y + extra_y, z + LINEMATE_Z, ITEM_RADIUS, item_type);
+    else if (compare_color(item_type, DERAUMERE))
+        item = Zappy_gui::Sphere(x + DERAUMERE_X, ITEM_Y + extra_y, z + DERAUMERE_Z, ITEM_RADIUS, item_type);
+    else if (compare_color(item_type, SIBUR))
+        item = Zappy_gui::Sphere(x + SIBUR_X, ITEM_Y + extra_y, z + SIBUR_Z, ITEM_RADIUS, item_type);
+    else if (compare_color(item_type, MENDIANE))
+        item = Zappy_gui::Sphere(x + MENDIANE_X, ITEM_Y + extra_y, z + MENDIANE_Z, ITEM_RADIUS, item_type);
+    else if (compare_color(item_type, PHIRAS))
+        item = Zappy_gui::Sphere(x + PHIRAS_X, ITEM_Y + extra_y, z + PHIRAS_Z, ITEM_RADIUS, item_type);
+    else if (compare_color(item_type, THYSTAME))
+        item = Zappy_gui::Sphere(x + THYSTAME_X, ITEM_Y + extra_y, z + THYSTAME_Z, ITEM_RADIUS, item_type);
     else //Should never happen //But if if does happen it will be food under the map
         item = Zappy_gui::Sphere(x, -1, z, ITEM_RADIUS, item_type);
 
@@ -118,7 +111,7 @@ int gui_struct::loop()
     return 0;
 }
 
-bool Compare_Color(Color color1, Color color2)
+bool compare_color(Color color1, Color color2)
 {
     if (color1.r == color2.r && color1.g == color2.g && color1.b == color2.b && color1.a == color2.a)
         return true;

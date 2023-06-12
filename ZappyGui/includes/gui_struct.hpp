@@ -21,7 +21,7 @@
 class gui_struct {
     public:
         gui_struct();
-        ~gui_struct();
+        ~gui_struct() = default;
         int loop();
 
         // @brief Create an Trantor on the map
@@ -65,6 +65,6 @@ class gui_struct {
 
 };
 
-bool Compare_Color(Color color1, Color color2);
+bool compare_color(Color color1, Color color2);
 
 #endif //ZAPPYGUI_GUI_STRUCT_HPP

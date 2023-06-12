@@ -30,7 +30,5 @@ namespace ZappyGui
         if (args.empty() || args.size() != 2)
             return 0;
         return 0;
-    }
-
-    
+    }    
 }

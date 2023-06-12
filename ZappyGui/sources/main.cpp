@@ -13,75 +13,76 @@ int main(int ac, char **av)
     int retValue = 0;
 
     // [TODO] Uncomment this when graphic is ready
-    // retValue = parser.parseArgs(ac, av);
-    // if (retValue == 84 || retValue == 1) {
-    //     if (retValue == 84)
-    //         return 84;
-    //     if (retValue == 1)
-    //         return 0;
-    // }
-    // std::cout << "ip: " << parser.get_nameMachine() << std::endl;
-    // std::cout << "port: " << parser.get_port() << std::endl;
+    retValue = parser.parseArgs(ac, av);
+    if (retValue == 84 || retValue == 1) {
+        if (retValue == 84)
+            return 84;
+        if (retValue == 1)
+            return 0;
+    }
+    std::cout << "ip: " << parser.get_nameMachine() << std::endl;
+    std::cout << "port: " << parser.get_port() << std::endl;
 
-    // ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
-    // client.launch_client();
+    ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
+    client.launch_client();
 
     gui_struct gui;
 
-    // Put a trantor and each item on the same case
-    gui.create_trantor(2, 1, Team_blue);
-    gui.create_item(2, 1, Food);
-    gui.create_item(2, 1, Linemate);
-    gui.create_item(2, 1, Deraumere);
-    gui.create_item(2, 1, Sibur);
-    gui.create_item(2, 1, Mendiane);
-    gui.create_item(2, 1, Phiras);
-    gui.create_item(2, 1, Thystame);
+// Put a trantor and each item on the same case
+gui.create_trantor(2, 1, TEAM_BLUE);
+gui.create_item(2, 1, FOOD);
+gui.create_item(2, 1, LINEMATE);
+gui.create_item(2, 1, DERAUMERE);
+gui.create_item(2, 1, SIBUR);
+gui.create_item(2, 1, MENDIANE);
+gui.create_item(2, 1, PHIRAS);
+gui.create_item(2, 1, THYSTAME);
 
-    // Put a trantor and each item on the same case near the previous one
-    gui.create_trantor(3, 1, Team_red);
-    gui.create_item(3, 1, Food);
-    gui.create_item(3, 1, Linemate);
-    gui.create_item(3, 1, Deraumere);
-    gui.create_item(3, 1, Sibur);
-    gui.create_item(3, 1, Mendiane);
-    gui.create_item(3, 1, Phiras);
-    gui.create_item(3, 1, Thystame);
+// Put a trantor and each item on the same case near the previous one
+gui.create_trantor(3, 1, TEAM_RED);
+gui.create_item(3, 1, FOOD);
+gui.create_item(3, 1, LINEMATE);
+gui.create_item(3, 1, DERAUMERE);
+gui.create_item(3, 1, SIBUR);
+gui.create_item(3, 1, MENDIANE);
+gui.create_item(3, 1, PHIRAS);
+gui.create_item(3, 1, THYSTAME);
 
-    // Put a trantor and each item on the same case near the previous one
-    gui.create_trantor(2, 2, Team_lightgray);
-    gui.create_item(2, 2, Food);
-    gui.create_item(2, 2, Linemate);
-    gui.create_item(2, 2, Deraumere);
-    gui.create_item(2, 2, Sibur);
-    gui.create_item(2, 2, Mendiane);
-    gui.create_item(2, 2, Phiras);
-    gui.create_item(2, 2, Thystame);
+// Put a trantor and each item on the same case near the previous one
+gui.create_trantor(2, 2, TEAM_LIGHTGRAY);
+gui.create_item(2, 2, FOOD);
+gui.create_item(2, 2, LINEMATE);
+gui.create_item(2, 2, DERAUMERE);
+gui.create_item(2, 2, SIBUR);
+gui.create_item(2, 2, MENDIANE);
+gui.create_item(2, 2, PHIRAS);
+gui.create_item(2, 2, THYSTAME);
 
-    // Put a trantor and each item on the same case near the previous one
-    gui.create_trantor(3, 2, Team_yellow);
-    gui.create_item(3, 2, Food);
-    gui.create_item(3, 2, Linemate);
-    gui.create_item(3, 2, Deraumere);
-    gui.create_item(3, 2, Sibur);
-    gui.create_item(3, 2, Mendiane);
-    gui.create_item(3, 2, Phiras);
-    gui.create_item(3, 2, Thystame);
+// Put a trantor and each item on the same case near the previous one
+gui.create_trantor(3, 2, TEAM_YELLOW);
+gui.create_item(3, 2, FOOD);
+gui.create_item(3, 2, LINEMATE);
+gui.create_item(3, 2, DERAUMERE);
+gui.create_item(3, 2, SIBUR);
+gui.create_item(3, 2, MENDIANE);
+gui.create_item(3, 2, PHIRAS);
+gui.create_item(3, 2, THYSTAME);
 
-    // Put two trantor on the same case and 4 Food
-    gui.create_trantor(7, 3, Team_blue);
-    gui.create_trantor(7, 3, Team_red);
-    gui.create_item(7, 3, Food);
-    gui.create_item(7, 3, Food);
-    gui.create_item(7, 3, Food);
-    gui.create_item(7, 3, Food);
+// Put two trantor on the same case and 4 Food
+gui.create_trantor(7, 3, TEAM_BLUE);
+gui.create_trantor(7, 3, TEAM_RED);
+gui.create_item(7, 3, FOOD);
+gui.create_item(7, 3, FOOD);
+gui.create_item(7, 3, FOOD);
+gui.create_item(7, 3, FOOD);
 
-    // Put 5 food on the same case
-    gui.create_item(7, 4, Food);
-    gui.create_item(7, 4, Food);
-    gui.create_item(7, 4, Food);
-    gui.create_item(7, 4, Food);
-    gui.create_item(7, 4, Food);
+// Put 5 food on the same case
+gui.create_item(7, 4, FOOD);
+gui.create_item(7, 4, FOOD);
+gui.create_item(7, 4, FOOD);
+gui.create_item(7, 4, FOOD);
+gui.create_item(7, 4, FOOD);
+
 
     gui.loop();
     

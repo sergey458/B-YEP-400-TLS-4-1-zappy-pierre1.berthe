@@ -23,6 +23,13 @@ typedef struct trantors_s {
     enum {NORTH, EAST, SOUTH, WEST} orientation;
 } trantors_t;
 
+typedef struct look_s {
+    int len;
+    char *look;
+    int *tabx;
+    int *taby;
+} look_t;
+
 static bool set_object_three(trantors_t *trantor, global_map_t *my_map,
     food_type_t type);
 void create_trantors(zappy_arg_t *zappy);

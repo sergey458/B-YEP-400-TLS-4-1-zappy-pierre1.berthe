@@ -9,22 +9,22 @@
 #include "ai_commands.h"
 
 static const command_t AI_COMMANDS[] = {
-    {"Forward", &cmd_forward},
-    {"Right", &cmd_right},
-    {"Left", &cmd_left},
-    {"Look", &cmd_look},
-    {"Inventory", &cmd_inventory},
-    {"Broadcast", &cmd_broadcast},
-    {"Connect_nbr", &cmd_connect_nbr},
-    {"Fork", &cmd_fork},
-    {"Eject", &cmd_eject},
-    {"Take", &cmd_take},
-    {"Set", &cmd_set},
-    {"Incantation", &cmd_incantation},
+    {"Forward", &cmd_forward, 7},
+    {"Right", &cmd_right, 7},
+    {"Left", &cmd_left, 7},
+    {"Look", &cmd_look, 7},
+    {"Inventory", &cmd_inventory, 1},
+    {"Broadcast", &cmd_broadcast, 7},
+    {"Connect_nbr", &cmd_connect_nbr, 0},
+    {"Fork", &cmd_fork, 42},
+    {"Eject", &cmd_eject, 7},
+    {"Take", &cmd_take, 7},
+    {"Set", &cmd_set, 7},
+    {"Incantation", &cmd_incantation, 300},
     {NULL, NULL}
 };
 
-int parse_ai_commands(char * command_name, char **args, data_t *data)
+int parse_ai_commands(char *command_name, char **args, data_t *data)
 {
     int i = 0;
     int status = -1;

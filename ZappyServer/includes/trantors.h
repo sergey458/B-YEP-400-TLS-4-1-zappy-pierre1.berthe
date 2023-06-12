@@ -51,10 +51,4 @@ int elevate_two(trantor_t **trantors, trantor_t *trantor, global_map_t *map,
 int move_x_destination_trantor(int direction0to8, zappy_arg_t *zap);
 int move_y_destination_trantor(int direction0to8, zappy_arg_t *zap);
 
-static void destroy_egg(trantors_t **trantors, int i);
-static void eject_backward_two(trantors_t *trantor, global_map_t *my_map);
-static void eject_backward(trantors_t *trantor, global_map_t *my_map);
-static bool eject(trantors_t **trantors,trantors_t *trantor,
-    global_map_t *my_map);
-
 #endif /* !TRANTORS_HPP_ */

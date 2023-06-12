@@ -10,15 +10,15 @@
 #include "gui_commands.h"
 
 static const command_t GUI_COMMANDS[] = {
-    {"msz", &cmd_msz},
-    {"bct", &cmd_bct},
-    {"mct", &cmd_mct},
-    {"tna", &cmd_tna},
-    {"ppo", &cmd_ppo},
-    {"plv", &cmd_plv},
-    {"pin", &cmd_pin},
-    {"sgt", &cmd_sgt},
-    {"sst", &cmd_sst},
+    {"msz", &cmd_msz, 0},
+    {"bct", &cmd_bct, 0},
+    {"mct", &cmd_mct, 0},
+    {"tna", &cmd_tna, 0},
+    {"ppo", &cmd_ppo, 0},
+    {"plv", &cmd_plv, 0},
+    {"pin", &cmd_pin, 0},
+    {"sgt", &cmd_sgt, 0},
+    {"sst", &cmd_sst, 0},
     {NULL, NULL}
 };
 

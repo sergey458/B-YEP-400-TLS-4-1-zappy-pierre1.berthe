@@ -10,11 +10,11 @@
 
     #include "args_parsing.h"
     #include "map_container.h"
-#include "trantors.h"
+    #include "trantors.h"
     #include <stdio.h>
     #include <stdlib.h>
     #include <string.h>
-#include <time.h>
+    #include <sys/time.h>
     #include <unistd.h>
     #include <sys/socket.h>
     #include <sys/select.h>
@@ -23,7 +23,6 @@
     #include <arpa/inet.h>
 
     #define MAX_CONNECTIONS 1000
-
 
     typedef struct global_map_s global_map_t;
 
@@ -53,12 +52,13 @@
         int team_cli_nbr;
         global_map_t *map;
         size_t add_time_unit;
-        time_t last_time;
+        size_t last_time_unit;
     } data_t;
 
     typedef struct command_s {
         char *name;
         int (*func)(data_t *data, char **args);
+        size_t time_units;
     } command_t;
 
     int launch_server(zappy_arg_t *zappy_args);
@@ -75,5 +75,10 @@
     void read_selected_client(data_t *data);
     void write_to_selected_client(client_t **client);
     client_t **get_clients_by_uuid(client_t **clients, char *uuid);
+
+    // calc_time.c
+    size_t time_to_unit(const struct timeval time, const size_t freq);
+    size_t curr_time_to_unit(const size_t freq);
+    void update_time(data_t *data);
 
 #endif /* MYTEAMS_SERVER_NETWORK_H */

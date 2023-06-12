@@ -10,9 +10,11 @@
 
     #include "args_parsing.h"
     #include "map_container.h"
+#include "trantors.h"
     #include <stdio.h>
     #include <stdlib.h>
     #include <string.h>
+#include <time.h>
     #include <unistd.h>
     #include <sys/socket.h>
     #include <sys/select.h>
@@ -39,15 +41,19 @@
         char *username;
         char *team_name;
         int is_init;
+        size_t time_unit;
         enum cl_type type;
     } client_t;
 
     typedef struct data_s {
         int current_client_index;
         client_t **clients;
+        trantor_t **trantors;
         char **teams;
         int team_cli_nbr;
         global_map_t *map;
+        size_t add_time_unit;
+        time_t last_time;
     } data_t;
 
     typedef struct command_s {

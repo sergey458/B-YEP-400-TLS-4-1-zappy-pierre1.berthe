@@ -14,8 +14,8 @@
 #include "map_container.h"
 
 
-int elevate_level_four(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile)
+int elevate_level_four(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile)
 {
     if (trantor->level == 3 && nb_players_on_tile != 2 &&
     map->map[trantor->x][trantor->y]->linemate < 2 &&
@@ -35,8 +35,8 @@ int elevate_level_four(trantors_t **trantors,
     return 4;
 }
 
-int elevate_level_five(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile)
+int elevate_level_five(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile)
 {
     if (trantor->level == 4 && nb_players_on_tile != 4 &&
     map->map[trantor->x][trantor->y]->linemate < 1 &&
@@ -57,8 +57,8 @@ int elevate_level_five(trantors_t **trantors,
     return 5;
 }
 
-int elevate_level_six(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile)
+int elevate_level_six(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile)
 {
     if (trantor->level == 5 && nb_players_on_tile != 4 &&
     map->map[trantor->x][trantor->y]->linemate < 1 &&
@@ -79,8 +79,8 @@ int elevate_level_six(trantors_t **trantors,
     return 6;
 }
 
-int elevate_level_seven(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile)
+int elevate_level_seven(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile)
 {
     if (trantor->level == 6 && nb_players_on_tile != 6 &&
     map->map[trantor->x][trantor->y]->linemate < 1 &&
@@ -101,8 +101,8 @@ int elevate_level_seven(trantors_t **trantors,
     return 7;
 }
 
-int elevate_level_height(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile)
+int elevate_level_height(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile)
 {
     if (trantor->level == 7 && nb_players_on_tile != 6 &&
     map->map[trantor->x][trantor->y]->linemate < 2 &&

@@ -12,9 +12,11 @@
 #include <sys/types.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
+#include <time.h>
 #include "args_parsing.h"
 #include "server_network.h"
 #include "server_app.h"
+#include "trantors.h"
 #include "utils.h"
 #include "map_container.h"
 
@@ -24,7 +26,10 @@ data_t *init_data(zappy_arg_t *zappy_args)
 
     data->current_client_index = -1;
     data->clients = init_clients();
+    data->trantors = create_trantors(zappy_args);
     data->teams = zappy_args->names;
+    data->add_time_unit = 0;
+    data->last_time = time(NULL);
     data->map = create_map(zappy_args);
     return data;
 }
@@ -33,16 +38,22 @@ void free_data(data_t *data)
 {
     close_clients(data->clients);
     printf("@free teams\n");
+    free_trantors(data->trantors, data->map->nb_clients);
     free(data);
 }
 
 static void listen_to_inputs(struct sockaddr_in *addr, int server_fd, zappy_arg_t *zappy_args)
 {
     data_t *data = NULL;
+    time_t curr_time = time(NULL);
 
     data = init_data(zappy_args);
     while (1) {
+        curr_time = time(NULL);
+        data->add_time_unit = curr_time - data->last_time / data->map->freq;
+        data->last_time = curr_time;
         select_clients(addr, server_fd, data);
+        // TODO check if the game is over
     }
     free_data(data);
 }

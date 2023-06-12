@@ -12,7 +12,7 @@
 #include "macro.h"
 #include "map_container.h"
 
-void free_trantors(trantors_t **trantors, int clientsNb)
+void free_trantors(trantor_t **trantors, int clientsNb)
 {
     for (int i = 0; i < clientsNb; i++) {
         free(trantors[i]);
@@ -20,7 +20,7 @@ void free_trantors(trantors_t **trantors, int clientsNb)
     free(trantors);
 }
 
-static void init_trantors(zappy_arg_t *zappy, trantors_t **trantors)
+static void init_trantors(zappy_arg_t *zappy, trantor_t **trantors)
 {
     for (int i = 0; i < zappy->clientsNb; i++) {
         trantors[i]->x = rand() % zappy->width;
@@ -30,16 +30,18 @@ static void init_trantors(zappy_arg_t *zappy, trantors_t **trantors)
     }
 }
 
-void create_trantors(zappy_arg_t *zappy)
+trantor_t **create_trantors(zappy_arg_t *zappy)
 {
-    trantors_t **trantors;
-    trantors = malloc(sizeof(trantors_t *) * zappy->clientsNb);
+    trantor_t **trantors;
+
+    trantors = malloc(sizeof(trantor_t *) * zappy->clientsNb);
     if (trantors == NULL)
         exit(ERROR_LEAVE);
     for (int i = 0; i < zappy->clientsNb; i++) {
-        trantors[i] = malloc(sizeof(trantors_t));
+        trantors[i] = malloc(sizeof(trantor_t));
         if (trantors[i] == NULL)
             exit(ERROR_LEAVE);
     }
     init_trantors(zappy, trantors);
+    return trantors;
 }

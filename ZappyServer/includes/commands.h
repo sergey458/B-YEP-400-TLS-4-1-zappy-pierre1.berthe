@@ -11,6 +11,6 @@
 
     // network/error_messages.c/
     int error_cmd_parameter(data_t *data);
-    int error_cmd_unknown(data_t *data);
+    int error_cmd_not_found(data_t *data);
 
 #endif /* !COMMANDS_H_ */

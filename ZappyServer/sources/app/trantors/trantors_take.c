@@ -13,7 +13,7 @@
 #include "macro.h"
 #include "map_container.h"
 
-static bool take_object_three(trantors_t *trantor, global_map_t *my_map,
+static bool take_object_three(trantor_t *trantor, global_map_t *my_map,
     food_type_t type)
 {
     if (type == THYSTAME &&
@@ -30,7 +30,7 @@ static bool take_object_three(trantors_t *trantor, global_map_t *my_map,
     return false;
 }
 
-static bool take_object_two(trantors_t *trantor, global_map_t *my_map,
+static bool take_object_two(trantor_t *trantor, global_map_t *my_map,
     food_type_t type)
 {
     if (type == DERAUMERE &&
@@ -54,7 +54,7 @@ static bool take_object_two(trantors_t *trantor, global_map_t *my_map,
     return false;
 }
 
-bool take_object(trantors_t *trantor, global_map_t *my_map,
+bool take_object(trantor_t *trantor, global_map_t *my_map,
     food_type_t type)
 {
     if (type == FOOD && my_map->map[trantor->y][trantor->x]->food > 0) {

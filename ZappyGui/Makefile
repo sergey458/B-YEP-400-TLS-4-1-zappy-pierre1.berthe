@@ -18,6 +18,7 @@ SRC	=	$(addprefix sources/,							\
 			map.cpp		                      			\
 			sphere.cpp	                    			\
 			parsing.cpp							      	\
+			gui_struct.cpp								\
 			network/commands/send.cpp					\
 			network/parse_command.cpp 					\
 			network/parse_event.cpp 					\

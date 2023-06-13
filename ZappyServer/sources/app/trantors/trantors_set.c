@@ -12,7 +12,7 @@
 #include "macro.h"
 #include "map_container.h"
 
-static bool set_object_three(trantors_t *trantor, global_map_t *my_map,
+static bool set_object_three(trantor_t *trantor, global_map_t *my_map,
     food_type_t type)
 {
     if (type == PHIRAS && trantor->inventory[PHIRAS] > 0) {
@@ -28,7 +28,7 @@ static bool set_object_three(trantors_t *trantor, global_map_t *my_map,
     return false;
 }
 
-static bool set_object_two(trantors_t *trantor, global_map_t *my_map,
+static bool set_object_two(trantor_t *trantor, global_map_t *my_map,
     food_type_t type)
 {
     if (type == SIBUR && trantor->inventory[SIBUR] > 0) {
@@ -44,7 +44,7 @@ static bool set_object_two(trantors_t *trantor, global_map_t *my_map,
     return false;
 }
 
-bool set_object(trantors_t *trantor, global_map_t *my_map, food_type_t type)
+bool set_object(trantor_t *trantor, global_map_t *my_map, food_type_t type)
 {
     if (type == FOOD && trantor->inventory[FOOD] > 0) {
         my_map->map[trantor->y][trantor->x]->food++;

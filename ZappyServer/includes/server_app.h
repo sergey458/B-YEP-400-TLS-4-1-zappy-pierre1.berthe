@@ -59,7 +59,6 @@
     void list_users_subscribed(data_t *data, const char *team_uuid);
     void list_subscribed_teams(data_t *data);
 
-    void init_save_dirs(void);
     void get_team_details(const char *uuid, char **name, char **desc);
     int broadcast_team(client_t **clients, const char *team_uuid,
     const char *msg);

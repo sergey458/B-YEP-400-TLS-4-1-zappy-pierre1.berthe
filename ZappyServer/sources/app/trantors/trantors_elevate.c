@@ -13,8 +13,8 @@
 #include "macro.h"
 #include "map_container.h"
 
-int elevate_level_two(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile)
+int elevate_level_two(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile)
 {
     if (trantor->level == 1 && nb_players_on_tile != 1 &&
     map->map[trantor->x][trantor->y]->linemate < 1) {
@@ -31,8 +31,8 @@ int elevate_level_two(trantors_t **trantors,
     return 2;
 }
 
-int elevate_level_three(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile)
+int elevate_level_three(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile)
 {
     if (trantor->level == 2 && nb_players_on_tile != 2 &&
     map->map[trantor->x][trantor->y]->linemate < 1 &&
@@ -52,7 +52,7 @@ int elevate_level_three(trantors_t **trantors,
     return 3;
 }
 
-int elevate_two(trantors_t **trantors, trantors_t *trantor, global_map_t *map,
+int elevate_two(trantor_t **trantors, trantor_t *trantor, global_map_t *map,
     int nb_players_on_tile)
 {
     if (trantor->level == 1)
@@ -72,7 +72,7 @@ int elevate_two(trantors_t **trantors, trantors_t *trantor, global_map_t *map,
     return -1;
 }
 
-int elevate(trantors_t **trantors, trantors_t *trantor, global_map_t *map)
+int elevate(trantor_t **trantors, trantor_t *trantor, global_map_t *map)
 {
     int nb_players_on_tile = 0;
 

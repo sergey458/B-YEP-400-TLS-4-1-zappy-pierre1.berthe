@@ -16,6 +16,7 @@ void init_single_client(client_t **client)
     (*client)->username = NULL;
     (*client)->team_name = NULL;
     (*client)->is_init = 0;
+    (*client)->time_unit = 0;
     (*client)->type = UNDEFINED;
 }
 
@@ -33,4 +34,8 @@ void close_single_client(client_t *client)
         free(client->output);
     if (client->team_name != NULL)
         free(client->team_name);
+    client->fd = -1;
+    client->is_init = 0;
+    client->time_unit = 0;
+    client->type = UNDEFINED;
 }

@@ -20,11 +20,9 @@ parsingGUI::~parsingGUI()
 
 void parsingGUI::print_help(void)
 {
-    printf("USAGE: ./myteams_cli ip port\n\n");
-    printf("\tip\tis the server ip address on ");
-    printf("which the server socket listens\n");
-    printf("\tport\tis the port number on which ");
-    printf("the server socket listens\n");
+    printf("USAGE: ./zappy_ai -p port -h machine\n"\
+        "\tport\tis the port number\n"\
+        "\tmachine\tis the name of the machine; localhost by default\n");
 }
 
 int parsingGUI::get_port(void)

@@ -13,7 +13,7 @@
 #include "macro.h"
 #include "map_container.h"
 
-int *get_inventory(trantors_t *trantor)
+int *get_inventory(trantor_t *trantor)
 {
     return trantor->inventory;
 }

@@ -47,7 +47,7 @@ class gui_struct {
 
         // @brief Create an Trantor on the map
         // @param x, z : position of the Trantor
-        // @param team_color : color of the Trantor //OUTDATED  [TODO]
+        // @param team_color : color of the Trantor
         void create_trantor(int x, int z, std::string team_name, Color team_color, int number, int orientation, int level);
 
         // @brief Create an item on the map

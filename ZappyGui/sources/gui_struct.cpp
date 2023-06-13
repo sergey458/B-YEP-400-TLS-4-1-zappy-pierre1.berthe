@@ -131,8 +131,6 @@ void gui_struct::change_trantor_orientation(int nb, int orientation)
 
 int gui_struct::loop()
 {
-    int i = 0;
-    int j = 0;
     while (!WindowShouldClose()) {
         this->camera_.MoveCamera();
         this->camera_.CheckForRecentering();
@@ -152,7 +150,7 @@ int gui_struct::loop()
             item->item.Draw();
         }
         this->camera_.Stop3DMode();
-        this->window_.StopDrawing();            
+        this->window_.StopDrawing();
     }
     return 0;
 }

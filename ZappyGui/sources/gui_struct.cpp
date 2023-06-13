@@ -18,15 +18,14 @@ int gui_struct::count_trantor_on_case(int x, int z)
 {
     int count = 0;
 
-    for (auto trantor_status_t = this->trantor_status.begin(); trantor_status_t != this->trantor_status.end(); ++trantor_status_t) {
-        if (trantor_status_t->second.first == x && trantor_status_t->second.second == z)
+    for (auto trantor_status_t = this->trantors.begin(); trantor_status_t != this->trantors.end(); ++trantor_status_t) {
+        if (trantor_status_t->x == x && trantor_status_t->y == z)
             count++;
     }
-
     return count;
 }
 
-void gui_struct::create_trantor(int x, int z, Color team_color)
+void gui_struct::create_trantor(int x, int z, std::string team_name, Color team_color, int number, int orientation, int level)
 {
     float pseudo_random_value = 0.7;
     float extra_y = 0.0;
@@ -35,11 +34,24 @@ void gui_struct::create_trantor(int x, int z, Color team_color)
 
     Zappy_gui::Cube trantor(x, TRANTOR_Y + extra_y, z, TRANTOR_WIDTH, TRANTOR_HEIGHT, TRANTOR_LENGTH, team_color);
     Zappy_gui::Cube status(x, STATUS_Y + extra_y, z, STATUS_WIDTH, STATUS_HEIGHT, STATUS_LENGTH, EGG);
-
-    std::pair first  = std::make_pair(trantor, status);
-    std::pair second = std::make_pair(x, z);
-
-    this->trantor_status.push_back(std::make_pair(first, second));
+    //Change the nose to reflect the direction faced by the trantor
+    if (orientation == NORTH) {
+        Zappy_gui::Cube nose(x + NOSE_X, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
+        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        this->trantors.push_back(new_trantor);
+    } if (orientation == EAST) {
+        Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z + NOSE_Z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
+        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        this->trantors.push_back(new_trantor);
+    } if (orientation == SOUTH) {
+        Zappy_gui::Cube nose(x - NOSE_X, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
+        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        this->trantors.push_back(new_trantor);
+    } if (orientation == WEST) {
+        Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z - NOSE_Z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
+        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        this->trantors.push_back(new_trantor);
+    }
 }
 
 int gui_struct::count_item_on_case(int x, int z, Color item_type)
@@ -47,7 +59,7 @@ int gui_struct::count_item_on_case(int x, int z, Color item_type)
     int count = 0;
 
     for (auto item = this->items.begin(); item != this->items.end(); ++item) {
-        if (item->second.first == x && item->second.second == z && compare_color(item->first.second, item_type))
+        if (item->x == x && item->y == z && compare_color(item->team_color, item_type))
             count++;
     }
     return count;
@@ -79,12 +91,43 @@ void gui_struct::create_item(int x, int z, Color item_type)
     else //Should never happen //But if if does happen it will be food under the map
         item = Zappy_gui::Sphere(x, -1, z, ITEM_RADIUS, item_type);
 
-    std::pair first  = std::make_pair(item, item_type);
-    std::pair second = std::make_pair(x, z);
-
-    this->items.push_back(std::make_pair(first, second));
+    item_t new_item = {x, z, item, item_type};
+    this->items.push_back(new_item);
 }
 
+void gui_struct::change_trantor_status(int nb, Color status_color)
+{
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        if (trantor->number == nb) {
+            trantor->status.cubeColor = status_color;
+        }
+    }
+}
+
+void gui_struct::change_trantor_orientation(int nb, int orientation)
+{
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        if (trantor->number == nb) {
+            if (orientation == NORTH) {
+                trantor->nose.cubeX = trantor->x + NOSE_X;
+                trantor->nose.cubeZ = trantor->y;
+                trantor->nose.cubeY = TRANTOR_Y;
+            } if (orientation == EAST) {
+                trantor->nose.cubeX = trantor->x;
+                trantor->nose.cubeZ = trantor->y + NOSE_Z;
+                trantor->nose.cubeY = TRANTOR_Y;
+            } if (orientation == SOUTH) {
+                trantor->nose.cubeX = trantor->x - NOSE_X;
+                trantor->nose.cubeZ = trantor->y;
+                trantor->nose.cubeY = TRANTOR_Y;
+            } if (orientation == WEST) {
+                trantor->nose.cubeX = trantor->x;
+                trantor->nose.cubeZ = trantor->y - NOSE_Z;
+                trantor->nose.cubeY = TRANTOR_Y;
+            }
+        }
+    }
+}
 
 int gui_struct::loop()
 {
@@ -97,13 +140,14 @@ int gui_struct::loop()
 
         this->map_.Draw();
 
-        for (auto trantor_status_t = this->trantor_status.begin(); trantor_status_t != this->trantor_status.end(); ++trantor_status_t) {
-            trantor_status_t->first.first.Draw();
-            trantor_status_t->first.second.Draw();
+        for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+            trantor->body.Draw();
+            trantor->nose.Draw();
+            trantor->status.Draw();
         }
 
         for (auto item = this->items.begin(); item != this->items.end(); ++item) {
-            item->first.first.Draw();
+            item->item.Draw();
         }
         this->camera_.Stop3DMode();
         this->window_.StopDrawing();

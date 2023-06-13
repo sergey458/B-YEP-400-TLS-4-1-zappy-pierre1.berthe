@@ -23,10 +23,20 @@
 // Trantor position
 #define TRANTOR_Y 0.25
 
+//Nose size
+#define NOSE_WIDTH 0.1
+#define NOSE_HEIGHT 0.1
+#define NOSE_LENGTH 0.1
+
+//Nose position
+#define NOSE_X 0.25
+#define NOSE_Z 0.25
+#define NOSE_Y 0
+
 //Status size
-#define STATUS_WIDTH 0.5
+#define STATUS_WIDTH 0.51
 #define STATUS_HEIGHT 0.1
-#define STATUS_LENGTH 0.5
+#define STATUS_LENGTH 0.51
 
 // Status
 #define EGG Color{255, 250, 250, 255}// white
@@ -37,7 +47,7 @@
     // TODO: add other status
 
 // Status position
-#define STATUS_Y 0.30
+#define STATUS_Y 0.40
 
 //Item size
 #define ITEM_RADIUS 0.1
@@ -68,5 +78,11 @@
 #define THYSTAME_Z 0.40
 
 #define ITEM_Y 0.05
+
+//Orientation
+#define NORTH 1
+#define EAST 2
+#define SOUTH 3
+#define WEST 4
 
 #endif //ZAPPYGUI_GUI_STRUCT_DEFINE_HPP

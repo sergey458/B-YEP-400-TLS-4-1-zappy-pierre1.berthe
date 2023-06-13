@@ -6,31 +6,31 @@
 */
 
 #include "gui_struct.hpp"
+#include "gui_struct_define.hpp"
 
 int main(int ac, char **av)
 {
     parsingGUI parser;
     int retValue = 0;
 
-    // [TODO] Uncomment this when graphic is ready
-    retValue = parser.parseArgs(ac, av);
-    if (retValue == 84 || retValue == 1) {
-        if (retValue == 84)
-            return 84;
-        if (retValue == 1)
-            return 0;
-    }
-    std::cout << "ip: " << parser.get_nameMachine() << std::endl;
-    std::cout << "port: " << parser.get_port() << std::endl;
+    // // [TODO] Uncomment this when graphic is ready
+    // retValue = parser.parseArgs(ac, av);
+    // if (retValue == 84 || retValue == 1) {
+    //     if (retValue == 84)
+    //         return 84;
+    //     if (retValue == 1)
+    //         return 0;
+    // }
+    // std::cout << "ip: " << parser.get_nameMachine() << std::endl;
+    // std::cout << "port: " << parser.get_port() << std::endl;
 
-    ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
-    client.launch_client();
+    // ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
+    // client.launch_client();
 
     gui_struct gui;
 
 // Put a trantor and each item on the same case
-    gui.create_trantor(2, 1, TEAM_BLUE);
-    gui.create_item(2, 1, FOOD);
+    gui.create_trantor(2, 1, "TEAM_BLUE", TEAM_BLUE, 0, NORTH, 0);
     gui.create_item(2, 1, LINEMATE);
     gui.create_item(2, 1, DERAUMERE);
     gui.create_item(2, 1, SIBUR);
@@ -39,7 +39,7 @@ int main(int ac, char **av)
     gui.create_item(2, 1, THYSTAME);
 
 // Put a trantor and each item on the same case near the previous one
-    gui.create_trantor(3, 1, TEAM_RED);
+    gui.create_trantor(3, 1, "TEAM_RED", TEAM_RED, 1, WEST, 0);
     gui.create_item(3, 1, FOOD);
     gui.create_item(3, 1, LINEMATE);
     gui.create_item(3, 1, DERAUMERE);
@@ -49,7 +49,7 @@ int main(int ac, char **av)
     gui.create_item(3, 1, THYSTAME);
 
 // Put a trantor and each item on the same case near the previous one
-    gui.create_trantor(2, 2, TEAM_LIGHTGRAY);
+    gui.create_trantor(2, 2, "TEAM_LIGHTGRAY", TEAM_LIGHTGRAY, 2, SOUTH, 0);
     gui.create_item(2, 2, FOOD);
     gui.create_item(2, 2, LINEMATE);
     gui.create_item(2, 2, DERAUMERE);
@@ -59,7 +59,7 @@ int main(int ac, char **av)
     gui.create_item(2, 2, THYSTAME);
 
 // Put a trantor and each item on the same case near the previous one
-    gui.create_trantor(3, 2, TEAM_YELLOW);
+    gui.create_trantor(3, 2, "TEAM_YELLOW", TEAM_YELLOW, 3, EAST, 0);
     gui.create_item(3, 2, FOOD);
     gui.create_item(3, 2, LINEMATE);
     gui.create_item(3, 2, DERAUMERE);
@@ -68,9 +68,9 @@ int main(int ac, char **av)
     gui.create_item(3, 2, PHIRAS);
     gui.create_item(3, 2, THYSTAME);
 
-// Put two trantor on the same case and 4 Food
-    gui.create_trantor(7, 3, TEAM_BLUE);
-    gui.create_trantor(7, 3, TEAM_RED);
+// Put two trantors on the same case and 4 Food
+    gui.create_trantor(7, 3, "TEAM_BLUE", TEAM_BLUE, 4, WEST, 0);
+    gui.create_trantor(7, 3, "TEAM_RED", TEAM_RED, 5, EAST, 0);
     gui.create_item(7, 3, FOOD);
     gui.create_item(7, 3, FOOD);
     gui.create_item(7, 3, FOOD);
@@ -83,8 +83,9 @@ int main(int ac, char **av)
     gui.create_item(7, 4, FOOD);
     gui.create_item(7, 4, FOOD);
 
+//Create a trantor alone wway from the other with the nb 7
+    gui.create_trantor(5, 5, "TEAM_LIGHTGRAY", TEAM_LIGHTGRAY, 7, NORTH, 0);
 
     gui.loop();
-    
     return 0;
 }

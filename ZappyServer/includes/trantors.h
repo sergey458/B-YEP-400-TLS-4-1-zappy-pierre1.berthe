@@ -12,7 +12,7 @@
     #include "args_parsing.h"
     #include <stdbool.h>
 
-typedef struct trantors_s {
+typedef struct trantor_s {
     int x;
     int y;
     int level;
@@ -21,7 +21,7 @@ typedef struct trantors_s {
     int team;
     int isEgg;
     enum {NORTH, EAST, SOUTH, WEST} orientation;
-} trantors_t;
+} trantor_t;
 
 typedef struct look_s {
     int len;
@@ -31,41 +31,34 @@ typedef struct look_s {
     int i;
 } look_t;
 
-static bool set_object_three(trantors_t *trantor, global_map_t *my_map,
+static bool set_object_three(set_object_three(trantor_t *trantor, global_map_t *my_map,
     food_type_t type);
-void create_trantors(zappy_arg_t *zappy);
-void free_trantors(trantors_t **trantors, int clientsNb);
-static void init_trantors(zappy_arg_t *zappy, trantors_t **trantors);
-static bool take_object_two(trantors_t *trantor, global_map_t *my_map,
+trantor_t **create_trantors(zappy_arg_t *zappy);
+void free_trantors(trantor_t **trantors, int clientsNb);
+bool take_object(trantor_t *trantor, global_map_t *my_map,
     food_type_t type);
-bool take_object(trantors_t *trantor, global_map_t *my_map,
-    food_type_t type);
-static void forward_two(trantors_t *trantor, global_map_t *my_map);
-bool forward(trantors_t *trantor, global_map_t *my_map);
-bool turn_left(trantors_t *trantor, global_map_t *my_map);
-bool turn_right(trantors_t *trantor, global_map_t *my_map);
-
-int elevate_level_three(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
-int elevate_level_two(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
-int elevate_level_four(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
-int elevate_level_five(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
-int elevate_level_six(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
-int elevate_level_seven(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
-int elevate_level_height(trantors_t **trantors,
-    trantors_t *trantor, global_map_t *map, int nb_players_on_tile);
-int elevate(trantors_t **trantors, trantors_t *trantor, global_map_t *map);
-int elevate_two(trantors_t **trantors, trantors_t *trantor, global_map_t *map,
+bool forward(trantor_t *trantor, global_map_t *my_map);
+bool turn_left(trantor_t *trantor, global_map_t *my_map);
+bool turn_right(trantor_t *trantor, global_map_t *my_map);
+int elevate_level_three(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate_level_two(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate_level_four(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate_level_five(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate_level_six(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate_level_seven(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate_level_height(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile);
+int elevate(trantor_t **trantors, trantor_t *trantor, global_map_t *map);
+int elevate_two(trantor_t **trantors, trantor_t *trantor, global_map_t *map,
     int nb_players_on_tile);
-static void destroy_egg(trantors_t **trantors, int i);
-static void eject_backward_two(trantors_t *trantor, global_map_t *my_map);
-static void eject_backward(trantors_t *trantor, global_map_t *my_map);
-static bool eject(trantors_t **trantors,trantors_t *trantor,
-    global_map_t *my_map);
+
+int move_x_destination_trantor(int direction0to8, zappy_arg_t *zap);
+int move_y_destination_trantor(int direction0to8, zappy_arg_t *zap);
 
 #endif /* !TRANTORS_HPP_ */

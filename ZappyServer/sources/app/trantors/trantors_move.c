@@ -12,7 +12,7 @@
 #include "macro.h"
 #include "map_container.h"
 
-static void forward_two(trantors_t *trantor, global_map_t *my_map)
+static void forward_two(trantor_t *trantor, global_map_t *my_map)
 {
     if (trantor->orientation == EAST) {
         if (trantor->x == my_map->width - 1)
@@ -28,7 +28,7 @@ static void forward_two(trantors_t *trantor, global_map_t *my_map)
     }
 }
 
-bool forward(trantors_t *trantor, global_map_t *my_map)
+bool forward(trantor_t *trantor, global_map_t *my_map)
 {
     if (trantor->orientation == NORTH) {
         if (trantor->y == my_map->height - 1)
@@ -46,7 +46,7 @@ bool forward(trantors_t *trantor, global_map_t *my_map)
     return true;
 }
 
-bool turn_left(trantors_t *trantor, global_map_t *my_map)
+bool turn_left(trantor_t *trantor, global_map_t *my_map)
 {
     if (trantor->orientation == NORTH)
         trantor->orientation = WEST;
@@ -59,7 +59,7 @@ bool turn_left(trantors_t *trantor, global_map_t *my_map)
     return true;
 }
 
-bool turn_right(trantors_t *trantor, global_map_t *my_map)
+bool turn_right(trantor_t *trantor, global_map_t *my_map)
 {
     if (trantor->orientation == NORTH)
         trantor->orientation = EAST;

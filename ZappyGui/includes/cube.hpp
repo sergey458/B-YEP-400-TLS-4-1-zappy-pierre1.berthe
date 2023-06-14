@@ -14,6 +14,10 @@ namespace Zappy_gui
 {
     class Cube {
         public:
+            // @brief Create a cube
+            // @param cubeX, cubeY, cubeZ : position of the cube
+            // @param cubeWidth, cubeHeight, cubeLength : size of the cube
+            // @param cubeColor : color of the cube
             Cube(float cubeX, float cubeY, float cubeZ, float cubeWidth, float cubeHeight, float cubeLength, Color cubeColor);
             ~Cube();
             float cubeX;

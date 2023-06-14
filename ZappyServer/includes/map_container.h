@@ -38,7 +38,7 @@ typedef struct map_box_s {
     int thystame;
 } map_box_t;
 
-typedef struct globase_map_s {
+typedef struct global_map_s {
     int total_food;
     int total_linemate;
     int total_deraumere;
@@ -46,6 +46,7 @@ typedef struct globase_map_s {
     int total_mendiane;
     int total_phiras;
     int total_thystame;
+    int freq;
     int time; // to change (time in ms)
     int width;
     int height;
@@ -53,7 +54,7 @@ typedef struct globase_map_s {
     map_box_t ***map;
 } global_map_t;
 
-void create_map(zappy_arg_t *zappy_arg_v);
+global_map_t *create_map(zappy_arg_t *zappy_arg_v);
 void free_map(global_map_t *my_map);
 void fill_map(global_map_t *my_map);
 

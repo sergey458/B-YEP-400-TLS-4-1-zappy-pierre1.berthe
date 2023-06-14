@@ -99,6 +99,8 @@ def test(model, device, test_loader):
 
 epochs = 10
 
+optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.5)
+
 for epoch in range(1, epochs + 1):
     train(model, device, train_loader, optimizer, epoch)
     test(model, device, test_loader)

@@ -32,13 +32,11 @@ namespace ZappyGui
             std::cerr << "Couldn't connect to server" << std::string(strerror(errno)) << std::endl;
             return;
         }
-        _userTransmission.fd = 0;
         _serverTransmission.fd = sockFd;
     }
 
     ClientNetwork::~ClientNetwork()
     {
-        close(_userTransmission.fd);
         close(_serverTransmission.fd);
     }
 

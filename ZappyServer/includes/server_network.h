@@ -5,8 +5,8 @@
 ** Header for server network
 */
 
-#ifndef MYTEAMS_SERVER_NETWORK_H
-    #define MYTEAMS_SERVER_NETWORK_H
+#ifndef SERVER_NETWORK_H
+    #define SERVER_NETWORK_H
 
     #include "args_parsing.h"
     #include "map_container.h"
@@ -81,4 +81,4 @@
     size_t curr_time_to_unit(const size_t freq);
     void update_time(data_t *data);
 
-#endif /* MYTEAMS_SERVER_NETWORK_H */
+#endif /* SERVER_NETWORK_H */

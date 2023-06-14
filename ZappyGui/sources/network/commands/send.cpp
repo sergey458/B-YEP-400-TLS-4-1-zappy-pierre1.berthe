@@ -14,7 +14,7 @@
 namespace ZappyGui
 {
     int send_cmd(__attribute__ ((unused)) std::string args,
-        __attribute__ ((unused)) TransmissionDesc &user_data, TransmissionDesc &server_data)
+        TransmissionDesc &server_data)
     {
         ClientNetwork::add_output(server_data, "SEND ");
         if (!args.empty()) {

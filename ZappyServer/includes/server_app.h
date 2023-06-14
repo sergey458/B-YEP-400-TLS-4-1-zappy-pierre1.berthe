@@ -5,8 +5,8 @@
 ** Header for server app
 */
 
-#ifndef MYTEAMS_SERVER_APP_H
-    #define MYTEAMS_SERVER_APP_H
+#ifndef SERVER_APP_H
+    #define SERVER_APP_H
 
     #include "server_network.h"
 
@@ -16,4 +16,4 @@
 
     int parse_command(data_t *data);
 
-#endif /* MYTEAMS_SERVER_APP_H */
+#endif /* SERVER_APP_H */

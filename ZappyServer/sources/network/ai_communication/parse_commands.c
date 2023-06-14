@@ -28,10 +28,11 @@ int parse_ai_commands(char *command_name, char **args, data_t *data)
 {
     int i = 0;
     int status = -1;
+    client_t *client = data->clients[data->current_client_index];
 
     for (; AI_COMMANDS[i].name != NULL; i++) {
         if (strcmp(command_name, AI_COMMANDS[i].name) == 0) {
-            status = AI_COMMANDS[i].func(data, args);
+            append_cmd_to_queue(client, &AI_COMMANDS[i]);
             break;
         }
     }

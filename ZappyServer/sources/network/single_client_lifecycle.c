@@ -18,7 +18,7 @@ void init_single_client(client_t **client)
     (*client)->is_init = 0;
     (*client)->time_units = 0;
     for (int i = 0; i < CMD_BUFFER_SIZE; i++)
-        (*client)->commands[i] = NULL;
+        (*client)->cmd_queue[i] = NULL;
     (*client)->type = UNDEFINED;
 }
 
@@ -40,6 +40,6 @@ void close_single_client(client_t *client)
     client->is_init = 0;
     client->time_units = 0;
     for (int i = 0; i < CMD_BUFFER_SIZE; i++)
-        client->commands[i] = NULL;
+        client->cmd_queue[i] = NULL;
     client->type = UNDEFINED;
 }

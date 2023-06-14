@@ -48,6 +48,7 @@ SRC			=	$(addprefix sources/,							\
 				network/calc_time.c								\
 				network/error_messages.c						\
 				network/launch_server.c							\
+				network/manage_commands.c						\
 				network/handle_clients.c 						\
 				network/single_client_lifecycle.c				\
 				network/welcome_single_client.c					\

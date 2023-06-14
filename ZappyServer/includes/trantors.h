@@ -33,8 +33,6 @@ typedef struct look_s {
 
 bool eject(trantor_t **trantors,trantor_t *trantor,
     global_map_t *my_map);
-static bool set_object_three(trantor_t *trantor, global_map_t *my_map,
-    food_type_t type);
 trantor_t **create_trantors(zappy_arg_t *zappy);
 int *get_inventory(trantor_t *trantor);
 bool set_object(trantor_t *trantor, global_map_t *my_map, food_type_t type);

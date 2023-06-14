@@ -43,7 +43,7 @@
         char *team_name;
         int is_init;
         size_t time_units;
-        command_t *commands[CMD_BUFFER_SIZE];
+        command_t *cmd_queue[CMD_BUFFER_SIZE];
         enum cl_type type;
     } client_t;
 

@@ -26,4 +26,11 @@ void append_cmd_to_queue(client_t *client, const command_t *command);
  */
 void remove_cmd_from_queue(client_t *client);
 
+/**
+ * @brief Execute the first command of the clients's command queue
+ *
+ * @param data struct containing the server's data
+ */
+void manage_clients_commands(data_t *data);
+
 #endif /* !MANAGE_COMMANDS_H_ */

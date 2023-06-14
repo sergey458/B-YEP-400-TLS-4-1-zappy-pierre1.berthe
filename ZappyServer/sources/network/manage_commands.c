@@ -35,3 +35,33 @@ void remove_cmd_from_queue(client_t *client)
     }
     client->cmd_queue[CMD_BUFFER_SIZE - 1] = NULL;
 }
+
+static void manage_client_commands(data_t *data)
+{
+    client_t *client = data->clients[data->current_client_index];
+    char **args = NULL;
+
+    if (client->cmd_queue[0] == NULL) {
+        client->time_units = 0;
+        return;
+    }
+    for (const command_t *command; client->cmd_queue[0] != NULL; command = client->cmd_queue[0]) {
+        if (client->time_units < command->time_units) {
+            break;
+        }
+        // TODO pass true args
+        command->func(data, args);
+        remove_cmd_from_queue(client);
+    }
+}
+
+void manage_clients_commands(data_t *data)
+{
+    for (int i = 0; i < MAX_CONNECTIONS; i++) {
+        if (data->clients[i] == NULL) {
+            continue;
+        }
+        data->current_client_index = i;
+        manage_client_commands(data);
+    }
+}

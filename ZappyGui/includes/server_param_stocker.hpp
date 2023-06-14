@@ -10,10 +10,11 @@
 
 #include <string>
 #include <vector>
+#include <tuple>
 
 class server_parameters {
     std::pair<int, int> msz; // map size
-    std::pair<std::pair<int, int>, std::vector<int>> bct; // content of a tile
+    std::vector<std::pair<std::pair<int, int>, std::vector<int>>> bct; // content of a 
     std::pair<std::pair<int, int>, std::vector<int>> bctTotal; // content of the map (all tiles)
     std::vector<std::string> tna; // name of all the teams
     std::pair<std::vector<int>, std::string> pnw; // connection of a new player
@@ -37,6 +38,8 @@ class server_parameters {
     std::string smg; // message from the server
     // suc unknown command
     // sbp command parameter
+    server_parameters();
+    int set_msz(std::string args);
 };
 
 #endif

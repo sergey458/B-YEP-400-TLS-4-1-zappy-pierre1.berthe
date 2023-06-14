@@ -106,6 +106,10 @@ for epoch in range(1, epochs + 1):
     test(model, device, test_loader)
 
 
+def preprocess_data(data):
+    pass
+
+
 async def welcome(sock: socket.socket, name: str):
     # send team name
     sock.sendall(f"TEAM-{name.upper()}\n".encode())
@@ -130,6 +134,9 @@ async def handle_data(sock: socket.socket, name: str):
             break
         if data == "WELCOME\n":
             await welcome(sock, name)
+        elif data == "dead\n":
+            print("You died")
+            exit(0)
 
 
 async def main():

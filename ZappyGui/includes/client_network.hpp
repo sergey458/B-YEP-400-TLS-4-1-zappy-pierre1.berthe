@@ -37,6 +37,8 @@ namespace ZappyGui
             void launch_client();
             static void add_output(TransmissionDesc &data, std::string output);
             static int write_outputs(TransmissionDesc &data);
+            int parse_command(const std::string input, TransmissionDesc &server_data);
+            int parse_event(std::string input, TransmissionDesc &server_data);
 
         private:
             int select_flow();
@@ -48,6 +50,7 @@ namespace ZappyGui
 
         private:
             TransmissionDesc _serverTransmission;
+            bool _isHandshakeDone = false;
     };
 }
 

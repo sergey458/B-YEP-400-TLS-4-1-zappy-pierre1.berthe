@@ -19,7 +19,7 @@ static const command_t GUI_COMMANDS[] = {
     {"pin", &cmd_pin, 0},
     {"sgt", &cmd_sgt, 0},
     {"sst", &cmd_sst, 0},
-    {NULL, NULL}
+    {NULL, NULL, 0}
 };
 
 int parse_gui_commands(char *command_name, char **args, data_t *data)

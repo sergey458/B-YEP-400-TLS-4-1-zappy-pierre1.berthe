@@ -9,8 +9,21 @@
     #define MANAGE_COMMANDS_H_
     #include "server_network.h"
 
-    // /network/manage_commands.c
-    void append_cmd_to_queue(client_t *client, command_t *command);
-    void remove_cmd_from_queue(client_t *client);
+// /network/manage_commands.c
+
+/**
+ * @brief Append a command to the client's command queue
+ * if there is not enough space, the command is not added
+ * @param client client to append the command to
+ * @param command command pointer to append
+ */
+void append_cmd_to_queue(client_t *client, const command_t *command);
+
+/**
+ * @brief Remove the first command from the client's command queue
+ *
+ * @param client client to remove the command from
+ */
+void remove_cmd_from_queue(client_t *client);
 
 #endif /* !MANAGE_COMMANDS_H_ */

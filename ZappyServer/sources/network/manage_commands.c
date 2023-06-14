@@ -7,7 +7,13 @@
 
 #include "server_network.h"
 
-void append_cmd_to_queue(client_t *client, command_t *command)
+/**
+ * @brief Append a command to the client's command queue
+ * if there is not enough space, the command is not added
+ * @param client client to append the command to
+ * @param command command pointer to append
+ */
+void append_cmd_to_queue(client_t *client, const command_t *command)
 {
     for (int i = 0; i < CMD_BUFFER_SIZE; i++) {
         if (client->cmd_queue[i] == NULL) {
@@ -17,6 +23,11 @@ void append_cmd_to_queue(client_t *client, command_t *command)
     }
 }
 
+/**
+ * @brief Remove the first command from the client's command queue
+ *
+ * @param client client to remove the command from
+ */
 void remove_cmd_from_queue(client_t *client)
 {
     for (int i = 0; i < CMD_BUFFER_SIZE - 1; i++) {

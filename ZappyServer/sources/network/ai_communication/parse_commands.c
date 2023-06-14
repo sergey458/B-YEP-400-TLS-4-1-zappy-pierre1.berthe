@@ -7,6 +7,7 @@
 
 #include "server_network.h"
 #include "ai_commands.h"
+#include "manage_commands.h"
 
 static const command_t AI_COMMANDS[] = {
     {"Forward", &cmd_forward, 7},
@@ -21,7 +22,7 @@ static const command_t AI_COMMANDS[] = {
     {"Take", &cmd_take, 7},
     {"Set", &cmd_set, 7},
     {"Incantation", &cmd_incantation, 300},
-    {NULL, NULL}
+    {NULL, NULL, 0}
 };
 
 int parse_ai_commands(char *command_name, char **args, data_t *data)
@@ -32,7 +33,7 @@ int parse_ai_commands(char *command_name, char **args, data_t *data)
 
     for (; AI_COMMANDS[i].name != NULL; i++) {
         if (strcmp(command_name, AI_COMMANDS[i].name) == 0) {
-            append_cmd_to_queue(client, &AI_COMMANDS[i]);
+            append_cmd_to_queue(client, &(AI_COMMANDS[i]));
             break;
         }
     }

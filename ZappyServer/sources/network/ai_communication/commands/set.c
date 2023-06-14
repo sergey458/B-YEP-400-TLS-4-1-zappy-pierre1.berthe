@@ -14,10 +14,27 @@ int cmd_set(data_t *data, char **args)
     client_t *client = data->clients[data->current_client_index];
     char *response = NULL;
     size_t size = 0;
+    int food_type = -1;
 
     if (args != NULL && args[0] != NULL)
         return error_cmd_parameter(data);
+    if (strcmp(args[0], "food") == 0)
+        food_type = FOOD;
+    if (strcmp(args[0], "linemate") == 0)
+        food_type = LINEMATE;
+    if (strcmp(args[0], "deraumere") == 0)
+        food_type = DERAUMERE;
+    if (strcmp(args[0], "sibur") == 0)
+        food_type = SIBUR;
+    if (strcmp(args[0], "mendiane") == 0)
+        food_type = MENDIANE;
+    if (strcmp(args[0], "phiras") == 0)
+        food_type = PHIRAS;
+    if (strcmp(args[0], "thystame") == 0)
+        food_type = THYSTAME;
+    if (food_type == -1)
+        return error_cmd_parameter(data);
     set_object(data->trantors[data->current_client_index], data->map,
-        data->food_type);
+        food_type);
     return 0;
 }

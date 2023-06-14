@@ -5,12 +5,12 @@
 ** trantors_vision
 */
 
+#include <stdlib.h>
+#include <stdio.h>
 #include "trantors.h"
 #include "args_parsing.h"
 #include "macro.h"
 #include "map_container.h"
-#include <stdlib.h>
-#include <stdio.h>
 
 bool notPresentInTab(look_t *look, int x, int y)
 {
@@ -60,7 +60,7 @@ void look_entities(trantor_t **trantors, global_map_t *my_map, int x, int y,
     strcat(look->look, ",");
 }
 
-int look_north(trantor_t *trantor, trantor_t **trantors,
+void look_north(trantor_t *trantor, trantor_t **trantors,
     global_map_t *my_map, int k, look_t *look)
 {
     if (trantor->orientation == NORTH) {
@@ -78,5 +78,4 @@ int look_north(trantor_t *trantor, trantor_t **trantors,
         if (notPresentInTab(look, x, y) == true)
             look_entities(trantors, my_map, x, y, look);
     }
-
 }

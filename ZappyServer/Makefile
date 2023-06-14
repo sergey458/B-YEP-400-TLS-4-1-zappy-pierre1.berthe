@@ -19,7 +19,9 @@ SRC			=	$(addprefix sources/,							\
 				app/trantors/trantors_set.c						\
 				app/trantors/trantors_take.c					\
 				app/trantors/trantors_broadcast.c				\
-				app/trantors/trantors_broadcast2.c				\
+				app/trantors/trantors_broadcast_two.c			\
+				app/trantors/trantors_vision.c					\
+				app/trantors/trantors_vision_two.c				\
         		network/ai_communication/parse_commands.c 		\
 				network/ai_communication/commands/broadcast.c 	\
 				network/ai_communication/commands/connect_nbr.c \

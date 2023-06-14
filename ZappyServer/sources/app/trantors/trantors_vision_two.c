@@ -5,14 +5,14 @@
 ** trantors_vision
 */
 
+#include <stdlib.h>
+#include <stdio.h>
 #include "trantors.h"
 #include "args_parsing.h"
 #include "macro.h"
 #include "map_container.h"
-#include <stdlib.h>
-#include <stdio.h>
 
-int look_south(trantor_t *trantor, trantor_t **trantors,
+void look_south(trantor_t *trantor, trantor_t **trantors,
     global_map_t *my_map, int k, look_t *look)
 {
     if (trantor->orientation == SOUTH) {
@@ -32,7 +32,7 @@ int look_south(trantor_t *trantor, trantor_t **trantors,
     }
 }
 
-int look_east(trantor_t *trantor, trantor_t **trantors,
+void look_east(trantor_t *trantor, trantor_t **trantors,
     global_map_t *my_map, int k, look_t *look)
 {
     if (trantor->orientation == EAST) {
@@ -52,7 +52,7 @@ int look_east(trantor_t *trantor, trantor_t **trantors,
     }
 }
 
-int look_west(trantor_t *trantor, trantor_t **trantors,
+void look_west(trantor_t *trantor, trantor_t **trantors,
     global_map_t *my_map, int k, look_t *look)
 {
     if (trantor->orientation == WEST) {

@@ -24,7 +24,7 @@ namespace ZappyGui
         return 0;
     }
 
-    int send_event(std::vector<std::string> args, __attribute__ ((unused)) TransmissionDesc &user_data,
+    int send_event(std::vector<std::string> args,
         __attribute__ ((unused)) TransmissionDesc &server_data)
     {
         if (args.empty() || args.size() != 2)

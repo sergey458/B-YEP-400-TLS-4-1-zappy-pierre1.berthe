@@ -38,7 +38,6 @@
         int fd;
         char *input;
         char *output;
-        char *uuid;
         char *username;
         char *team_name;
         int is_init;
@@ -71,13 +70,11 @@
     void close_clients(client_t **clients);
     void select_clients(struct sockaddr_in *addr, int server_fd, data_t *data);
     void add_output(client_t **client, const char *msg);
-    void broadcast_uuid(client_t **clients, const char *uuid, const char *msg);
     void broadcast_everyone(client_t **clients, const char *msg);
     void welcome_selected_client(struct sockaddr *addr, int server_fd,
     client_t **clients);
     void read_selected_client(data_t *data);
     void write_to_selected_client(client_t **client);
-    client_t **get_clients_by_uuid(client_t **clients, char *uuid);
 
     // calc_time.c
     size_t time_to_unit(const struct timeval time, const size_t freq);

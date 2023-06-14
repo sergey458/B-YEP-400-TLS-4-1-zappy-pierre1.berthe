@@ -33,9 +33,6 @@ static void handle_quit(data_t *data)
 {
     client_t *cli = data->clients[data->current_client_index];
 
-    if (cli->uuid) {
-        // broadcast_logout_response(cli, data->clients);
-    }
     close_single_client(cli);
     init_single_client(&cli);
 }

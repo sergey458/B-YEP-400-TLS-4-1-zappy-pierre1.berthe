@@ -12,10 +12,6 @@
     #include <sys/types.h>
     #include <netinet/in.h>
 
-    #define UUID_LENGTH 37
-    #define __USE_XOPEN
-    #define _GNU_SOURCE
-
     /** @brief Concatenates two strings on the first one.
     * The first string is freed and replaced by the concatenation of the two.
     * @param str_origin The address of the string that will be modified
@@ -28,7 +24,6 @@
     void free_word_array(char **words);
     int word_array_len(char **words);
     char **parse_quotes(const char *str);
-    char *generate_uuid(void);
     int get_file_length(char const *filepath);
     char *inttos(int nbr);
     char *revstr(char *str);

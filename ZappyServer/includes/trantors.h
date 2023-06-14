@@ -31,15 +31,15 @@ typedef struct look_s {
     int i;
 } look_t;
 
-static bool set_object_three(set_object_three(trantor_t *trantor, global_map_t *my_map,
+static bool set_object_three(trantor_t *trantor, global_map_t *my_map,
     food_type_t type);
 trantor_t **create_trantors(zappy_arg_t *zappy);
 void free_trantors(trantor_t **trantors, int clientsNb);
 bool take_object(trantor_t *trantor, global_map_t *my_map,
     food_type_t type);
 bool forward(trantor_t *trantor, global_map_t *my_map);
-bool turn_left(trantor_t *trantor, global_map_t *my_map);
-bool turn_right(trantor_t *trantor, global_map_t *my_map);
+bool turn_left(trantor_t *trantor);
+bool turn_right(trantor_t *trantor);
 int elevate_level_three(trantor_t **trantors,
     trantor_t *trantor, global_map_t *map, int nb_players_on_tile);
 int elevate_level_two(trantor_t **trantors,

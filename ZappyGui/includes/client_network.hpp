@@ -5,8 +5,8 @@
 ** Header for client network
 */
 
-#ifndef MYTEAMS_CLIENT_NETWORK_H
-    #define MYTEAMS_CLIENT_NETWORK_H
+#ifndef CLIENT_NETWORK_H
+    #define CLIENT_NETWORK_H
 
     #include <stdio.h>
     #include <stdlib.h>
@@ -47,9 +47,8 @@ namespace ZappyGui
             void get_fd_sets(fd_set *read_fd_set, fd_set *write_fd_set);
 
         private:
-            TransmissionDesc _userTransmission;
             TransmissionDesc _serverTransmission;
     };
 }
 
-#endif /* MYTEAMS_SERVER_NETWORK_H */
+#endif /* SERVER_NETWORK_H */

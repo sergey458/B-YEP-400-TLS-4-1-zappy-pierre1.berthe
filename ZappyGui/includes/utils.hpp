@@ -5,8 +5,8 @@
 ** Header for utils
 */
 
-#ifndef MYTEAMS_UTILS_H
-    #define MYTEAMS_UTILS_H
+#ifndef UTILS_H
+    #define UTILS_H
 
     #include <sys/socket.h>
     #include <sys/types.h>
@@ -23,4 +23,4 @@
     void rm_line_from_file(const char *filename, int line_to_delete);
     int is_int(char const *p);
 
-#endif /* MYTEAMS_UTILS_H */
+#endif /* UTILS_H */

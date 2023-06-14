@@ -5,8 +5,8 @@
 &Header for client app
 */
 
-#ifndef MYTEAMS_CLIENT_APP_H
-    #define MYTEAMS_CLIENT_APP_H
+#ifndef CLIENT_APP_H
+    #define CLIENT_APP_H
 
     #include "client_network.hpp"
     #include <string>
@@ -58,4 +58,4 @@
             TransmissionDesc &server_data);
     }
 
-#endif /* MYTEAMS_CLIENT_APP_H */
+#endif /* CLIENT_APP_H */

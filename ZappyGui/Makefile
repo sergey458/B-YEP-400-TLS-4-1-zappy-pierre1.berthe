@@ -11,12 +11,12 @@ LDFLAGS		=	-lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 SRC	=	$(addprefix sources/,							\
 			main.cpp						   			\
-			window.cpp	                    			\
-			text.cpp	                      			\
-			camera.cpp	                    			\
-			cube.cpp	                      			\
-			map.cpp		                      			\
-			sphere.cpp	                    			\
+			graphic/window.cpp	                    	\
+			graphic/text.cpp	                   		\
+			graphic/camera.cpp	               			\
+			graphic/cube.cpp	              			\
+			graphic/map.cpp		               			\
+			graphic/sphere.cpp	              			\
 			parsing.cpp							      	\
 			gui_struct.cpp								\
 			network/commands/send.cpp					\

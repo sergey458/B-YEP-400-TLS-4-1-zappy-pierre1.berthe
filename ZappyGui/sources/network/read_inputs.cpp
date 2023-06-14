@@ -21,7 +21,7 @@ namespace ZappyGui
 
         size = read(fd, buff, 1024);
         if (size == 0) {
-            return NULL;
+            return nullptr;
         }
         buff[size] = '\0';
         return std::string(buff);

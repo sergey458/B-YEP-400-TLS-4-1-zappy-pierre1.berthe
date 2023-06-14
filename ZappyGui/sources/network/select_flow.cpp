@@ -35,7 +35,7 @@ namespace ZappyGui
         int status = 0;
 
         get_fd_sets(&read_fd_set, &write_fd_set);
-        select(FD_SETSIZE, &read_fd_set, &write_fd_set, NULL, NULL);
+        select(FD_SETSIZE, &read_fd_set, &write_fd_set, nullptr, nullptr);
         // TODO Check for welcome message
         if (FD_ISSET(_userTransmission.fd, &read_fd_set)) {
             status += read_user_input();

@@ -210,3 +210,68 @@ void gui_struct::command_pfk(int nb)
         }
     }
 }
+
+void gui_struct::command_pdr(int nb, int item_type)
+{
+
+}
+
+void gui_struct::command_pgt(int nb, int item_type) 
+{
+
+}
+
+void gui_struct::command_pdi(int nb)
+{
+
+}
+
+void gui_struct::command_enw(int nb, int egg_nb, int x, int y)
+{
+
+}
+
+void gui_struct::command_eht(int egg_nb)
+{
+
+}
+
+void gui_struct::command_ebo(int egg_nb)
+{
+
+}
+
+void gui_struct::command_edi(int egg_nb)
+{
+
+}
+
+void gui_struct::command_sgt(int time_unit)
+{
+
+}
+
+void gui_struct::command_sst(int time_unit)
+{
+
+}
+
+void gui_struct::command_seg(std::string team_name)
+{
+
+}
+
+void gui_struct::command_smg(std::string message)
+{
+
+}
+
+void gui_struct::command_suc()
+{
+
+}
+
+void gui_struct::command_sbp()
+{
+
+}

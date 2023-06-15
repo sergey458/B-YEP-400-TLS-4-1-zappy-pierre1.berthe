@@ -20,6 +20,7 @@
 #include "trantors.h"
 #include "utils.h"
 #include "map_container.h"
+#include "manage_commands.h"
 
 data_t *init_data(zappy_arg_t *zappy_args)
 {

@@ -42,7 +42,7 @@
         char *team_name;
         int is_init;
         size_t time_units;
-        const command_t *cmd_queue[CMD_BUFFER_SIZE];
+        command_t *cmd_queue[CMD_BUFFER_SIZE];
         enum cl_type type;
     } client_t;
 
@@ -61,6 +61,7 @@
         char *name;
         int (*func)(data_t *data, char **args);
         size_t time_units;
+        char **args;
     };
 
     int launch_server(zappy_arg_t *zappy_args);

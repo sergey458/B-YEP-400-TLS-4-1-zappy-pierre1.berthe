@@ -17,7 +17,7 @@
  * @param client client to append the command to
  * @param command command pointer to append
  */
-void append_cmd_to_queue(client_t *client, const command_t *command);
+void append_cmd_to_queue(client_t *client, command_t *command);
 
 /**
  * @brief Remove the first command from the client's command queue
@@ -32,5 +32,13 @@ void remove_cmd_from_queue(client_t *client);
  * @param data struct containing the server's data
  */
 void manage_clients_commands(data_t *data);
+
+/**
+ * @brief Allocate a pointer to a copy of the command_t parameter
+ *
+ * @param command command_t pointer to copy
+ * @return command_t* pointer to the copy of the command_t parameter
+ */
+command_t *copy_command(const command_t *command);
 
 #endif /* !MANAGE_COMMANDS_H_ */

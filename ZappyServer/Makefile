@@ -56,6 +56,7 @@ SRC			=	$(addprefix sources/,							\
 				network/read_client.c							\
 				network/write_to_client.c						\
 				utils/concat_str.c								\
+				utils/dup_word_array.c							\
 				utils/str_to_word_array.c						\
 				utils/free_word_array.c							\
 				utils/get_file_length.c							\

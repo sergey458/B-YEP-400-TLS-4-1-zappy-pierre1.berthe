@@ -14,18 +14,18 @@ int main(int ac, char **av)
     int retValue = 0;
 
     // [TODO] Uncomment this when graphic is ready
-    retValue = parser.parseArgs(ac, av);
-    if (retValue == 84 || retValue == 1) {
-        if (retValue == 84)
-            return 84;
-        if (retValue == 1)
-            return 0;
-    }
-    std::cout << "ip: " << parser.get_nameMachine() << std::endl;
-    std::cout << "port: " << parser.get_port() << std::endl;
+    // retValue = parser.parseArgs(ac, av);
+    // if (retValue == 84 || retValue == 1) {
+    //     if (retValue == 84)
+    //         return 84;
+    //     if (retValue == 1)
+    //         return 0;
+    // }
+    // std::cout << "ip: " << parser.get_nameMachine() << std::endl;
+    // std::cout << "port: " << parser.get_port() << std::endl;
 
-    ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
-    client.launch_client();
+    // ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
+    // client.launch_client();
 
     gui_struct gui;
 
@@ -86,6 +86,9 @@ int main(int ac, char **av)
 
 //Create a trantor alone wway from the other with the nb 7
     gui.create_trantor(5, 5, "TEAM_LIGHTGRAY", TEAM_LIGHTGRAY, 7, NORTH, 0);
+
+    gui.set_bct("bct 9 9 3 3 3 3 3 3 3");
+    gui.set_bct("bct 9 9 1 2 3 4 5 6 7");
 
     gui.loop();
     return 0;

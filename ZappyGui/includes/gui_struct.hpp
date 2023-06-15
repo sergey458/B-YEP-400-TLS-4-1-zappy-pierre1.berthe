@@ -76,6 +76,17 @@ class gui_struct {
         // @param orientation : orientation of the trantor
         void change_trantor_orientation(int nb, int orientation);
 
+        int set_msz(std::string args);
+        int set_bct(std::string args);
+        int set_tna(std::string args);
+        int set_pnw(std::string args);
+        int set_ppo(std::string args);
+        int set_plv(std::string args);
+        int set_pin(std::string args);
+        int set_pex(std::string args);
+        int set_pbc(std::string args);
+        int set_pic(std::string args);
+
     private:
         Zappy_gui::Window window_;
         Zappy_gui::Text text_;

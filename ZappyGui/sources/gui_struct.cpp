@@ -5,8 +5,8 @@
 ** gui_struct
 */
 
-#include "gui_struct.hpp"
-#include "gui_struct_define.hpp"
+#include "../includes/gui_struct.hpp"
+#include "../includes/gui_struct_define.hpp"
 
 gui_struct::gui_struct() : window_(1300, 800, "Zappy"), text_("Hello World"), camera_(10, 10, 10, 0, 0, 0, 0, 1, 0, 0, 45, 0), map_(10, 10)
 {

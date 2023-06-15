@@ -20,6 +20,16 @@ SRC	=	$(addprefix sources/,							\
 			parsing.cpp							      	\
 			gui_struct.cpp								\
 			network/commands/send.cpp					\
+			network/commands/msz.cpp					\
+			network/commands/bct.cpp					\
+			network/commands/tna.cpp					\
+			network/commands/pnw.cpp					\
+			network/commands/ppo.cpp					\
+			network/commands/plv.cpp					\
+			network/commands/pin.cpp					\
+			network/commands/pex.cpp					\
+			network/commands/pbc.cpp					\
+			network/commands/pic.cpp					\
 			network/commands/stringToWords.cpp			\
 			network/commands/isStringPosInt.cpp			\
 			network/parse_command.cpp 					\

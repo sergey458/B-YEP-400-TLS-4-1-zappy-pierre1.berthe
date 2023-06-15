@@ -54,7 +54,7 @@ static void eject_backward(trantor_t *trantor, global_map_t *my_map)
     eject_backward_two(trantor, my_map);
 }
 
-static bool eject(trantor_t **trantors,trantor_t *trantor,
+bool eject(trantor_t **trantors,trantor_t *trantor,
     global_map_t *my_map)
 {
     int count = 0;

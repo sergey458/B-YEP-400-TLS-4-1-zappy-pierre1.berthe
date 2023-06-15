@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2023
-** B-NWP-400-TLS-4-1-myteams-valentin.gegoux
+** zappy
 ** File description:
 ** get_file_length
 */
@@ -17,11 +17,11 @@
 int get_file_length(char const *filepath)
 {
     FILE *fd = fopen(filepath, "r");
-    char *buffer = NULL;
+    char *buffer = nullptr;
     size_t size = 0;
     int lines = 0;
 
-    if (fd == NULL)
+    if (fd == nullptr)
         return -1;
     while (getline(&buffer, &size, fd) != -1)
         lines++;

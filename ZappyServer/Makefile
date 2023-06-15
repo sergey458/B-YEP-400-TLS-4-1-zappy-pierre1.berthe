@@ -19,7 +19,9 @@ SRC			=	$(addprefix sources/,							\
 				app/trantors/trantors_set.c						\
 				app/trantors/trantors_take.c					\
 				app/trantors/trantors_broadcast.c				\
-				app/trantors/trantors_broadcast2.c				\
+				app/trantors/trantors_broadcast_two.c			\
+				app/trantors/trantors_vision.c					\
+				app/trantors/trantors_vision_two.c				\
         		network/ai_communication/parse_commands.c 		\
 				network/ai_communication/commands/broadcast.c 	\
 				network/ai_communication/commands/connect_nbr.c \
@@ -52,11 +54,9 @@ SRC			=	$(addprefix sources/,							\
 				network/parse_commands.c 						\
 				network/read_client.c							\
 				network/write_to_client.c						\
-				network/get_client.c							\
 				utils/concat_str.c								\
 				utils/str_to_word_array.c						\
 				utils/free_word_array.c							\
-				utils/generate_uuid.c							\
 				utils/get_file_length.c							\
 				utils/get_sockaddr.c							\
 				utils/inttos.c									\
@@ -87,7 +87,7 @@ TESTBIN		=	unit_test
 CFLAGS		=	-Wextra -Wall $(addprefix -I, $(INCLUDEPATH)) -lm
 LDFLAGS		=	$(foreach lib, $(LIBS), $(addprefix -L, $(dir $(lib)))		\
 				$(addprefix -l, $(subst lib,,$(basename $(notdir $(lib))))))\
-				-ldl #-luuid
+				-ldl
 DEBUGFLAGS	=	-g3
 TESTFLAGS	=	-lcriterion
 

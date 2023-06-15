@@ -5,8 +5,8 @@
 ** Header for server network
 */
 
-#ifndef MYTEAMS_SERVER_NETWORK_H
-    #define MYTEAMS_SERVER_NETWORK_H
+#ifndef SERVER_NETWORK_H
+    #define SERVER_NETWORK_H
 
     #include "args_parsing.h"
     #include "map_container.h"
@@ -36,7 +36,6 @@
         int fd;
         char *input;
         char *output;
-        char *uuid;
         char *username;
         char *team_name;
         int is_init;
@@ -68,17 +67,15 @@
     void close_clients(client_t **clients);
     void select_clients(struct sockaddr_in *addr, int server_fd, data_t *data);
     void add_output(client_t **client, const char *msg);
-    void broadcast_uuid(client_t **clients, const char *uuid, const char *msg);
     void broadcast_everyone(client_t **clients, const char *msg);
     void welcome_selected_client(struct sockaddr *addr, int server_fd,
     client_t **clients);
     void read_selected_client(data_t *data);
     void write_to_selected_client(client_t **client);
-    client_t **get_clients_by_uuid(client_t **clients, char *uuid);
 
     // calc_time.c
     size_t time_to_unit(const struct timeval time, const size_t freq);
     size_t curr_time_to_unit(const size_t freq);
     void update_time(data_t *data);
 
-#endif /* MYTEAMS_SERVER_NETWORK_H */
+#endif /* SERVER_NETWORK_H */

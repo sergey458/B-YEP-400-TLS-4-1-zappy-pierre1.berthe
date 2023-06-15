@@ -15,6 +15,7 @@
 #include <string.h>
 #include <string>
 #include <stdexcept>
+#include <iostream>
 #include "client_network.hpp"
 #include "utils.hpp"
 
@@ -28,15 +29,14 @@ namespace ZappyGui
         sizeof(struct sockaddr_in));
 
         if (connect_status != 0) {
-            throw std::runtime_error("Couldn't connect to server" + std::string(strerror(errno)) + "\n");
+            std::cerr << "Couldn't connect to server" << std::string(strerror(errno)) << std::endl;
+            return;
         }
-        _userTransmission.fd = 0;
         _serverTransmission.fd = sockFd;
     }
 
     ClientNetwork::~ClientNetwork()
     {
-        close(_userTransmission.fd);
         close(_serverTransmission.fd);
     }
 

@@ -18,7 +18,7 @@ namespace ZappyGui
         {"/send", &send_cmd}
     };
 
-    int parse_command(const std::string input, TransmissionDesc &user_data, TransmissionDesc &server_data)
+    int ClientNetwork::parse_command(const std::string input, TransmissionDesc &server_data)
     {
         std::string cmd_name = "";
         std::string args = "";
@@ -31,7 +31,7 @@ namespace ZappyGui
             args = input.substr(cmd_name.size() + 1, input.size() - cmd_name.size());
         for (CmdHandler command : commands)
             if (cmd_name == command.name) {
-                status = command.func(args, user_data, server_data);
+                status = command.func(args, server_data);
                 break;
             }
         return status;

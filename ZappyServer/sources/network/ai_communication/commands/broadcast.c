@@ -7,6 +7,7 @@
 
 #include "server_network.h"
 #include "commands.h"
+#include "utils.h"
 
 int cmd_broadcast(data_t *data, char **args)
 {
@@ -14,7 +15,7 @@ int cmd_broadcast(data_t *data, char **args)
     char *response = NULL;
     size_t size = 0;
 
-    if (args != NULL && args[0] != NULL)
+    if (args == NULL || word_array_len(args) != 1)
         return error_cmd_parameter(data);
     // to do
     return 0;

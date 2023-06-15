@@ -8,6 +8,7 @@
 #include "server_network.h"
 #include "commands.h"
 #include "trantors.h"
+#include "utils.h"
 
 int cmd_set(data_t *data, char **args)
 {
@@ -16,7 +17,7 @@ int cmd_set(data_t *data, char **args)
     size_t size = 0;
     int food_type = -1;
 
-    if (args != NULL && args[0] != NULL)
+    if (args == NULL || word_array_len(args) != 1))
         return error_cmd_parameter(data);
     if (strcmp(args[0], "food") == 0)
         food_type = FOOD;

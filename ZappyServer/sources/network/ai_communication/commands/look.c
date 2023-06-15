@@ -15,7 +15,7 @@ int cmd_look(data_t *data, char **args)
     char *response = NULL;
     size_t size = 0;
 
-    if (args != NULL && args[0] != NULL)
+    if (args != NULL)
         return error_cmd_parameter(data);
     look(data->trantors[data->current_client_index],
         data->trantors, data->map);

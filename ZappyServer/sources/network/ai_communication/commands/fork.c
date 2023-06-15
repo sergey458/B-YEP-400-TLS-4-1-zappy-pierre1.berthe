@@ -14,7 +14,7 @@ int cmd_fork(data_t *data, char **args)
     char *response = NULL;
     size_t size = 0;
 
-    if (args != NULL && args[0] != NULL)
+    if (args != NULL)
         return error_cmd_parameter(data);
     // to do
     return 0;

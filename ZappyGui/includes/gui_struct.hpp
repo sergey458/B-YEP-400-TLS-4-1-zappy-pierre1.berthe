@@ -20,6 +20,7 @@
 #include "gui_struct_define.hpp"
 
 struct trantor{
+    bool is_alive;
     int x;
     int y;
     Zappy_gui::Cube body;
@@ -75,6 +76,8 @@ class gui_struct {
         // @param nb : number of the trantor
         // @param orientation : orientation of the trantor
         void change_trantor_orientation(int nb, int orientation);
+
+        Color item_type_int_to_color(int item_type);
 
         void command_pie(int x, int y, int result);
         void command_pfk(int nb);

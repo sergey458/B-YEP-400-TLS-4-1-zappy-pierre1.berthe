@@ -37,23 +37,23 @@ void gui_struct::create_trantor(int x, int z, std::string team_name, Color team_
     //Change the nose to reflect the direction faced by the trantor
     if (orientation == NORTH) {
         Zappy_gui::Cube nose(x + NOSE_X, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     } if (orientation == EAST) {
         Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z + NOSE_Z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     } if (orientation == SOUTH) {
         Zappy_gui::Cube nose(x - NOSE_X, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     } if (orientation == WEST) {
         Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z - NOSE_Z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     } if (orientation == NO_ORIENTATION) {
         Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     }
 }
@@ -147,11 +147,12 @@ int gui_struct::loop()
         this->map_.Draw();
 
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
-            trantor->body.Draw();
-            trantor->status.Draw();
-            if (trantor->orientation != NO_ORIENTATION)
-                trantor->nose.Draw();
-
+            if (trantor->is_alive == true) {
+                trantor->body.Draw();
+                trantor->status.Draw();
+                if (trantor->orientation != NO_ORIENTATION)
+                    trantor->nose.Draw();
+            }
         }
 
         for (auto item = this->items.begin(); item != this->items.end(); ++item) {
@@ -186,6 +187,25 @@ void gui_struct::delete_item(int x, int z, Color item_type)
     }
 }
 
+Color gui_struct::item_type_int_to_color(int item_type)
+{
+    if (item_type == 0)
+        return FOOD;
+    if (item_type == 1)
+        return LINEMATE;
+    if (item_type == 2)
+        return DERAUMERE;
+    if (item_type == 3)
+        return SIBUR;
+    if (item_type == 4)
+        return MENDIANE;
+    if (item_type == 5)
+        return PHIRAS;
+    if (item_type == 6)
+        return THYSTAME;
+    return BASIC; //Should never happen
+}
+
 // Lvl up player lvl result - 1 to result
 void gui_struct::command_pie(int x, int y, int result)
 {
@@ -213,17 +233,29 @@ void gui_struct::command_pfk(int nb)
 
 void gui_struct::command_pdr(int nb, int item_type)
 {
-
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        if (trantor->number == nb) {
+            this->create_item(trantor->x, trantor->y, this->item_type_int_to_color(item_type));
+        }
+    }
 }
 
 void gui_struct::command_pgt(int nb, int item_type) 
 {
-
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        if (trantor->number == nb) {
+            this->delete_item(trantor->x, trantor->y, this->item_type_int_to_color(item_type));
+        }
+    }
 }
 
 void gui_struct::command_pdi(int nb)
 {
-
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        if (trantor->number == nb) {
+            trantor->is_alive = false;
+        }
+    }
 }
 
 void gui_struct::command_enw(int nb, int egg_nb, int x, int y)

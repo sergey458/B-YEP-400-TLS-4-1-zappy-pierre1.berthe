@@ -5,8 +5,8 @@
 ** Header for client network
 */
 
-#ifndef MYTEAMS_CLIENT_NETWORK_H
-    #define MYTEAMS_CLIENT_NETWORK_H
+#ifndef CLIENT_NETWORK_H
+    #define CLIENT_NETWORK_H
 
     #include <stdio.h>
     #include <stdlib.h>
@@ -37,6 +37,8 @@ namespace ZappyGui
             void launch_client();
             static void add_output(TransmissionDesc &data, std::string output);
             static int write_outputs(TransmissionDesc &data);
+            int parse_command(const std::string input, TransmissionDesc &server_data);
+            int parse_event(std::string input, TransmissionDesc &server_data);
 
         private:
             int select_flow();
@@ -47,9 +49,9 @@ namespace ZappyGui
             void get_fd_sets(fd_set *read_fd_set, fd_set *write_fd_set);
 
         private:
-            TransmissionDesc _userTransmission;
             TransmissionDesc _serverTransmission;
+            bool _isHandshakeDone = false;
     };
 }
 
-#endif /* MYTEAMS_SERVER_NETWORK_H */
+#endif /* SERVER_NETWORK_H */

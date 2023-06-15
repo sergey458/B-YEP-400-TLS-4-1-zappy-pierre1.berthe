@@ -3,8 +3,10 @@
 - [Zappy](#zappy)
   - [Zappy Ai](#zappy-ai)
     - [Usage](#usage)
+    - [Example](#example)
   - [Zappy Gui](#zappy-gui)
     - [Usage](#usage-1)
+    - [Example](#example-1)
     - [Installation on fedora](#installation-on-fedora)
       - [Install required libraries](#install-required-libraries)
       - [Build raylib using make](#build-raylib-using-make)
@@ -12,6 +14,7 @@
     - [More information](#more-information)
   - [Zappy Server](#zappy-server)
     - [Usage](#usage-2)
+    - [Example](#example-2)
 
 ## Zappy Ai
 
@@ -24,6 +27,12 @@ USAGE: ./zappy_ai -p port -n name -h machine
   machine is the name of the machine; localhost by default
 ```
 
+### Example
+
+```bash
+./zappy_ai -p 4242 -n team1 -h 127.0.0.1
+```
+
 ## Zappy Gui
 
 ### Usage
@@ -32,6 +41,12 @@ USAGE: ./zappy_ai -p port -n name -h machine
 USAGE: ./zappy_ai -p port -h machine
   port    is the port number
   machine is the name of the machine; localhost by default
+```
+
+### Example
+
+```bash
+./zappy_gui -p 4242 -h 127.0.0.1
 ```
 
 ### Installation on fedora
@@ -89,4 +104,10 @@ USAGE: ./zappy_server -p port -x width -y height -n name1 name2 ... -c clientsNb
   nameX     is the name of the team X
   clientsNb is the number of authorized clients per team
   freq      is the reciprocal of time unit for execution of actions
+```
+
+### Example
+
+```bash
+./zappy_server -p 4242 -x 10 -y 10 -n team1 team2 -c 4 -f 1
 ```

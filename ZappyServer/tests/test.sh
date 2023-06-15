@@ -1,19 +1,37 @@
 #!/bin/bash
 
-if [ "$#" -ne 2 ]; then
-    echo "USAGE: $0 host port"
-    exit 0
-fi
+## Variables declaration
 
-HOST=$1
-PORT=$2
+BINARY=zappy_server
+HOST=127.0.0.1
+PORT=4242
 MKFIFO=`which mkfifo`
 PIPE=fifo
 OUT=outfile
 TAIL=`which tail`
 NC=`which nc`
-TIMEOUT=1 #max time before reading server response
+# max time before reading server response
+TIMEOUT=1
 
+while getopts ":s:h:p:" option; do
+  case $option in
+    h)
+      HOST="$OPTARG"
+      ;;
+    p)
+      PORT="$OPTARG"
+      ;;
+    s)
+      directory_name="$OPTARG"
+      ;;
+    *)
+      echo "Usage: $0 [-s binary_name] [-h host] [-p port]"
+      exit 1
+      ;;
+  esac
+done
+
+## Functions declaration
 
 getresponse()
 {
@@ -37,6 +55,16 @@ print_succeeded()
   echo "$1 test succeeded"
   echo "OK"
   kill_client 2>&1 >/dev/null
+}
+
+launch_server()
+{
+  local binary=$1
+  local port=$2
+
+  $binary -p $port -x 10 -y 10 -n team1 team2 -c 4 -f 2 &> log &
+  sleep $TIMEOUT
+  echo "Server launched"
 }
 
 launch_client()
@@ -64,6 +92,37 @@ launch_client()
   fi
 }
 
+kill_server()
+{
+  if [ `pidof $BINARY | wc -l` -ne 0 ]
+  then
+    killall $BINARY &>/dev/null
+  fi
+  echo "Server killed"
+}
+
+kill_client()
+{
+  local nc=`which nc`
+
+  if [ `pidof $TAIL | wc -l` -ne 0 ]
+  then
+    killall $TAIL &>/dev/null
+  fi
+  if [ `pidof $nc | wc -l` -ne 0 ]
+  then
+    killall $nc &>/dev/null
+  fi
+  rm -f $PIPE $OUT &> /dev/null
+  echo "Client killed"
+}
+
+kill_all()
+{
+  kill_server
+  kill_client
+}
+
 launch_test()
 {
   local test_name=$1
@@ -81,33 +140,21 @@ launch_test()
   echo "Reply OK"
 }
 
-kill_client()
-{
-  local nc=`which nc`
-
-  if [ `pidof $TAIL | wc -l` -ne 0 ]
-  then
-    killall $TAIL &>/dev/null
-  fi
-  if [ `pidof $nc | wc -l` -ne 0 ]
-  then
-    killall $nc &>/dev/null
-  fi
-  rm -f $PIPE $OUT &> /dev/null
-}
-
 clean()
 {
   rm -f $PIPE $OUT log &>/dev/null
 }
 
+## Tests
+
 # [GUI] msz command
-test00()
+testGuiMsz()
 {
   local test_name="msz"
 
   local cmd1="msz"
 
+  launch_server $BINARY $PORT
   launch_client $HOST $PORT "GRAPHIC"
   if [[ ! $? -eq 1 ]]; then
     echo "KO"
@@ -121,5 +168,7 @@ test00()
   return
 }
 
-test00
+## Main
+
+testGuiMsz
 clean

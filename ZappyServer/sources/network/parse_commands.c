@@ -61,7 +61,7 @@ int parse_command(data_t *data)
 
     command_name = strtok(strdup(client->input), " ");
     if (strlen(client->input) > strlen(command_name))
-        args = parse_quotes(client->input + strlen(command_name) + 1);
+        args = parse_words(client->input + strlen(command_name) + 1);
     status = handle_new_client(data);
     if (status == -1 && client->type == GRAPHIC)
         status = parse_gui_commands(command_name, args, data);

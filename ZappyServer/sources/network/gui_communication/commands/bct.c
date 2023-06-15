@@ -7,6 +7,7 @@
 
 #include "server_network.h"
 #include "commands.h"
+#include "utils.h"
 #include <stdio.h>
 
 int cmd_bct(data_t *data, char **args)
@@ -15,7 +16,7 @@ int cmd_bct(data_t *data, char **args)
     char *response = NULL;
     size_t size = 0;
 
-    if (args == NULL || args[0] == NULL)
+    if (args == NULL || word_array_len(args) != 2 || !is_int(args[0]) || !is_int(args[1]))
         return error_cmd_parameter(data);
     size = snprintf(response, 0, "bct %d %d %d %d %d %d %d %d %d\n",
         data->map->width, data->map->height,

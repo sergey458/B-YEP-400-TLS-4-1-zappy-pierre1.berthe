@@ -53,8 +53,9 @@ launch_client()
   getresponse "WELCOME"
   if [[ $? -eq 1 ]]; then
     echo "Reply OK"
+    sleep $TIMEOUT
     echo "Sending [$type^M$]"
-    echo "$type" >$PIPE
+    echo "$type\n" >$PIPE
     return 1
   else
     echo "Connection to $host:$port failed"

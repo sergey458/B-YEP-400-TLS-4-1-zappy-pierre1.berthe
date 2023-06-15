@@ -64,7 +64,7 @@ SRC			=	$(addprefix sources/,							\
 				utils/inttos.c									\
 				utils/word_array_len.c							\
 				utils/revstr.c									\
-				utils/parse_quotes.c							\
+				utils/parse_words.c							\
 				utils/rm_line_from_file.c						\
 				utils/is_int.c                              	\
 				)

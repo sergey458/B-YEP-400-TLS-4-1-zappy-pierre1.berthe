@@ -15,7 +15,7 @@ int cmd_tna(data_t *data, char **args)
     char *response = NULL;
     size_t size = 0;
 
-    if (args == NULL || args[0] == NULL)
+    if (args != NULL)
         return error_cmd_parameter(data);
     for (int i = 0; i < data->team_cli_nbr; i++) {
         size = snprintf(response, 0, "tna %s\n", data->teams[i]);

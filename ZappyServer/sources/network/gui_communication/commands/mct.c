@@ -15,7 +15,7 @@ int cmd_mct(data_t *data, char **args)
     char *response = NULL;
     size_t size = 0;
 
-    if (args == NULL || args[0] == NULL)
+    if (args != NULL)
         return error_cmd_parameter(data);
     for (int y = 0; y < data->map->height; y++) {
         for (int x = 0; x < data->map->width; x++) {

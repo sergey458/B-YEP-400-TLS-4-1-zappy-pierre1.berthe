@@ -16,7 +16,7 @@ int cmd_sst(data_t *data, char **args)
     size_t size = 0;
     int freq = 0;
 
-    if (args == NULL || word_array_len(args) != 1)
+    if (args == NULL || word_array_len(args) != 1 || !is_int(args[0]))
         return error_cmd_parameter(data);
     freq = atoi(args[0]);
     if (freq <= 0)

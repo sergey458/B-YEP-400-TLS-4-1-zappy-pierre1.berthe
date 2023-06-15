@@ -31,7 +31,7 @@
      */
     char **dup_word_array(char **array);
     int word_array_len(char **words);
-    char **parse_quotes(const char *str);
+    char **parse_words(char *str);
     int get_file_length(char const *filepath);
     char *inttos(int nbr);
     char *revstr(char *str);

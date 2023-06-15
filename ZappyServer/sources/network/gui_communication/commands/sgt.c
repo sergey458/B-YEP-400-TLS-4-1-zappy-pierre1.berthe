@@ -14,7 +14,7 @@ int cmd_sgt(data_t *data, char **args)
     char *response = NULL;
     size_t size = 0;
 
-    if (args == NULL || args[0] != NULL)
+    if (args != NULL)
         return error_cmd_parameter(data);
     size = snprintf(response, 0, "sgt %d\n", data->map->freq);
     response = malloc(sizeof(char) * (size + 1));

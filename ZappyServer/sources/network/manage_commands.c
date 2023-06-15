@@ -73,13 +73,12 @@ void remove_cmd_from_queue(client_t *client)
 static void manage_client_commands(data_t *data)
 {
     client_t *client = data->clients[data->current_client_index];
-    char **args = NULL;
 
     if (client->cmd_queue[0] == NULL) {
         client->time_units = 0;
         return;
     }
-    for (const command_t *command; client->cmd_queue[0] != NULL; command = client->cmd_queue[0]) {
+    for (const command_t *command = client->cmd_queue[0]; client->cmd_queue[0] != NULL; command = client->cmd_queue[0]) {
         if (client->time_units < command->time_units) {
             break;
         }

@@ -13,6 +13,8 @@ NC=`which nc`
 # max time before reading server response
 TIMEOUT=1
 
+## Options parsing
+
 while getopts ":s:h:p:" option; do
   case $option in
     h)

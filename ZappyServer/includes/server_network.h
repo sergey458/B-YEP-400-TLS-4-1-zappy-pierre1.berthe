@@ -23,8 +23,10 @@
     #include <arpa/inet.h>
 
     #define MAX_CONNECTIONS 1000
+    #define CMD_BUFFER_SIZE 10
 
     typedef struct global_map_s global_map_t;
+    typedef struct command_s command_t;
 
     enum cl_type {
         UNDEFINED,
@@ -39,7 +41,8 @@
         char *username;
         char *team_name;
         int is_init;
-        size_t time_unit;
+        size_t time_units;
+        command_t *cmd_queue[CMD_BUFFER_SIZE];
         enum cl_type type;
     } client_t;
 
@@ -54,11 +57,12 @@
         size_t last_time_unit;
     } data_t;
 
-    typedef struct command_s {
+    struct command_s {
         char *name;
         int (*func)(data_t *data, char **args);
         size_t time_units;
-    } command_t;
+        char **args;
+    };
 
     int launch_server(zappy_arg_t *zappy_args);
     void init_single_client(client_t **client);

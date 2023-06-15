@@ -52,7 +52,6 @@ static int handle_new_client(data_t *data)
     return 0;
 }
 
-//need to create a new file more than 5 fonction in this file
 int parse_command(data_t *data)
 {
     char *command_name = NULL;

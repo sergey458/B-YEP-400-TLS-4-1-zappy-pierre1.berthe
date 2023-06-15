@@ -48,6 +48,7 @@ SRC			=	$(addprefix sources/,							\
 				network/calc_time.c								\
 				network/error_messages.c						\
 				network/launch_server.c							\
+				network/manage_commands.c						\
 				network/handle_clients.c 						\
 				network/single_client_lifecycle.c				\
 				network/welcome_single_client.c					\
@@ -55,6 +56,7 @@ SRC			=	$(addprefix sources/,							\
 				network/read_client.c							\
 				network/write_to_client.c						\
 				utils/concat_str.c								\
+				utils/dup_word_array.c							\
 				utils/str_to_word_array.c						\
 				utils/free_word_array.c							\
 				utils/get_file_length.c							\

@@ -22,6 +22,14 @@
     struct sockaddr_in get_sockaddr(in_addr_t address, unsigned int port);
     char **str_to_word_array(char *str, char *delim);
     void free_word_array(char **words);
+
+    /**
+     * @brief Duplicates a word array
+     *
+     * @param array the string array to duplicate (must be NULL terminated)
+     * @return char** the duplicated array, NULL if error
+     */
+    char **dup_word_array(char **array);
     int word_array_len(char **words);
     char **parse_quotes(const char *str);
     int get_file_length(char const *filepath);

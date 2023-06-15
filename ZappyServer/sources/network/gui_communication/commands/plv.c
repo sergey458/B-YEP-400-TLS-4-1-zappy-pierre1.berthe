@@ -6,8 +6,32 @@
 */
 
 #include "server_network.h"
+#include "commands.h"
+#include <stdio.h>
 
 int cmd_plv(data_t *data, char **args)
 {
+    client_t *client = data->clients[data->current_client_index];
+    char *response = NULL;
+    size_t size = 0;
+
+    if (args == NULL || args[0] == NULL)
+        return error_cmd_parameter(data);
+    for (int i = 0; i < data->map->nb_clients; i++) {
+        if (data->trantors[i] == NULL)
+            continue;
+        if (data->trantors[i]->id == atoi(args[0])) {
+            size = snprintf(response, 0, "plv %d %d\n",
+                data->trantors[i]->id,
+                data->trantors[i]->level);
+            response = malloc(sizeof(char) * (size + 1));
+            if (response == NULL)
+                return 84;
+            sprintf(response, "plv %d %d\n",
+                data->trantors[i]->id,
+                data->trantors[i]->level);
+        }
+    }
+    add_output(&client, response);
     return 0;
 }

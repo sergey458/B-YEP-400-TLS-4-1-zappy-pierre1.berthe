@@ -161,3 +161,19 @@ bool compare_color(Color color1, Color color2)
         return true;
     return false;
 }
+
+void gui_struct::delete_item(int x, int z, Color item_type)
+{
+    int nb_item = this->count_item_on_case(x, z, item_type);
+    int item_count = 0;
+
+    for (auto item = this->items.begin(); item != this->items.end(); ++item) {
+        if (item->x == x && item->y == z && compare_color(item->team_color, item_type)) {
+            item_count++;
+            if (item_count == nb_item) {
+                this->items.erase(item);
+                break;
+            }
+        }
+    }
+}

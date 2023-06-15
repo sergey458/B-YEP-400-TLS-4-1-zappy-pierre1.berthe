@@ -6,6 +6,7 @@
 */
 #include "../../../includes/gui_struct.hpp"
 #include "../../../includes/isStringPosInt.hpp"
+#include "../../../includes/stringToWords.hpp"
 
 int error_handling_pnw(std::vector<std::string> args)
 {

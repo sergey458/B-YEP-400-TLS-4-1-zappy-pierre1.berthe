@@ -19,6 +19,16 @@
 #include "client_network.hpp"
 #include "gui_struct_define.hpp"
 
+enum TypeItem {
+    food,
+    linemate,
+    deraumere,
+    sibur,
+    mendiane,
+    phiras,
+    thystame
+};
+
 struct trantor{
     int x;
     int y;
@@ -37,6 +47,7 @@ struct item{
     int y;
     Zappy_gui::Sphere item;
     Color team_color;
+    TypeItem typeItem;
 } typedef item_t;
 
 class gui_struct {
@@ -87,6 +98,12 @@ class gui_struct {
         int set_pbc(std::string args);
         int set_pic(std::string args);
 
+        std::vector<item> items;
+        std::string blue_team_name;
+        std::string red_team_name;
+        std::string lightgray_team_name;
+        std::string yellow_team_name;
+
     private:
         Zappy_gui::Window window_;
         Zappy_gui::Text text_;
@@ -94,13 +111,8 @@ class gui_struct {
         Zappy_gui::Map map_;
 
         int Number_of_team;
-        std::string blue_team_name;
-        std::string red_team_name;
-        std::string lightgray_team_name;
-        std::string yellow_team_name;
 
         std::vector<trantor> trantors;
-        std::vector<item> items;
 };
 
 bool compare_color(Color color1, Color color2);

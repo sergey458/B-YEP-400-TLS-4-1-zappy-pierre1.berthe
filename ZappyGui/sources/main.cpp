@@ -5,8 +5,8 @@
 ** main
 */
 
-#include "gui_struct.hpp"
-#include "gui_struct_define.hpp"
+#include "../includes/gui_struct.hpp"
+#include "../includes/gui_struct_define.hpp"
 
 int main(int ac, char **av)
 {
@@ -89,6 +89,30 @@ int main(int ac, char **av)
 
     gui.set_bct("bct 9 9 3 3 3 3 3 3 3");
     gui.set_bct("bct 9 9 1 2 3 4 5 6 7");
+    gui.set_tna("tna serge");
+    gui.set_tna("tna maceo");
+
+
+    for (int i = 0; i < gui.items.size(); i++) {
+        if (gui.items[i].typeItem == food)
+            std::cout << gui.items[i].x << " " << gui.items[i].y << " FOOD" << std::endl;
+        if (gui.items[i].typeItem == linemate)
+            std::cout << gui.items[i].x << " " << gui.items[i].y << " LINEMATE" << std::endl;
+        if (gui.items[i].typeItem == deraumere)
+            std::cout << gui.items[i].x << " " << gui.items[i].y << " DERAUMERE" << std::endl;
+        if (gui.items[i].typeItem == sibur)
+            std::cout << gui.items[i].x << " " << gui.items[i].y << " SIBUR" << std::endl;
+        if (gui.items[i].typeItem == mendiane)
+            std::cout << gui.items[i].x << " " << gui.items[i].y << " MENDIANE" << std::endl;
+        if (gui.items[i].typeItem == phiras)
+            std::cout << gui.items[i].x << " " << gui.items[i].y << " PHIRAS" << std::endl;
+        if (gui.items[i].typeItem == thystame)
+            std::cout << gui.items[i].x << " " << gui.items[i].y << " THYSTAME" << std::endl;
+    }
+    std::cout << gui.blue_team_name << std::endl;
+    std::cout << gui.red_team_name << std::endl;
+    std::cout << gui.lightgray_team_name << std::endl;
+    std::cout << gui.yellow_team_name << std::endl;
 
     gui.loop();
     return 0;

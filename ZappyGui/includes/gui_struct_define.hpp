@@ -64,6 +64,8 @@
 //Item position
 #define FOOD_X -0.40
 #define FOOD_Z 0.0
+#define EGG_X 0.40
+#define EGG_Z 0.0
 #define LINEMATE_X 0.40
 #define LINEMATE_Z -0.40
 #define DERAUMERE_X -0.40
@@ -84,5 +86,6 @@
 #define EAST 2
 #define SOUTH 3
 #define WEST 4
+#define NO_ORIENTATION 0
 
 #endif //ZAPPYGUI_GUI_STRUCT_DEFINE_HPP

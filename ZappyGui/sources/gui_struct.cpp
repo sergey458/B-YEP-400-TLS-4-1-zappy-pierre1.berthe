@@ -51,6 +51,10 @@ void gui_struct::create_trantor(int x, int z, std::string team_name, Color team_
         Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z - NOSE_Z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
         trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
+    } if (orientation == NO_ORIENTATION) {
+        Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
+        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        this->trantors.push_back(new_trantor);
     }
 }
 
@@ -88,6 +92,8 @@ void gui_struct::create_item(int x, int z, Color item_type)
         item = Zappy_gui::Sphere(x + PHIRAS_X, ITEM_Y + extra_y, z + PHIRAS_Z, ITEM_RADIUS, item_type);
     else if (compare_color(item_type, THYSTAME))
         item = Zappy_gui::Sphere(x + THYSTAME_X, ITEM_Y + extra_y, z + THYSTAME_Z, ITEM_RADIUS, item_type);
+    else if (compare_color(item_type, EGG))
+        item = Zappy_gui::Sphere(x + EGG_X, ITEM_Y + extra_y, z + EGG_Z, ITEM_RADIUS, item_type);
     else //Should never happen //But if if does happen it will be food under the map
         item = Zappy_gui::Sphere(x, -1, z, ITEM_RADIUS, item_type);
 
@@ -142,8 +148,10 @@ int gui_struct::loop()
 
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
             trantor->body.Draw();
-            trantor->nose.Draw();
             trantor->status.Draw();
+            if (trantor->orientation != NO_ORIENTATION)
+                trantor->nose.Draw();
+
         }
 
         for (auto item = this->items.begin(); item != this->items.end(); ++item) {
@@ -174,6 +182,31 @@ void gui_struct::delete_item(int x, int z, Color item_type)
                 this->items.erase(item);
                 break;
             }
+        }
+    }
+}
+
+// Lvl up player lvl result - 1 to result
+void gui_struct::command_pie(int x, int y, int result)
+{
+    //iterate through each trantor
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        //if the trantor is on the case
+        if (trantor->x == x && trantor->y == y && trantor->level == result - 1) {
+            trantor->level = result;
+            trantor->status.cubeColor = BASIC;
+        }
+    }
+}
+
+// //Note: Might not be implemented as it should be
+// Create an egg where a player layed an egg
+void gui_struct::command_pfk(int nb)
+{
+    //Create an egg of the same
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        if (trantor->number == nb) {
+            this->create_item(trantor->x, trantor->y, EGG);
         }
     }
 }

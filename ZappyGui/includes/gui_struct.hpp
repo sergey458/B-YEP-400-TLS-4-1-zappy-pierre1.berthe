@@ -76,6 +76,22 @@ class gui_struct {
         // @param orientation : orientation of the trantor
         void change_trantor_orientation(int nb, int orientation);
 
+        void command_pie(int x, int y, int result);
+        void command_pfk(int nb);
+        void command_pdr(int nb, int item_type);
+        void command_pgt(int nb, int item_type);
+        void command_pdi(int nb);
+        void command_enw(int nb, int egg_nb, int x, int y);
+        void command_eht(int egg_nb);
+        void command_ebo(int egg_nb);
+        void command_edi(int egg_nb);
+        void command_sgt(int time_unit);
+        void command_sst(int time_unit);
+        void command_seg(std::string team_name);
+        void command_smg(std::string message);
+        void command_suc();
+        void command_sbp();
+
     private:
         Zappy_gui::Window window_;
         Zappy_gui::Text text_;

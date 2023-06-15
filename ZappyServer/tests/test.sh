@@ -55,7 +55,7 @@ launch_client()
     echo "Reply OK"
     sleep $TIMEOUT
     echo "Sending [$type^M$]"
-    echo "$type\n" >$PIPE
+    echo "$type" >$PIPE
     return 1
   else
     echo "Connection to $host:$port failed"

@@ -54,7 +54,7 @@ launch_client()
   if [[ $? -eq 1 ]]; then
     echo "Reply OK"
     sleep $TIMEOUT
-    echo "Sending [$type^M$]"
+    echo "Sending [$type]"
     echo "$type" >$PIPE
     return 1
   else
@@ -70,7 +70,7 @@ launch_test()
   local cmd=$2
   local reply=$3
 
-  echo "Sending [$cmd^M$]"
+  echo "Sending [$cmd]"
   echo "$cmd" >$PIPE
   getresponse $reply
   if [[ ! $? -eq 1 ]]; then

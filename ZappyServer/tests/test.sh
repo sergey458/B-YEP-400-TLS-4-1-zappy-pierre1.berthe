@@ -15,7 +15,7 @@ TIMEOUT=1
 
 ## Options parsing
 
-while getopts ":s:h:p:" option; do
+while getopts ":b:h:p:" option; do
   case $option in
     h)
       HOST="$OPTARG"
@@ -23,11 +23,11 @@ while getopts ":s:h:p:" option; do
     p)
       PORT="$OPTARG"
       ;;
-    s)
-      directory_name="$OPTARG"
+    b)
+      BINARY="$OPTARG"
       ;;
     *)
-      echo "Usage: $0 [-s binary_name] [-h host] [-p port]"
+      echo "Usage: $0 [-b binary_name] [-h host] [-p port]"
       exit 1
       ;;
   esac
@@ -66,7 +66,7 @@ launch_server()
 
   $binary -p $port -x 10 -y 10 -n team1 team2 -c 4 -f 2 &> log &
   sleep $TIMEOUT
-  echo "Server launched"
+  echo "Server [$binary] launched"
 }
 
 launch_client()
@@ -136,7 +136,7 @@ launch_test()
   getresponse $reply
   if [[ ! $? -eq 1 ]]; then
     print_failed "$test_name" "$reply"
-    kill_client
+    kill_all
     clean
   fi
   echo "Reply OK"
@@ -160,7 +160,7 @@ testGuiMsz()
   launch_client $HOST $PORT "GRAPHIC"
   if [[ ! $? -eq 1 ]]; then
     echo "KO"
-    kill_client
+    kill_all
     return
   fi
 

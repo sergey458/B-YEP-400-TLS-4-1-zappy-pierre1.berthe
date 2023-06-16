@@ -87,6 +87,7 @@ class gui_struct {
         // @param orientation : orientation of the trantor
         void change_trantor_orientation(int nb, int orientation);
 
+        void move_trantor(int nb, int x, int y);
         std::pair<int, int> set_msz(std::string args);
         int set_bct(std::string args);
         int set_tna(std::string args);

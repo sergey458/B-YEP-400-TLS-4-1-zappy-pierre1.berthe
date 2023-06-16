@@ -126,24 +126,33 @@ void gui_struct::change_trantor_status(int nb, Color status_color)
 
 void gui_struct::change_trantor_orientation(int nb, int orientation)
 {
+    float pseudo_random_value = 0.7;
+    float extra_y = 0.0;
+
+
     for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
         if (trantor->number == nb) {
+            extra_y = ((this->count_trantor_on_case(trantor->x, trantor->y) - 1) * pseudo_random_value);
+
+            if (extra_y < 0) //Should never happen
+                extra_y = 0;
+
             if (orientation == NORTH) {
                 trantor->nose.cubeX = trantor->x + NOSE_X;
                 trantor->nose.cubeZ = trantor->y;
-                trantor->nose.cubeY = TRANTOR_Y;
+                trantor->nose.cubeY = TRANTOR_Y + extra_y;
             } if (orientation == EAST) {
                 trantor->nose.cubeX = trantor->x;
                 trantor->nose.cubeZ = trantor->y + NOSE_Z;
-                trantor->nose.cubeY = TRANTOR_Y;
+                trantor->nose.cubeY = TRANTOR_Y + extra_y;
             } if (orientation == SOUTH) {
                 trantor->nose.cubeX = trantor->x - NOSE_X;
                 trantor->nose.cubeZ = trantor->y;
-                trantor->nose.cubeY = TRANTOR_Y;
+                trantor->nose.cubeY = TRANTOR_Y + extra_y;
             } if (orientation == WEST) {
                 trantor->nose.cubeX = trantor->x;
                 trantor->nose.cubeZ = trantor->y - NOSE_Z;
-                trantor->nose.cubeY = TRANTOR_Y;
+                trantor->nose.cubeY = TRANTOR_Y + extra_y;
             }
         }
     }
@@ -151,6 +160,7 @@ void gui_struct::change_trantor_orientation(int nb, int orientation)
 
 int gui_struct::loop()
 {
+    int debug = 0;
     while (!WindowShouldClose()) {
         this->camera_.MoveCamera();
         this->camera_.CheckForRecentering();
@@ -171,6 +181,13 @@ int gui_struct::loop()
         }
         this->camera_.Stop3DMode();
         this->window_.StopDrawing();
+        if (debug == 50)
+            this->move_trantor(0, 7, 7);
+        if (debug == 100) {
+            move_trantor(0, 8, 8);
+            debug = 0;
+        }
+        debug++;
     }
     return 0;
 }
@@ -194,6 +211,33 @@ void gui_struct::delete_item(int x, int z, Color item_type)
                 this->items.erase(item);
                 break;
             }
+        }
+    }
+}
+
+// In raylib z is y
+void gui_struct::move_trantor(int nb, int x, int z)
+{
+    float pseudo_random_value = 0.7;
+    float extra_y = 0.0;
+
+    extra_y = (this->count_trantor_on_case(x, z) * pseudo_random_value);
+
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        if (trantor->number == nb) {
+
+            trantor->x = x;
+            trantor->y = z;
+
+            change_trantor_orientation(nb, trantor->orientation);
+
+            trantor->body.cubeY = TRANTOR_Y + extra_y;
+            trantor->body.cubeX = x;
+            trantor->body.cubeZ = z;
+
+            trantor->status.cubeY = STATUS_Y + extra_y;
+            trantor->status.cubeX = x;
+            trantor->status.cubeZ = z;
         }
     }
 }

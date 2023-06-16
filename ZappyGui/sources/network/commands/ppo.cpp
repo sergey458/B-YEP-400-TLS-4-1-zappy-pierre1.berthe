@@ -38,11 +38,6 @@ int gui_struct::set_ppo(std::string args)
     int orientation = stoi(words[4]);
 
     change_trantor_orientation(number, orientation);
-    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
-        if (trantor->number == number) {
-            trantor->x = xTile;
-            trantor->y = yTile;
-        }
-    }
+    this->move_trantor(number, xTile, yTile);
     return 0;
 }

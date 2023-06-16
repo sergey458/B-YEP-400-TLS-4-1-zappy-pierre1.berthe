@@ -92,9 +92,20 @@ int main(int ac, char **av)
     gui.set_bct("bct 9 9 1 2 3 4 5 6 7");
     gui.set_tna("tna serge");
     gui.set_tna("tna maceo");
-    gui.set_pnw("pnw 1 8 8 1 1 serge");
-    gui.set_pnw("pnw 2 9 8 1 1 serge");
-    gui.set_ppo("ppo 2 7 7 1");
+    gui.set_pnw("pnw 1 8 8 1 3 serge");
+    gui.set_pnw("pnw 2 9 8 1 3 serge");
+    gui.set_ppo("ppo 2 7 7 1"); // fonctionne pas ?
+    gui.set_plv("plv 2 4");
+    for (auto trantor = gui.trantors.begin(); trantor != gui.trantors.end(); ++trantor) {
+        if (trantor->number == 1) {
+            std::cout << "trantor level: " << trantor->level << std::endl;
+            std::cout << "trantor new position: " << trantor->x << " " << trantor->y << std::endl;
+        }
+        if (trantor->number == 2) {
+            std::cout << "trantor level: " << trantor->level << std::endl;
+            std::cout << "trantor new position: " << trantor->x << " " << trantor->y << std::endl;
+        }
+    }
 
     for (int i = 0; i < gui.items.size(); i++) {
         if (gui.items[i].typeItem == food)

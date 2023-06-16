@@ -30,7 +30,6 @@ int error_handling_pnw(std::vector<std::string> args)
 int gui_struct::set_pnw(std::string args)
 {
     std::vector<std::string> words = stringToWords(args);
-    std::pair<std::pair<int, int>, std::vector<int>> bct1;
 
     if (error_handling_pnw(words) == 84)
         return 84;

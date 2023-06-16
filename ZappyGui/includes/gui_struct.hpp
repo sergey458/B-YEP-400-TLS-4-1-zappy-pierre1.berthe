@@ -99,6 +99,7 @@ class gui_struct {
         int set_pic(std::string args);
 
         std::vector<item> items;
+        std::vector<trantor> trantors;
 
         std::string blue_team_name;
         std::string red_team_name;
@@ -113,7 +114,6 @@ class gui_struct {
 
         int Number_of_team;
 
-        std::vector<trantor> trantors;
 };
 
 bool compare_color(Color color1, Color color2);

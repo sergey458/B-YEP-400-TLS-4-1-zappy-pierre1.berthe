@@ -28,7 +28,6 @@ int error_handling_ppo(std::vector<std::string> args)
 int gui_struct::set_ppo(std::string args)
 {
     std::vector<std::string> words = stringToWords(args);
-    std::pair<std::pair<int, int>, std::vector<int>> bct1;
 
     if (error_handling_ppo(words) == 84)
         return 84;

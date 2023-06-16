@@ -23,5 +23,18 @@ int error_handling_plv(std::vector<std::string> args)
 
 int gui_struct::set_plv(std::string args)
 {
+    std::vector<std::string> words = stringToWords(args);
+
+    if (error_handling_plv(words) == 84)
+        return 84;
+
+    int number = stoi(words[1]);
+    int level = stoi(words[2]);
+
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        if (trantor->number == number) {
+            trantor->level = level;
+        }
+    }
     return 0;
 }

@@ -38,7 +38,6 @@ int error_handling_bct(std::vector<std::string> args)
 int gui_struct::set_bct(std::string args)
 {
     std::vector<std::string> words = stringToWords(args);
-    std::pair<std::pair<int, int>, std::vector<int>> bct1;
 
     if (error_handling_bct(words) == 84)
         return 84;

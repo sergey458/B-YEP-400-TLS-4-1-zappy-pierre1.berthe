@@ -20,7 +20,6 @@ int error_handling_tna(std::vector<std::string> args)
 int gui_struct::set_tna(std::string args)
 {
     std::vector<std::string> words = stringToWords(args);
-    std::pair<std::pair<int, int>, std::vector<int>> bct1;
     int lock = 0;
 
     if (error_handling_tna(words) == 84)

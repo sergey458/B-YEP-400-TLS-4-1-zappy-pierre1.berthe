@@ -25,7 +25,6 @@ std::pair<int, int> gui_struct::set_msz(std::string args)
 {
     std::pair<int, int> msz = {-1, -1};
     std::vector<std::string> words = stringToWords(args);
-    std::pair<std::pair<int, int>, std::vector<int>> bct1;
 
     if (error_handling_msz(words) == 84)
         return msz;

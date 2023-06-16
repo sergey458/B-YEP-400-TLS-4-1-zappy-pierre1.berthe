@@ -27,6 +27,7 @@ int main(int ac, char **av)
     // ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
     // client.launch_client();
 
+
     gui_struct gui;
 
 // Put a trantor and each item on the same case
@@ -91,7 +92,9 @@ int main(int ac, char **av)
     gui.set_bct("bct 9 9 1 2 3 4 5 6 7");
     gui.set_tna("tna serge");
     gui.set_tna("tna maceo");
-
+    gui.set_pnw("pnw 1 8 8 1 1 serge");
+    gui.set_pnw("pnw 2 9 8 1 1 serge");
+    gui.set_ppo("ppo 2 7 7 1");
 
     for (int i = 0; i < gui.items.size(); i++) {
         if (gui.items[i].typeItem == food)

@@ -87,7 +87,7 @@ class gui_struct {
         // @param orientation : orientation of the trantor
         void change_trantor_orientation(int nb, int orientation);
 
-        int set_msz(std::string args);
+        std::pair<int, int> set_msz(std::string args);
         int set_bct(std::string args);
         int set_tna(std::string args);
         int set_pnw(std::string args);
@@ -99,6 +99,7 @@ class gui_struct {
         int set_pic(std::string args);
 
         std::vector<item> items;
+
         std::string blue_team_name;
         std::string red_team_name;
         std::string lightgray_team_name;

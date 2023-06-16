@@ -85,16 +85,28 @@ class gui_struct {
 
         Color item_type_int_to_color(int item_type);
 
-        void command_pie(int x, int y, int result);
-        void command_pfk(int nb);
-        void command_pdr(int nb, int item_type);
-        void command_pgt(int nb, int item_type);
-        void command_pdi(int nb);
-        void command_enw(int nb, int egg_nb, int x, int y);
-        void command_ebo(int egg_nb);
-        void command_edi(int egg_nb);
-        void command_sgt(int time_unit);
-        void command_sst(int time_unit);
+
+        
+        void command_pie(std::string args);
+        void dep_pie(int x, int y, int result);
+        void command_pfk(std::string args);
+        void dep_pfk(int nb);
+        void command_pdr(std::string args);
+        void dep_pdr(int nb, int item_type);
+        void command_pgt(std::string args);
+        void dep_pgt(int nb, int item_type);
+        void command_pdi(std::string args);
+        void dep_pdi(int nb);
+        void command_enw(std::string args);
+        void dep_enw(int nb, int egg_nb, int x, int y);
+        void command_ebo(std::string args);
+        void dep_ebo(int egg_nb);
+        void command_edi(std::string args);
+        void dep_edi(int egg_nb);
+        void command_sgt(std::string args);
+        void dep_sgt(int time_unit);
+        void command_sst(std::string args);
+        void dep_sst(int time_unit);
         void command_seg(std::string team_name);
         void command_smg(std::string message);
         void command_suc();

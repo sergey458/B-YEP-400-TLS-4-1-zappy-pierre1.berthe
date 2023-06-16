@@ -92,4 +92,8 @@
 //Message
 #define MESSAGE_DISPLAY_TIME 25
 
+//Return value
+#define SUCCESS 0
+#define ERROR 84
+
 #endif //ZAPPYGUI_GUI_STRUCT_DEFINE_HPP

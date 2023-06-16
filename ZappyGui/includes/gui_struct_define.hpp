@@ -44,6 +44,7 @@
 #define ELEVATION Color{255, 204, 0, 255}// dark yellow
 #define PICK_UP Color{0, 0, 139, 255}// dark blue
 #define PUT_DOWN Color{0, 191, 255, 255}// light blue
+#define LAYING Color{255, 0, 0, 255}// red
     // TODO: add other status
 
 // Status position
@@ -87,5 +88,8 @@
 #define SOUTH 3
 #define WEST 4
 #define NO_ORIENTATION 0
+
+//Message
+#define MESSAGE_DISPLAY_TIME 25
 
 #endif //ZAPPYGUI_GUI_STRUCT_DEFINE_HPP

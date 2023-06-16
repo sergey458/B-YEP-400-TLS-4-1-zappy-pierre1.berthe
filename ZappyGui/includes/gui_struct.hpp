@@ -40,6 +40,12 @@ struct item{
     Color team_color;
 } typedef item_t;
 
+struct text_message{
+    std::string message;
+    int time;
+
+} typedef text_message_t;
+
 class gui_struct {
     public:
         gui_struct();
@@ -85,7 +91,6 @@ class gui_struct {
         void command_pgt(int nb, int item_type);
         void command_pdi(int nb);
         void command_enw(int nb, int egg_nb, int x, int y);
-        void command_eht(int egg_nb);
         void command_ebo(int egg_nb);
         void command_edi(int egg_nb);
         void command_sgt(int time_unit);
@@ -94,6 +99,8 @@ class gui_struct {
         void command_smg(std::string message);
         void command_suc();
         void command_sbp();
+
+        void draw_text();
 
     private:
         Zappy_gui::Window window_;
@@ -109,6 +116,11 @@ class gui_struct {
 
         std::vector<trantor> trantors;
         std::vector<item> items;
+        std::vector<text_message> text_to_draw;
+
+        int time_unit;
+
+        bool is_end;
 };
 
 bool compare_color(Color color1, Color color2);

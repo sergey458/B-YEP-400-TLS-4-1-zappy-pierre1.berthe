@@ -12,6 +12,9 @@ gui_struct::gui_struct() : window_(1300, 800, "Zappy"), text_("Hello World"), ca
 {
     this->camera_.SetFPS(60);
     this->window_.init(this->window_.screenWidth, this->window_.screenHeight, this->window_.title);
+    
+    int time_unit = 0;
+    bool is_end = false;
 }
 
 int gui_struct::count_trantor_on_case(int x, int z)
@@ -137,6 +140,7 @@ void gui_struct::change_trantor_orientation(int nb, int orientation)
 
 int gui_struct::loop()
 {
+    int debug = 0;
     while (!WindowShouldClose()) {
         this->camera_.MoveCamera();
         this->camera_.CheckForRecentering();
@@ -158,6 +162,14 @@ int gui_struct::loop()
         for (auto item = this->items.begin(); item != this->items.end(); ++item) {
             item->item.Draw();
         }
+        if (debug == 20)
+            this->command_smg("Yo le s");
+        if (debug == 200)
+            this->command_smg("Hello World");
+        if (debug == 400)
+            this->command_smg("ratio fdp World");
+        debug++;
+        this->draw_text();
         this->camera_.Stop3DMode();
         this->window_.StopDrawing();
     }
@@ -206,6 +218,20 @@ Color gui_struct::item_type_int_to_color(int item_type)
     return BASIC; //Should never happen
 }
 
+//Does not work
+void gui_struct::draw_text()
+{
+    for (int i = 0; i < this->text_to_draw.size(); i++) {
+
+        if (this->text_to_draw[i].time > 0) {
+            this->text_to_draw[i].time--;
+            DrawText(this->text_to_draw[i].message.c_str(), 10, 10 + (i * 20), 20, BLACK);
+        } else {
+            this->text_to_draw.erase(this->text_to_draw.begin() + i);
+        }
+    }
+}
+
 // Lvl up player lvl result - 1 to result
 void gui_struct::command_pie(int x, int y, int result)
 {
@@ -219,18 +245,18 @@ void gui_struct::command_pie(int x, int y, int result)
     }
 }
 
-// //Note: Might not be implemented as it should be
-// Create an egg where a player layed an egg
+// The trantor nb is laying an egg
 void gui_struct::command_pfk(int nb)
 {
     //Create an egg of the same
     for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
         if (trantor->number == nb) {
-            this->create_item(trantor->x, trantor->y, EGG);
+            this->change_trantor_status(nb, LAYING);
         }
     }
 }
 
+// The trantor nb is dropping an item
 void gui_struct::command_pdr(int nb, int item_type)
 {
     for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
@@ -240,6 +266,7 @@ void gui_struct::command_pdr(int nb, int item_type)
     }
 }
 
+// The trantor nb is picking up an item
 void gui_struct::command_pgt(int nb, int item_type) 
 {
     for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
@@ -249,6 +276,7 @@ void gui_struct::command_pgt(int nb, int item_type)
     }
 }
 
+// The trantor nb is dead
 void gui_struct::command_pdi(int nb)
 {
     for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
@@ -258,52 +286,72 @@ void gui_struct::command_pdi(int nb)
     }
 }
 
-void gui_struct::command_enw(int nb, int egg_nb, int x, int y)
+// The trantor laid an egg 
+void gui_struct::command_enw(int egg_nb, int nb, int x, int y)
 {
-
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        if (trantor->number == nb) {
+            this->create_trantor(x, y, trantor->team_name, trantor->team_color, egg_nb, NO_ORIENTATION, 1);
+            this->change_trantor_status(nb, BASIC);
+            this->change_trantor_status(egg_nb, EGG);
+        }
+    }
 }
 
-void gui_struct::command_eht(int egg_nb)
-{
-
-}
-
+// Player connected to egg
+// So it's now a trantor ? or still egg status ?
 void gui_struct::command_ebo(int egg_nb)
 {
-
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        if (trantor->number == egg_nb) {
+            this->change_trantor_status(egg_nb, BASIC);
+        }
+    }
 }
 
+// Death of an egg
 void gui_struct::command_edi(int egg_nb)
 {
-
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        if (trantor->number == egg_nb) {
+            trantor->is_alive = false;
+        }
+    }
 }
 
+// Time unit request ??
 void gui_struct::command_sgt(int time_unit)
 {
-
+    this->time_unit = time_unit;
 }
 
+// Time unit change ???
 void gui_struct::command_sst(int time_unit)
 {
-
+    this->time_unit = time_unit;
 }
 
+// End of the game
 void gui_struct::command_seg(std::string team_name)
 {
-
+    this->is_end = true;
 }
 
+// Message to display
 void gui_struct::command_smg(std::string message)
 {
-
+    text_message new_text = {message, MESSAGE_DISPLAY_TIME};
+    this->text_to_draw.push_back(new_text);
 }
 
+//Unknown command
 void gui_struct::command_suc()
 {
-
+    ;
 }
 
+//Unknown command parameter
 void gui_struct::command_sbp()
 {
-
+    ;
 }

@@ -21,5 +21,6 @@ int error_handling_pic(std::vector<std::string> args)
 
 int gui_struct::set_pic(std::string args)
 {
+    
     return 0;
 }

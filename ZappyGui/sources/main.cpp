@@ -96,6 +96,8 @@ int main(int ac, char **av)
     gui.set_pnw("pnw 2 9 8 1 3 serge");
     gui.set_ppo("ppo 2 7 7 1"); // fonctionne pas ?
     gui.set_plv("plv 2 4");
+    gui.set_pex("pex 2");
+
     for (auto trantor = gui.trantors.begin(); trantor != gui.trantors.end(); ++trantor) {
         if (trantor->number == 1) {
             std::cout << "trantor level: " << trantor->level << std::endl;
@@ -104,6 +106,8 @@ int main(int ac, char **av)
         if (trantor->number == 2) {
             std::cout << "trantor level: " << trantor->level << std::endl;
             std::cout << "trantor new position: " << trantor->x << " " << trantor->y << std::endl;
+            //if (trantor->status == EXPULTION)
+            //    std::cout << "expulsé" << std::endl;
         }
     }
 

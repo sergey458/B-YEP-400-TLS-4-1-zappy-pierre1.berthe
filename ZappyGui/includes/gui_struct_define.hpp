@@ -44,6 +44,7 @@
 #define ELEVATION Color{255, 204, 0, 255}// dark yellow
 #define PICK_UP Color{0, 0, 139, 255}// dark blue
 #define PUT_DOWN Color{0, 191, 255, 255}// light blue
+#define EXPULTION Color{0, 0, 0, 255}// black
     // TODO: add other status
 
 // Status position

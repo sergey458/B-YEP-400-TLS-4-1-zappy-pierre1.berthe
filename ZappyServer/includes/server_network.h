@@ -23,7 +23,7 @@
     #include <arpa/inet.h>
 
     #define MAX_CONNECTIONS 1000
-    #define CMD_BUFFER_SIZE 10
+    #define CMD_BUFFER_SIZE 11
 
     typedef struct global_map_s global_map_t;
     typedef struct command_s command_t;

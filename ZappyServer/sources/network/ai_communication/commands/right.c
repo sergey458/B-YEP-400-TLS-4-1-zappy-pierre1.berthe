@@ -18,5 +18,6 @@ int cmd_right(data_t *data, char **args)
     if (args != NULL)
         return error_cmd_parameter(data);
     turn_right(data->trantors[data->current_client_index]);
+    add_output(&client, "ok\n");
     return 0;
 }

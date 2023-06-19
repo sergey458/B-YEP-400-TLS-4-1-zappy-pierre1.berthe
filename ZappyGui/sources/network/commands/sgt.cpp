@@ -6,6 +6,7 @@
 */
 
 #include "gui_struct.hpp"
+#include "../../../includes/isStringPosInt.hpp"
 
 bool is_int(std::string str)
 {

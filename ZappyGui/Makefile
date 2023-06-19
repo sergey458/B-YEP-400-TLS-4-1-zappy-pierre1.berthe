@@ -30,6 +30,20 @@ SRC	=	$(addprefix sources/,							\
 			network/commands/pex.cpp					\
 			network/commands/pbc.cpp					\
 			network/commands/pic.cpp					\
+			network/commands/pie.cpp					\
+			network/commands/pfk.cpp					\
+			network/commands/pdr.cpp					\
+			network/commands/pgt.cpp					\
+			network/commands/pdi.cpp					\
+			network/commands/enw.cpp					\
+			network/commands/ebo.cpp					\
+			network/commands/edi.cpp					\
+			network/commands/sgt.cpp					\
+			network/commands/sst.cpp					\
+			network/commands/seg.cpp					\
+			network/commands/smg.cpp					\
+			network/commands/suc.cpp					\
+			network/commands/sbp.cpp					\
 			network/commands/stringToWords.cpp			\
 			network/commands/isStringPosInt.cpp			\
 			network/parse_command.cpp 					\

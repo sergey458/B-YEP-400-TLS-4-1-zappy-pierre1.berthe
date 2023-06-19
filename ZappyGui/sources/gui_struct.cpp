@@ -112,9 +112,8 @@ void gui_struct::create_item(int x, int z, Color item_type)
     }
     else if (compare_color(item_type, THYSTAME)) {
         item = Zappy_gui::Sphere(x + THYSTAME_X, ITEM_Y + extra_y, z + THYSTAME_Z, ITEM_RADIUS, item_type);
-    else if (compare_color(item_type, EGG))
+    } else if (compare_color(item_type, EGG)) {
         item = Zappy_gui::Sphere(x + EGG_X, ITEM_Y + extra_y, z + EGG_Z, ITEM_RADIUS, item_type);
-    else //Should never happen //But if if does happen it will be food under the map
         typeItem = thystame;
     }
     else {//Should never happen //But if if does happen it will be food under the map
@@ -265,6 +264,9 @@ void gui_struct::draw_text()
             DrawText(this->text_to_draw[i].message.c_str(), 10, 10 + (i * 20), 20, BLACK);
         } else {
             this->text_to_draw.erase(this->text_to_draw.begin() + i);
+        }
+    }
+}
 // In raylib z is y
 void gui_struct::move_trantor(int nb, int x, int z)
 {

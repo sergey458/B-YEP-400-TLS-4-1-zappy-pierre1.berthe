@@ -151,8 +151,8 @@ class gui_struct {
         Zappy_gui::Map map_;
 
         int Number_of_team;
-        std::vector<trantor> trantors;
-        std::vector<item> items;
+        //std::vector<trantor> trantors;
+        //std::vector<item> items;
         std::vector<text_message> text_to_draw;
 
         int time_unit;

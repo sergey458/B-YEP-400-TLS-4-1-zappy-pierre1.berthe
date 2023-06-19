@@ -6,6 +6,8 @@
 */
 
 #include "gui_struct.hpp"
+#include "../../../includes/stringToWords.hpp"
+#include "../../../includes/isStringPosInt.hpp"
 #include <string>
 
 bool is_int(std::string str)

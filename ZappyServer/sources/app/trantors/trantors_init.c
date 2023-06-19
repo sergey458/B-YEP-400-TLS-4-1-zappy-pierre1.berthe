@@ -29,6 +29,13 @@ static void init_trantors(zappy_arg_t *zappy, trantor_t **trantors)
         trantors[i]->y = rand() % zappy->height;
         trantors[i]->orientation = rand() % 4;
         trantors[i]->level = 1;
+        trantors[i]->inventory[0] = 10;
+        trantors[i]->inventory[1] = 0;
+        trantors[i]->inventory[2] = 0;
+        trantors[i]->inventory[3] = 0;
+        trantors[i]->inventory[4] = 0;
+        trantors[i]->inventory[5] = 0;
+        trantors[i]->inventory[6] = 0;
     }
 }
 

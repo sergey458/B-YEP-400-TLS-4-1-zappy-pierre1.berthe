@@ -20,6 +20,7 @@ typedef struct trantor_s {
     int inventory[7];
     char *team;
     int isEgg;
+    int isIncanting;
     enum {NORTH, EAST, SOUTH, WEST} orientation;
 } trantor_t;
 

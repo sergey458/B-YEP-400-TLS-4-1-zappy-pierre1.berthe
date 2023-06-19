@@ -9,8 +9,8 @@
 
 parsingGUI::parsingGUI()
 {
-    port = -1;
-    nameMachine = "error";
+    port = 4242;
+    nameMachine = "127.0.0.1";
 }
 
 parsingGUI::~parsingGUI()
@@ -61,7 +61,7 @@ int parsingGUI::error_handling(int argc, char **argv)
 
     if (argc >= 6)
         return 84;
-    if (argc == 4 || argc == 1)
+    if (argc == 4)
         return 84;
 
     for (int i = 0; i < argc; i++)
@@ -69,6 +69,8 @@ int parsingGUI::error_handling(int argc, char **argv)
 
     if (argc == 2 && allArgs[1] != "--help")
         return 84;
+    if (argc == 1)
+        return 0;
 
     if (allArgs[1] == "-p" && !check_port(allArgs[2]))
         return 84;

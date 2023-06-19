@@ -94,9 +94,15 @@ int main(int ac, char **av)
     gui.set_tna("tna maceo");
     gui.set_pnw("pnw 1 8 8 1 3 serge");
     gui.set_pnw("pnw 2 9 8 1 3 serge");
+    
+    gui.set_pnw("pnw 3 8 9 1 1 serge");
+    gui.set_pnw("pnw 4 8 9 1 1 serge");
+
     gui.set_ppo("ppo 2 7 7 1"); // fonctionne pas ?
     gui.set_plv("plv 2 4");
     gui.set_pex("pex 2");
+    gui.set_pic("pic 8 9 1 4");
+
 
     for (auto trantor = gui.trantors.begin(); trantor != gui.trantors.end(); ++trantor) {
         if (trantor->number == 1) {

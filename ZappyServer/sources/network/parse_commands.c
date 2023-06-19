@@ -47,6 +47,7 @@ static int handle_new_client(data_t *data)
         // If this number is greater than or equal to 1, a new client can connect. Otherwise, the connection is
         // aborted.
         // TODO  X and Y indicate the world’s dimensions.
+        data->trantors[data->current_client_index]->isEgg = 0;
         return 0;
     }
     return 0;

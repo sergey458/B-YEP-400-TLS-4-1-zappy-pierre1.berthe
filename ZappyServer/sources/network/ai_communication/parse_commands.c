@@ -33,7 +33,6 @@ int parse_ai_commands(char *command_name, char **args, data_t *data)
     client_t *client = data->clients[data->current_client_index];
     command_t *cmd = NULL;
 
-    puts("parse_ai_commands [in]");
     for (; AI_COMMANDS[i].name != NULL; i++) {
         if (strcmp(command_name, AI_COMMANDS[i].name) == 0) {
             cmd = copy_command(&(AI_COMMANDS[i]));
@@ -42,7 +41,6 @@ int parse_ai_commands(char *command_name, char **args, data_t *data)
             break;
         }
     }
-    puts("parse_ai_commands [out]");
     if (AI_COMMANDS[i].name == NULL)
         status = error_cmd_not_found(data);
     return status;

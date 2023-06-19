@@ -31,7 +31,6 @@ int parse_gui_commands(char *command_name, char **args, data_t *data)
     client_t *client = data->clients[data->current_client_index];
     command_t *cmd = NULL;
 
-    puts("parse_gui_commands [in]");
     for (; GUI_COMMANDS[i].name != NULL; i++) {
         if (strcmp(command_name, GUI_COMMANDS[i].name) == 0) {
             cmd = copy_command(&(GUI_COMMANDS[i]));
@@ -40,7 +39,6 @@ int parse_gui_commands(char *command_name, char **args, data_t *data)
             break;
         }
     }
-    puts("parse_gui_commands [out]");
     if (GUI_COMMANDS[i].name == NULL)
         status = error_cmd_not_found(data);
     return status;

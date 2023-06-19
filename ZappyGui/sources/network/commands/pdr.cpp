@@ -10,16 +10,6 @@
 #include "../../../includes/isStringPosInt.hpp"
 #include <string>
 
-bool is_int(std::string str)
-{
-    for (int i = 0; i < str.size(); i++) {
-        if (i == 0 && str[i] == '-')
-            continue;
-        if (str[i] < '0' || str[i] > '9')
-            return (false);
-    }
-    return (true);
-}
 
 int error_handling_pdr(std::vector<std::string> words)
 {
@@ -27,7 +17,7 @@ int error_handling_pdr(std::vector<std::string> words)
         std::cerr << "Error: pdr: bad arguments" << std::endl;
         return (ERROR);
     }
-    if (is_int(words[0]) == false || is_int(words[1]) == false) {
+    if (isStringPosInt(words[0]) == false || isStringPosInt(words[1]) == false) {
         std::cerr << "Error: pdr: bad arguments" << std::endl;
         return (ERROR);
     }

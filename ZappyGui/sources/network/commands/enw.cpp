@@ -9,17 +9,6 @@
 #include "../../../includes/stringToWords.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 
-bool is_int(std::string str)
-{
-    for (int i = 0; i < str.size(); i++) {
-        if (i == 0 && str[i] == '-')
-            continue;
-        if (str[i] < '0' || str[i] > '9')
-            return (false);
-    }
-    return (true);
-}
-
 // The trantor laid an egg 
 void gui_struct::dep_enw(int egg_nb, int nb, int x, int y)
 {
@@ -40,7 +29,7 @@ void gui_struct::command_enw(std::string args)
         std::cerr << "Error: enw: bad arguments" << std::endl;
         return;
     }
-    if (is_int(words[0]) == false || is_int(words[1]) == false || is_int(words[2]) == false || is_int(words[3]) == false) {
+    if (isStringPosInt(words[0]) == false || isStringPosInt(words[1]) == false || isStringPosInt(words[2]) == false || isStringPosInt(words[3]) == false) {
         std::cerr << "Error: enw: bad arguments" << std::endl;
         return;
     }

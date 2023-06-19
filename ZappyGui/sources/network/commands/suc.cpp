@@ -6,6 +6,7 @@
 */
 
 #include "gui_struct.hpp"
+#include "../../../includes/isStringPosInt.hpp"
 
 // Not handled by the GUI
 void gui_struct::command_suc(std::string args)

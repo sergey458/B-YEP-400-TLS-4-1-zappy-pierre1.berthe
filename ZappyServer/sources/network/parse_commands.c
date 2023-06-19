@@ -36,6 +36,7 @@ static int handle_new_client(data_t *data)
         printf("New graphic client\n");
         client->type = GRAPHIC;
         client->is_init = 1;
+        send_gui_handshake(data);
         return 0;
     }
     if (does_team_exist(client->input, data)) {

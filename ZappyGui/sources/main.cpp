@@ -88,20 +88,22 @@ int main(int ac, char **av)
 //Create a trantor alone wway from the other with the nb 7
     gui.create_trantor(5, 5, "TEAM_LIGHTGRAY", TEAM_LIGHTGRAY, 7, NORTH, 0);
 
-    gui.set_bct("bct 9 9 3 3 3 3 3 3 3");
-    gui.set_bct("bct 9 9 1 2 3 4 5 6 7");
-    gui.set_tna("tna serge");
-    gui.set_tna("tna maceo");
-    gui.set_pnw("pnw 1 8 8 1 3 serge");
-    gui.set_pnw("pnw 2 9 8 1 3 serge");
-    
-    gui.set_pnw("pnw 3 8 9 1 1 serge");
-    gui.set_pnw("pnw 4 8 9 1 1 serge");
+    gui.set_bct("9 9 3 3 3 3 3 3 3");
+    gui.set_bct("9 9 1 2 3 4 5 6 7");
+    gui.set_tna("serge");
+    gui.set_tna("maceo");
+    gui.set_pnw("1 9 8 1 3 serge");
+    gui.set_pnw("2 8 9 1 3 serge");
 
-    gui.set_ppo("ppo 2 7 7 1"); // fonctionne pas ?
-    gui.set_plv("plv 2 4");
-    gui.set_pex("pex 2");
-    gui.set_pic("pic 8 9 1 4");
+    
+    gui.set_pnw("3 8 8 1 1 serge");
+    gui.set_pnw("4 8 7 1 1 serge");
+
+    gui.set_ppo("2 7 7 1"); // fonctionne pas ?
+    gui.set_plv("2 4");
+    gui.set_pex("2");
+    gui.set_pic("8 7 1 1 2 3 4");
+
 
 
     for (auto trantor = gui.trantors.begin(); trantor != gui.trantors.end(); ++trantor) {

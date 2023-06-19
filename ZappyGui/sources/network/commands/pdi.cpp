@@ -5,7 +5,7 @@
 ** pdi
 */
 
-#include "gui_struct.hpp"
+#include "../../../includes/gui_struct.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 
 

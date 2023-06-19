@@ -5,7 +5,7 @@
 ** smg
 */
 
-#include "gui_struct.hpp"
+#include "../../../includes/gui_struct.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 
 // Not handled by the GUI

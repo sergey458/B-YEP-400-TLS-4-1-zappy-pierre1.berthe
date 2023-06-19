@@ -5,7 +5,7 @@
 ** pgt
 */
 
-#include "gui_struct.hpp"
+#include "../../../includes/gui_struct.hpp"
 #include "../../../includes/stringToWords.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 

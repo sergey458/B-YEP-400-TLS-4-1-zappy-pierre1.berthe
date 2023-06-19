@@ -19,7 +19,7 @@ int cmd_sst(data_t *data, char **args)
     if (args == NULL || word_array_len(args) != 1 || !is_int(args[0]))
         return error_cmd_parameter(data);
     freq = atoi(args[0]);
-    if (freq <= 0)
+    if (freq < 2 || freq > 1000)
         return error_cmd_parameter(data);
     data->map->freq = freq;
     size = snprintf(response, 0, "sst %d\n", data->map->freq);

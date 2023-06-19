@@ -44,6 +44,7 @@
 #define ELEVATION Color{255, 204, 0, 255}// dark yellow
 #define PICK_UP Color{0, 0, 139, 255}// dark blue
 #define PUT_DOWN Color{0, 191, 255, 255}// light blue
+#define LAYING Color{255, 0, 0, 255}// red
 #define EXPULTION Color{0, 0, 0, 255}// black
 #define INCANTATION Color{255, 128, 0, 255}// light orage
     // TODO: add other status
@@ -66,6 +67,8 @@
 //Item position
 #define FOOD_X -0.40
 #define FOOD_Z 0.0
+#define EGG_X 0.40
+#define EGG_Z 0.0
 #define LINEMATE_X 0.40
 #define LINEMATE_Z -0.40
 #define DERAUMERE_X -0.40
@@ -86,5 +89,13 @@
 #define EAST 2
 #define SOUTH 3
 #define WEST 4
+#define NO_ORIENTATION 0
+
+//Message
+#define MESSAGE_DISPLAY_TIME 25
+
+//Return value
+#define SUCCESS 0
+#define ERROR 84
 
 #endif //ZAPPYGUI_GUI_STRUCT_DEFINE_HPP

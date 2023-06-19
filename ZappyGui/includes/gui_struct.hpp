@@ -30,6 +30,7 @@ enum TypeItem {
 };
 
 struct trantor{
+    bool is_alive;
     int x;
     int y;
     Zappy_gui::Cube body;
@@ -49,6 +50,12 @@ struct item{
     Color team_color;
     TypeItem typeItem;
 } typedef item_t;
+
+struct text_message{
+    std::string message;
+    int time;
+
+} typedef text_message_t;
 
 class gui_struct {
     public:
@@ -87,6 +94,36 @@ class gui_struct {
         // @param orientation : orientation of the trantor
         void change_trantor_orientation(int nb, int orientation);
 
+        Color item_type_int_to_color(int item_type);
+
+
+        
+        void command_pie(std::string args);
+        void dep_pie(int x, int y, int result);
+        void command_pfk(std::string args);
+        void dep_pfk(int nb);
+        void command_pdr(std::string args);
+        void dep_pdr(int nb, int item_type);
+        void command_pgt(std::string args);
+        void dep_pgt(int nb, int item_type);
+        void command_pdi(std::string args);
+        void dep_pdi(int nb);
+        void command_enw(std::string args);
+        void dep_enw(int nb, int egg_nb, int x, int y);
+        void command_ebo(std::string args);
+        void dep_ebo(int egg_nb);
+        void command_edi(std::string args);
+        void dep_edi(int egg_nb);
+        void command_sgt(std::string args);
+        void dep_sgt(int time_unit);
+        void command_sst(std::string args);
+        void dep_sst(int time_unit);
+        void command_seg(std::string args);
+        void command_smg(std::string args);
+        void command_suc(std::string args);
+        void command_sbp(std::string args);
+
+        void draw_text();
         void move_trantor(int nb, int x, int y);
         std::pair<int, int> set_msz(std::string args);
         int set_bct(std::string args);
@@ -114,7 +151,13 @@ class gui_struct {
         Zappy_gui::Map map_;
 
         int Number_of_team;
+        std::vector<trantor> trantors;
+        std::vector<item> items;
+        std::vector<text_message> text_to_draw;
 
+        int time_unit;
+
+        bool is_end;
 };
 
 bool compare_color(Color color1, Color color2);

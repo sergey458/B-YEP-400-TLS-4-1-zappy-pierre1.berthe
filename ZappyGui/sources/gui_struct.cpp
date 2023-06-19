@@ -12,6 +12,9 @@ gui_struct::gui_struct() : window_(1300, 800, "Zappy"), text_("Hello World"), ca
 {
     this->camera_.SetFPS(60);
     this->window_.init(this->window_.screenWidth, this->window_.screenHeight, this->window_.title);
+    
+    int time_unit = 0;
+    bool is_end = false;
     blue_team_name = "";
     red_team_name = "";
     lightgray_team_name = "";
@@ -41,19 +44,23 @@ void gui_struct::create_trantor(int x, int z, std::string team_name, Color team_
     //Change the nose to reflect the direction faced by the trantor
     if (orientation == NORTH) {
         Zappy_gui::Cube nose(x + NOSE_X, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     } if (orientation == EAST) {
         Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z + NOSE_Z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     } if (orientation == SOUTH) {
         Zappy_gui::Cube nose(x - NOSE_X, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     } if (orientation == WEST) {
         Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z - NOSE_Z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        this->trantors.push_back(new_trantor);
+    } if (orientation == NO_ORIENTATION) {
+        Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     }
 }
@@ -105,6 +112,9 @@ void gui_struct::create_item(int x, int z, Color item_type)
     }
     else if (compare_color(item_type, THYSTAME)) {
         item = Zappy_gui::Sphere(x + THYSTAME_X, ITEM_Y + extra_y, z + THYSTAME_Z, ITEM_RADIUS, item_type);
+    else if (compare_color(item_type, EGG))
+        item = Zappy_gui::Sphere(x + EGG_X, ITEM_Y + extra_y, z + EGG_Z, ITEM_RADIUS, item_type);
+    else //Should never happen //But if if does happen it will be food under the map
         typeItem = thystame;
     }
     else {//Should never happen //But if if does happen it will be food under the map
@@ -171,14 +181,25 @@ int gui_struct::loop()
         this->map_.Draw();
 
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
-            trantor->body.Draw();
-            trantor->nose.Draw();
-            trantor->status.Draw();
+            if (trantor->is_alive == true) {
+                trantor->body.Draw();
+                trantor->status.Draw();
+                if (trantor->orientation != NO_ORIENTATION)
+                    trantor->nose.Draw();
+            }
         }
 
         for (auto item = this->items.begin(); item != this->items.end(); ++item) {
             item->item.Draw();
         }
+        if (debug == 20)
+            this->command_smg("Yo le s");
+        if (debug == 200)
+            this->command_smg("Hello World");
+        if (debug == 400)
+            this->command_smg("ratio fdp World");
+        debug++;
+        this->draw_text();
         this->camera_.Stop3DMode();
         this->window_.StopDrawing();
         if (debug == 50)
@@ -215,6 +236,35 @@ void gui_struct::delete_item(int x, int z, Color item_type)
     }
 }
 
+Color gui_struct::item_type_int_to_color(int item_type)
+{
+    if (item_type == 0)
+        return FOOD;
+    if (item_type == 1)
+        return LINEMATE;
+    if (item_type == 2)
+        return DERAUMERE;
+    if (item_type == 3)
+        return SIBUR;
+    if (item_type == 4)
+        return MENDIANE;
+    if (item_type == 5)
+        return PHIRAS;
+    if (item_type == 6)
+        return THYSTAME;
+    return BASIC; //Should never happen
+}
+
+//Does not work
+void gui_struct::draw_text()
+{
+    for (int i = 0; i < this->text_to_draw.size(); i++) {
+
+        if (this->text_to_draw[i].time > 0) {
+            this->text_to_draw[i].time--;
+            DrawText(this->text_to_draw[i].message.c_str(), 10, 10 + (i * 20), 20, BLACK);
+        } else {
+            this->text_to_draw.erase(this->text_to_draw.begin() + i);
 // In raylib z is y
 void gui_struct::move_trantor(int nb, int x, int z)
 {

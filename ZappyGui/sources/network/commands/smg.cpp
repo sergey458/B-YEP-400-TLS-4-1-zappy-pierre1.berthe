@@ -1,0 +1,16 @@
+/*
+** EPITECH PROJECT, 2023
+** B-YEP-400-TLS-4-1-zappy-pierre1.berthe
+** File description:
+** smg
+*/
+
+#include "gui_struct.hpp"
+
+// Not handled by the GUI
+// Message to display
+void gui_struct::command_smg(std::string message)
+{
+    text_message new_text = {message, MESSAGE_DISPLAY_TIME};
+    this->text_to_draw.push_back(new_text);
+}

@@ -29,15 +29,10 @@ const unsigned int size)
     free(clean_cmd);
 }
 
-static void handle_quit(data_t *data)
+void handle_quit(client_t *client)
 {
-    client_t *cli = data->clients[data->current_client_index];
-
-    if (cli->uuid) {
-        // broadcast_logout_response(cli, data->clients);
-    }
-    close_single_client(cli);
-    init_single_client(&cli);
+    close_single_client(client);
+    init_single_client(&client);
 }
 
 void read_selected_client(data_t *data)
@@ -56,6 +51,6 @@ void read_selected_client(data_t *data)
         free(cli->input);
         cli->input = NULL;
     } else if (size == 0) {
-        handle_quit(data);
+        handle_quit(cli);
     }
 }

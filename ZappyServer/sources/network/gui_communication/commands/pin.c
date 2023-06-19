@@ -6,8 +6,47 @@
 */
 
 #include "server_network.h"
+#include "commands.h"
+#include "utils.h"
+#include <stdio.h>
 
 int cmd_pin(data_t *data, char **args)
 {
+    client_t *client = data->clients[data->current_client_index];
+    char *response = NULL;
+    size_t size = 0;
+
+    if (args == NULL || word_array_len(args) != 1 || !is_int(args[0]))
+        return error_cmd_parameter(data);
+    for (int i = 0; i < data->map->nb_clients; i++) {
+        if (data->trantors[i] == NULL)
+            continue;
+        if (data->trantors[i]->id == atoi(args[0])) {
+            size = snprintf(response, 0, "pin %d %d %d %d %d %d %d %d %d %d\n",
+                data->trantors[i]->id,
+                data->trantors[i]->x, data->trantors[i]->y,
+                data->trantors[i]->inventory[FOOD],
+                data->trantors[i]->inventory[LINEMATE],
+                data->trantors[i]->inventory[DERAUMERE],
+                data->trantors[i]->inventory[SIBUR],
+                data->trantors[i]->inventory[MENDIANE],
+                data->trantors[i]->inventory[PHIRAS],
+                data->trantors[i]->inventory[THYSTAME]);
+            response = malloc(sizeof(char) * (size + 1));
+            if (response == NULL)
+                return 84;
+            sprintf(response, "pin %d %d %d %d %d %d %d %d %d %d\n",
+                data->trantors[i]->id,
+                data->trantors[i]->x, data->trantors[i]->y,
+                data->trantors[i]->inventory[FOOD],
+                data->trantors[i]->inventory[LINEMATE],
+                data->trantors[i]->inventory[DERAUMERE],
+                data->trantors[i]->inventory[SIBUR],
+                data->trantors[i]->inventory[MENDIANE],
+                data->trantors[i]->inventory[PHIRAS],
+                data->trantors[i]->inventory[THYSTAME]);
+        }
+    }
+    add_output(&client, response);
     return 0;
 }

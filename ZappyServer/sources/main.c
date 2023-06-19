@@ -13,6 +13,5 @@
 int main(int ac, char **av)
 {
     zappy_arg_t zappy_arg_v = args_parser(ac, av);
-    launch_server(&zappy_arg_v);
-    return 0;
+    return launch_server(&zappy_arg_v);
 }

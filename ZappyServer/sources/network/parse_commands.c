@@ -38,7 +38,7 @@ static int handle_new_client(data_t *data)
         client->is_init = 1;
         return 0;
     }
-    if (does_team_exist(client->team_name, data)) {
+    if (does_team_exist(client->input, data)) {
         printf("New AI client\n");
         client->type = AI;
         client->team_name = strdup(client->input);
@@ -47,12 +47,12 @@ static int handle_new_client(data_t *data)
         // If this number is greater than or equal to 1, a new client can connect. Otherwise, the connection is
         // aborted.
         // TODO  X and Y indicate the world’s dimensions.
+        data->trantors[data->current_client_index]->isEgg = 0;
         return 0;
     }
     return 0;
 }
 
-//need to create a new file more than 5 fonction in this file
 int parse_command(data_t *data)
 {
     char *command_name = NULL;
@@ -62,7 +62,7 @@ int parse_command(data_t *data)
 
     command_name = strtok(strdup(client->input), " ");
     if (strlen(client->input) > strlen(command_name))
-        args = parse_quotes(client->input + strlen(command_name) + 1);
+        args = parse_words(client->input + strlen(command_name) + 1);
     status = handle_new_client(data);
     if (status == -1 && client->type == GRAPHIC)
         status = parse_gui_commands(command_name, args, data);

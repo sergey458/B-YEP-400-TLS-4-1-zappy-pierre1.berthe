@@ -5,16 +5,12 @@
 ** Header for utils
 */
 
-#ifndef MYTEAMS_UTILS_H
-    #define MYTEAMS_UTILS_H
+#ifndef UTILS_H
+    #define UTILS_H
 
     #include <sys/socket.h>
     #include <sys/types.h>
     #include <netinet/in.h>
-
-    #define UUID_LENGTH 37
-    #define __USE_XOPEN
-    #define _GNU_SOURCE
 
     /** @brief Concatenates two strings on the first one.
     * The first string is freed and replaced by the concatenation of the two.
@@ -26,9 +22,16 @@
     struct sockaddr_in get_sockaddr(in_addr_t address, unsigned int port);
     char **str_to_word_array(char *str, char *delim);
     void free_word_array(char **words);
+
+    /**
+     * @brief Duplicates a word array
+     *
+     * @param array the string array to duplicate (must be NULL terminated)
+     * @return char** the duplicated array, NULL if error
+     */
+    char **dup_word_array(char **array);
     int word_array_len(char **words);
-    char **parse_quotes(const char *str);
-    char *generate_uuid(void);
+    char **parse_words(char *str);
     int get_file_length(char const *filepath);
     char *inttos(int nbr);
     char *revstr(char *str);
@@ -36,4 +39,4 @@
     void rm_line_from_file(const char *filename, int line_to_delete);
     int is_int(char const *p);
 
-#endif /* MYTEAMS_UTILS_H */
+#endif /* UTILS_H */

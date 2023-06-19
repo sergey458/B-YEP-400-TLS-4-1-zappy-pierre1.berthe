@@ -12,11 +12,12 @@ void init_single_client(client_t **client)
     (*client)->fd = -1;
     (*client)->input = NULL;
     (*client)->output = strdup("");
-    (*client)->uuid = NULL;
     (*client)->username = NULL;
     (*client)->team_name = NULL;
     (*client)->is_init = 0;
-    (*client)->time_unit = 0;
+    (*client)->time_units = 0;
+    for (int i = 0; i < CMD_BUFFER_SIZE; i++)
+        (*client)->cmd_queue[i] = NULL;
     (*client)->type = UNDEFINED;
 }
 
@@ -26,8 +27,6 @@ void close_single_client(client_t *client)
         close(client->fd);
     if (client->username != NULL)
         free(client->username);
-    if (client->uuid != NULL)
-        free(client->uuid);
     if (client->input != NULL)
         free(client->input);
     if (client->output != NULL)
@@ -36,6 +35,8 @@ void close_single_client(client_t *client)
         free(client->team_name);
     client->fd = -1;
     client->is_init = 0;
-    client->time_unit = 0;
+    client->time_units = 0;
+    for (int i = 0; i < CMD_BUFFER_SIZE; i++)
+        client->cmd_queue[i] = NULL;
     client->type = UNDEFINED;
 }

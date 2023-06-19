@@ -46,7 +46,7 @@ bool forward(trantor_t *trantor, global_map_t *my_map)
     return true;
 }
 
-bool turn_left(trantor_t *trantor, global_map_t *my_map)
+bool turn_left(trantor_t *trantor)
 {
     if (trantor->orientation == NORTH)
         trantor->orientation = WEST;
@@ -59,7 +59,7 @@ bool turn_left(trantor_t *trantor, global_map_t *my_map)
     return true;
 }
 
-bool turn_right(trantor_t *trantor, global_map_t *my_map)
+bool turn_right(trantor_t *trantor)
 {
     if (trantor->orientation == NORTH)
         trantor->orientation = EAST;

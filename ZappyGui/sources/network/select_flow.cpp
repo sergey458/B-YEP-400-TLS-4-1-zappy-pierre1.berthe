@@ -17,12 +17,8 @@ namespace ZappyGui
     void ClientNetwork::get_fd_sets(fd_set *read_fd_set, fd_set *write_fd_set)
     {
         FD_ZERO(read_fd_set);
-        FD_SET(_userTransmission.fd, read_fd_set);
         FD_SET(_serverTransmission.fd, read_fd_set);
         FD_ZERO(write_fd_set);
-        if (_userTransmission.output.size() > 0) {
-            FD_SET(_userTransmission.fd, write_fd_set);
-        }
         if (_serverTransmission.output.size() > 0) {
             FD_SET(_serverTransmission.fd, write_fd_set);
         }
@@ -35,16 +31,9 @@ namespace ZappyGui
         int status = 0;
 
         get_fd_sets(&read_fd_set, &write_fd_set);
-        select(FD_SETSIZE, &read_fd_set, &write_fd_set, NULL, NULL);
-        // TODO Check for welcome message
-        if (FD_ISSET(_userTransmission.fd, &read_fd_set)) {
-            status += read_user_input();
-        }
+        select(FD_SETSIZE, &read_fd_set, &write_fd_set, nullptr, nullptr);
         if (FD_ISSET(_serverTransmission.fd, &read_fd_set)) {
             status += read_server_input();
-        }
-        if (FD_ISSET(_userTransmission.fd, &write_fd_set)) {
-            write_outputs(_userTransmission);
         }
         if (FD_ISSET(_serverTransmission.fd, &write_fd_set)) {
             write_outputs(_serverTransmission);

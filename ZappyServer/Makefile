@@ -10,6 +10,7 @@ SRC			=	$(addprefix sources/,							\
 				app/parsing/args_parsing.c						\
 				app/map/create_map.c							\
 				app/map/fill_map.c								\
+				app/map/update_map.c							\
 				app/trantors/trantors_eject.c					\
 				app/trantors/trantors_elevate_level.c			\
 				app/trantors/trantors_elevate.c					\
@@ -19,7 +20,10 @@ SRC			=	$(addprefix sources/,							\
 				app/trantors/trantors_set.c						\
 				app/trantors/trantors_take.c					\
 				app/trantors/trantors_broadcast.c				\
-				app/trantors/trantors_broadcast2.c				\
+				app/trantors/trantors_broadcast_two.c			\
+				app/trantors/trantors_vision.c					\
+				app/trantors/trantors_vision_two.c				\
+				app/trantors/trantors_life.c 					\
         		network/ai_communication/parse_commands.c 		\
 				network/ai_communication/commands/broadcast.c 	\
 				network/ai_communication/commands/connect_nbr.c \
@@ -46,23 +50,23 @@ SRC			=	$(addprefix sources/,							\
 				network/calc_time.c								\
 				network/error_messages.c						\
 				network/launch_server.c							\
+				network/manage_commands.c						\
 				network/handle_clients.c 						\
 				network/single_client_lifecycle.c				\
 				network/welcome_single_client.c					\
 				network/parse_commands.c 						\
 				network/read_client.c							\
 				network/write_to_client.c						\
-				network/get_client.c							\
 				utils/concat_str.c								\
+				utils/dup_word_array.c							\
 				utils/str_to_word_array.c						\
 				utils/free_word_array.c							\
-				utils/generate_uuid.c							\
 				utils/get_file_length.c							\
 				utils/get_sockaddr.c							\
 				utils/inttos.c									\
 				utils/word_array_len.c							\
 				utils/revstr.c									\
-				utils/parse_quotes.c							\
+				utils/parse_words.c							\
 				utils/rm_line_from_file.c						\
 				utils/is_int.c                              	\
 				)
@@ -87,7 +91,7 @@ TESTBIN		=	unit_test
 CFLAGS		=	-Wextra -Wall $(addprefix -I, $(INCLUDEPATH)) -lm
 LDFLAGS		=	$(foreach lib, $(LIBS), $(addprefix -L, $(dir $(lib)))		\
 				$(addprefix -l, $(subst lib,,$(basename $(notdir $(lib))))))\
-				-ldl #-luuid
+				-ldl
 DEBUGFLAGS	=	-g3
 TESTFLAGS	=	-lcriterion
 

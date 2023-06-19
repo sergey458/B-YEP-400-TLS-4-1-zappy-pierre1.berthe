@@ -12,11 +12,10 @@
 int cmd_forward(data_t *data, char **args)
 {
     client_t *client = data->clients[data->current_client_index];
-    char *response = NULL;
-    size_t size = 0;
 
-    if (args != NULL && args[0] != NULL)
+    if (args != NULL)
         return error_cmd_parameter(data);
     forward(data->trantors[data->current_client_index], data->map);
+    add_output(&client, "ok\n");
     return 0;
 }

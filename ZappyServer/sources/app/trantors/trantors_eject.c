@@ -39,6 +39,8 @@ static void eject_backward_two(trantor_t *trantor, global_map_t *my_map)
 
 static void eject_backward(trantor_t *trantor, global_map_t *my_map)
 {
+    if (trantor->isIncanting == true)
+        trantor->isIncanting = false;
     if (trantor->orientation == NORTH) {
         if (trantor->y == 0)
             trantor->y = my_map->height - 1;
@@ -54,7 +56,7 @@ static void eject_backward(trantor_t *trantor, global_map_t *my_map)
     eject_backward_two(trantor, my_map);
 }
 
-static bool eject(trantor_t **trantors,trantor_t *trantor,
+bool eject(trantor_t **trantors,trantor_t *trantor,
     global_map_t *my_map)
 {
     int count = 0;

@@ -5,8 +5,8 @@
 ** Header for server network
 */
 
-#ifndef MYTEAMS_SERVER_NETWORK_H
-    #define MYTEAMS_SERVER_NETWORK_H
+#ifndef SERVER_NETWORK_H
+    #define SERVER_NETWORK_H
 
     #include "args_parsing.h"
     #include "map_container.h"
@@ -23,8 +23,10 @@
     #include <arpa/inet.h>
 
     #define MAX_CONNECTIONS 1000
+    #define CMD_BUFFER_SIZE 11
 
     typedef struct global_map_s global_map_t;
+    typedef struct command_s command_t;
 
     enum cl_type {
         UNDEFINED,
@@ -36,11 +38,11 @@
         int fd;
         char *input;
         char *output;
-        char *uuid;
         char *username;
         char *team_name;
         int is_init;
-        size_t time_unit;
+        size_t time_units;
+        command_t *cmd_queue[CMD_BUFFER_SIZE];
         enum cl_type type;
     } client_t;
 
@@ -55,11 +57,12 @@
         size_t last_time_unit;
     } data_t;
 
-    typedef struct command_s {
+    struct command_s {
         char *name;
         int (*func)(data_t *data, char **args);
         size_t time_units;
-    } command_t;
+        char **args;
+    };
 
     int launch_server(zappy_arg_t *zappy_args);
     void init_single_client(client_t **client);
@@ -67,18 +70,27 @@
     client_t **init_clients(void);
     void close_clients(client_t **clients);
     void select_clients(struct sockaddr_in *addr, int server_fd, data_t *data);
+    void handle_quit(client_t *client);
+
+    // /network/write_to_client.c
     void add_output(client_t **client, const char *msg);
-    void broadcast_uuid(client_t **clients, const char *uuid, const char *msg);
-    void broadcast_everyone(client_t **clients, const char *msg);
+    void broadcast_ai(client_t **clients, const char *msg);
+    void broadcast_gui(client_t **clients, const char *msg);
+
     void welcome_selected_client(struct sockaddr *addr, int server_fd,
     client_t **clients);
     void read_selected_client(data_t *data);
     void write_to_selected_client(client_t **client);
-    client_t **get_clients_by_uuid(client_t **clients, char *uuid);
 
     // calc_time.c
     size_t time_to_unit(const struct timeval time, const size_t freq);
     size_t curr_time_to_unit(const size_t freq);
     void update_time(data_t *data);
 
-#endif /* MYTEAMS_SERVER_NETWORK_H */
+    // /app/map/update_map.c
+    void update_map(data_t *data);
+
+    // /app/trantors/trantors_life.c
+    void update_life(data_t *data);
+
+#endif /* SERVER_NETWORK_H */

@@ -76,7 +76,7 @@ zappy_arg_t args_parser(int argc, char **argv);
         }
 
     #define PARSE_DEBUG_ARG \
-        if (strcmp(argv[i], "-d") == 0) { \
+        if (strcmp(argv[i], "-debug") == 0) { \
                 zappy_arg_v.debug = 1; \
                 i++; \
         }

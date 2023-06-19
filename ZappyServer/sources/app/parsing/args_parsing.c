@@ -20,6 +20,7 @@ static void print_help(void)
     printf("\tnameX\tis the name of the team X\n");
     printf("\tclientsNb\tis the number of authorized clients per team\n");
     printf("\tfreq\tis the reciprocal of time unit for execution of actions\n");
+    printf("\tdebug\tis the debug mode\n");
 }
 
 void handle_names(zappy_arg_t *zappy_arg_v, int argc, char **argv, int i)

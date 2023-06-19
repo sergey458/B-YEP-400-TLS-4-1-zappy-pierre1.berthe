@@ -78,6 +78,7 @@ static void manage_client_commands(data_t *data)
         client->time_units = 0;
         return;
     }
+    client->time_units += data->add_time_unit;
     for (const command_t *command = client->cmd_queue[0]; client->cmd_queue[0] != NULL; command = client->cmd_queue[0]) {
         if (client->time_units < command->time_units) {
             break;

@@ -10,6 +10,7 @@ SRC			=	$(addprefix sources/,							\
 				app/parsing/args_parsing.c						\
 				app/map/create_map.c							\
 				app/map/fill_map.c								\
+				app/map/update_map.c							\
 				app/trantors/trantors_eject.c					\
 				app/trantors/trantors_elevate_level.c			\
 				app/trantors/trantors_elevate.c					\

@@ -52,6 +52,7 @@ static void listen_to_inputs(struct sockaddr_in *addr, int server_fd,
     data = init_data(zappy_args);
     while (1) {
         update_time(data);
+        update_map(data);
         select_clients(addr, server_fd, data);
         manage_clients_commands(data);
         // TODO check if the game is over

@@ -82,4 +82,7 @@
     size_t curr_time_to_unit(const size_t freq);
     void update_time(data_t *data);
 
+    // /app/map/update_map.c
+    void update_map(data_t *data);
+
 #endif /* SERVER_NETWORK_H */

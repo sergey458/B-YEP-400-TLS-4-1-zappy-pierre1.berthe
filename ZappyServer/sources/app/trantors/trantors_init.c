@@ -5,6 +5,7 @@
 ** trantors
 */
 
+#include <stdbool.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include "trantors.h"
@@ -23,6 +24,7 @@ void free_trantors(trantor_t **trantors, int clientsNb)
 static void init_trantors(zappy_arg_t *zappy, trantor_t **trantors)
 {
     for (int i = 0; i < zappy->clientsNb; i++) {
+        trantors[i]->isEgg = true;
         trantors[i]->x = rand() % zappy->width;
         trantors[i]->y = rand() % zappy->height;
         trantors[i]->orientation = rand() % 4;

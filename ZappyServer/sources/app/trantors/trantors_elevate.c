@@ -1,0 +1,88 @@
+/*
+** EPITECH PROJECT, 2023
+** B-YEP-400-TLS-4-1-zappy-pierre1.berthe
+** File description:
+** trantors_elevate
+*/
+
+#include <stdlib.h>
+#include <stdio.h>
+#include <stdbool.h>
+#include "trantors.h"
+#include "args_parsing.h"
+#include "macro.h"
+#include "map_container.h"
+
+int elevate_level_two(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile)
+{
+    if (trantor->level == 1 && nb_players_on_tile != 1 &&
+    map->map[trantor->x][trantor->y]->linemate < 1) {
+        return -1;
+    }
+    for (int i = 0; i < map->nb_clients; i++) {
+        if (trantors[i] == NULL)
+            continue;
+        if (trantor->y == trantors[i]->y && trantor->x == trantors[i]->x
+        && trantors[i]->level == trantor->level) {
+            trantors[i]->level++;
+        }
+    }
+    return 2;
+}
+
+int elevate_level_three(trantor_t **trantors,
+    trantor_t *trantor, global_map_t *map, int nb_players_on_tile)
+{
+    if (trantor->level == 2 && nb_players_on_tile != 2 &&
+    map->map[trantor->x][trantor->y]->linemate < 1 &&
+    map->map[trantor->x][trantor->y]->deraumere < 1 &&
+    map->map[trantor->x][trantor->y]->sibur < 1) {
+        return -1;
+    }
+
+    for (int i = 0; i < map->nb_clients; i++) {
+        if (trantors[i] == NULL)
+            continue;
+        if (trantor->y == trantors[i]->y && trantor->x == trantors[i]->x
+        && trantors[i]->level == trantor->level) {
+            trantors[i]->level++;
+        }
+    }
+    return 3;
+}
+
+int elevate_two(trantor_t **trantors, trantor_t *trantor, global_map_t *map,
+    int nb_players_on_tile)
+{
+    if (trantor->level == 1)
+        return elevate_level_two(trantors, trantor, map, nb_players_on_tile);
+    if (trantor->level == 2)
+        return elevate_level_three(trantors, trantor, map, nb_players_on_tile);
+    if (trantor->level == 3)
+        return elevate_level_four(trantors, trantor, map, nb_players_on_tile);
+    if (trantor->level == 4)
+        return elevate_level_five(trantors, trantor, map, nb_players_on_tile);
+    if (trantor->level == 5)
+        return elevate_level_six(trantors, trantor, map, nb_players_on_tile);
+    if (trantor->level == 6)
+        return elevate_level_seven(trantors, trantor, map, nb_players_on_tile);
+    if (trantor->level == 7)
+        return elevate_level_height(trantors, trantor, map, nb_players_on_tile);
+    return -1;
+}
+
+int elevate(trantor_t **trantors, trantor_t *trantor, global_map_t *map)
+{
+    int nb_players_on_tile = 0;
+
+    for (int i = 0; i < map->nb_clients; i++) {
+        if (trantors[i] == NULL)
+            continue;
+        if (trantor->y == trantors[i]->y && trantor->x == trantors[i]->x
+        && trantors[i]->level == trantor->level) {
+            nb_players_on_tile++;
+        }
+    }
+    return elevate_two(trantors, trantor, map, nb_players_on_tile);
+}

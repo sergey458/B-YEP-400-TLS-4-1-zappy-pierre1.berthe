@@ -13,14 +13,14 @@
 
 void add_output(client_t **client, const char *msg)
 {
-    (*client)->output = concat_str((*client)->output, msg);
+    concat_str(&((*client)->output), msg);
 }
 
 void broadcast_uuid(client_t **clients, const char *uuid, const char *msg)
 {
     for (int i = 0; i < MAX_CONNECTIONS; i++) {
         if (clients[i]->fd != -1 && !strcmp(clients[i]->uuid, uuid)) {
-            clients[i]->output = concat_str(clients[i]->output, msg);
+            concat_str(&(clients[i]->output), msg);
         }
     }
 }
@@ -29,7 +29,7 @@ void broadcast_everyone(client_t **clients, const char *msg)
 {
     for (int i = 0; i < MAX_CONNECTIONS; i++) {
         if (clients[i]->fd != -1 && clients[i]->uuid != NULL) {
-            clients[i]->output = concat_str(clients[i]->output, msg);
+            concat_str(&(clients[i]->output), msg);
         }
     }
 }

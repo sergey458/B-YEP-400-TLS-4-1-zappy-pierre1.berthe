@@ -5,10 +5,10 @@
 ** fill_map
 */
 
-#include "../../includes/map_container.h"
-#include "../../includes/args_parsing.h"
 #include <math.h>
 #include <stdlib.h>
+#include "map_container.h"
+#include "args_parsing.h"
 
 static void fill_food_linemate(global_map_t *my_map, int food,
     int linemate)
@@ -77,7 +77,8 @@ static void fill_thystame(global_map_t *my_map,
     }
 }
 
-void fill_map(global_map_t *my_map) {
+void fill_map(global_map_t *my_map)
+{
     int food = ceil(my_map->width * my_map->height * FOOD_DENSITY);
     int linemate = ceil(my_map->width * my_map->height * LINEMATE_DENSITY);
     int deraumere = ceil(my_map->width * my_map->height * DERAUMERE_DENSITY);

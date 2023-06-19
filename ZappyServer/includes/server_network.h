@@ -8,9 +8,13 @@
 #ifndef MYTEAMS_SERVER_NETWORK_H
     #define MYTEAMS_SERVER_NETWORK_H
 
+    #include "args_parsing.h"
+    #include "map_container.h"
+    #include "trantors.h"
     #include <stdio.h>
     #include <stdlib.h>
     #include <string.h>
+    #include <sys/time.h>
     #include <unistd.h>
     #include <sys/socket.h>
     #include <sys/select.h>
@@ -20,28 +24,44 @@
 
     #define MAX_CONNECTIONS 1000
 
+    typedef struct global_map_s global_map_t;
+
+    enum cl_type {
+        UNDEFINED,
+        GRAPHIC,
+        AI
+    };
+
     typedef struct client_s {
         int fd;
-        char *username;
-        char *uuid;
         char *input;
         char *output;
-        char *team_uuid;
-        char *channel_uuid;
-        char *thread_uuid;
+        char *uuid;
+        char *username;
+        char *team_name;
+        int is_init;
+        size_t time_unit;
+        enum cl_type type;
     } client_t;
 
     typedef struct data_s {
         int current_client_index;
         client_t **clients;
+        trantor_t **trantors;
+        char **teams;
+        int team_cli_nbr;
+        global_map_t *map;
+        size_t add_time_unit;
+        size_t last_time_unit;
     } data_t;
 
-    typedef struct instruction_s {
+    typedef struct command_s {
         char *name;
         int (*func)(data_t *data, char **args);
-    } instruction_t;
+        size_t time_units;
+    } command_t;
 
-    int launch_server(unsigned int port);
+    int launch_server(zappy_arg_t *zappy_args);
     void init_single_client(client_t **client);
     void close_single_client(client_t *client);
     client_t **init_clients(void);
@@ -55,5 +75,10 @@
     void read_selected_client(data_t *data);
     void write_to_selected_client(client_t **client);
     client_t **get_clients_by_uuid(client_t **clients, char *uuid);
+
+    // calc_time.c
+    size_t time_to_unit(const struct timeval time, const size_t freq);
+    size_t curr_time_to_unit(const size_t freq);
+    void update_time(data_t *data);
 
 #endif /* MYTEAMS_SERVER_NETWORK_H */

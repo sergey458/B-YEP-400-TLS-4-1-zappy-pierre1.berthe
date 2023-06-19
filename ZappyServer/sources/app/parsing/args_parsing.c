@@ -5,20 +5,27 @@
 ** main.c
 */
 
-#include "args_parsing.h"
 #include <stdio.h>
+#include <string.h>
+#include "args_parsing.h"
+#include "utils.h"
 
-void free_array(char **array)
+static void print_help(void)
 {
-    for (int i = 0; array[i] != NULL; i++)
-        free(array[i]);
-    free(array);
+    printf("USAGE: ./zappy_server -p port -x width -y height" \
+        " -n name1 name2 ... -c clientsNb -f freq\n");
+    printf("\tport\tis the port number\n");
+    printf("\twidth\tis the width of the world\n");
+    printf("\theight\tis the height of the world\n");
+    printf("\tnameX\tis the name of the team X\n");
+    printf("\tclientsNb\tis the number of authorized clients per team\n");
+    printf("\tfreq\tis the reciprocal of time unit for execution of actions\n");
 }
 
 void handle_names(zappy_arg_t *zappy_arg_v, int argc, char **argv, int i)
 {
     if (zappy_arg_v->names != NULL)
-        free_array(zappy_arg_v->names);
+        free_word_array(zappy_arg_v->names);
     zappy_arg_v->names = malloc(sizeof(char *) * (argc - i));
     int j = 0;
     for (; argv[i + j + 1] != NULL; j++) {
@@ -37,7 +44,7 @@ void handle_names(zappy_arg_t *zappy_arg_v, int argc, char **argv, int i)
 
 zappy_arg_t zappy_arg_init(int argc, char **argv)
 {
-    zappy_arg_t zappy_arg_v = {0, 0, 0, NULL, 0, 0, 0};
+    zappy_arg_t zappy_arg_v = {0, 0, 0, NULL, 0, 100, 0};
 
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "-p") == 0)
@@ -54,11 +61,16 @@ zappy_arg_t zappy_arg_init(int argc, char **argv)
             handle_names(&zappy_arg_v, argc, argv, i);
         if (strcmp(argv[i], "-debug") == 0)
             zappy_arg_v.debug = 1;
+        if (strcmp(argv[i], "--help") == 0) {
+            print_help();
+            exit(0);
+        }
     }
     return (zappy_arg_v);
 }
 
-void print_zappy_arg(zappy_arg_t zappy_arg_v) {
+void print_zappy_arg(zappy_arg_t zappy_arg_v)
+{
     printf("port: %d\n", zappy_arg_v.port);
     printf("width: %d\n", zappy_arg_v.width);
     printf("height: %d\n", zappy_arg_v.height);
@@ -76,5 +88,9 @@ zappy_arg_t args_parser(int argc, char **argv)
     zappy_arg_t zappy_arg_v = zappy_arg_init(argc, argv);
     if (zappy_arg_v.debug == 1)
         print_zappy_arg(zappy_arg_v);
+    if (zappy_arg_v.port == 0 || zappy_arg_v.width == 0 ||
+        zappy_arg_v.height == 0 || zappy_arg_v.clientsNb == 0 ||
+        zappy_arg_v.freq == 0 || zappy_arg_v.names == NULL)
+        exit(84);
     return (zappy_arg_v);
 }

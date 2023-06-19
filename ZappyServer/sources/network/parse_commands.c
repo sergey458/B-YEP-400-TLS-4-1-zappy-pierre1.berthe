@@ -38,7 +38,7 @@ static int handle_new_client(data_t *data)
         client->is_init = 1;
         return 0;
     }
-    if (does_team_exist(client->team_name, data)) {
+    if (does_team_exist(client->input, data)) {
         printf("New AI client\n");
         client->type = AI;
         client->team_name = strdup(client->input);

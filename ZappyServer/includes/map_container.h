@@ -18,6 +18,7 @@
     #define PHIRAS_DENSITY 0.08
     #define THYSTAME_DENSITY 0.05
     #define MAP_SPAWN_DELAY 20
+    #define FOOD_TU 126
 
 typedef enum food_type_e {
     FOOD,

@@ -11,6 +11,7 @@
     #include "map_container.h"
     #include "args_parsing.h"
     #include <stdbool.h>
+#include <stddef.h>
 
 typedef struct trantor_s {
     int x;
@@ -21,6 +22,7 @@ typedef struct trantor_s {
     char *team;
     int isEgg;
     int isIncanting;
+    size_t life_tu;
     enum {NORTH, EAST, SOUTH, WEST} orientation;
 } trantor_t;
 

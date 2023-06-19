@@ -37,6 +37,7 @@ static void init_trantors(zappy_arg_t *zappy, trantor_t **trantors)
         trantors[i]->inventory[5] = 0;
         trantors[i]->inventory[6] = 0;
         trantors[i]->isIncanting = false;
+        trantors[i]->life_tu = 0;
     }
 }
 

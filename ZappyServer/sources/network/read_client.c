@@ -16,6 +16,10 @@ const unsigned int size)
 {
     char *clean_cmd = NULL;
 
+    if (size < 2) {
+        concat_str(&((*client)->input), "\n");
+        return;
+    }
     clean_cmd = strdup(cmd);
     if (clean_cmd[size - 1] == '\n')
         clean_cmd[size - 1] = '\0';

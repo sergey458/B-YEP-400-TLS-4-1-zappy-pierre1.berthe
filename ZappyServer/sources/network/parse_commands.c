@@ -60,6 +60,8 @@ int parse_command(data_t *data)
     int status = -1;
     client_t *client = data->clients[data->current_client_index];
 
+    if (client->input == NULL)
+        return -1;
     command_name = strtok(strdup(client->input), " ");
     if (strlen(client->input) > strlen(command_name))
         args = parse_words(client->input + strlen(command_name) + 1);

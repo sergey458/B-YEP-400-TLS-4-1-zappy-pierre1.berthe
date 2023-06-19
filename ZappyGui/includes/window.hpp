@@ -11,7 +11,7 @@
 #include <raylib.h>
 #include <iostream>
 
-namespace Zappy_gui
+namespace ZappyGui
 {
     class Window {
         public:

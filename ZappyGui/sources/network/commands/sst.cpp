@@ -5,22 +5,25 @@
 ** sst
 */
 
-#include "gui_struct.hpp"
+#include "graphic.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 
-
-// Time unit change ???
-void gui_struct::dep_sst(int time_unit)
+namespace ZappyGui
 {
-    this->time_unit = time_unit;
-}
-
-void gui_struct::command_sst(std::string args)
-{
-    if (isStringPosInt(args) == false) {
-        std::cerr << "Error: sst: bad arguments" << std::endl;
-        return;
+    // Time unit change ???
+    void Graphic::dep_sst(int time_unit)
+    {
+        this->time_unit = time_unit;
     }
 
-    this->dep_sst(std::stoi(args));
+    int Graphic::command_sst(std::string args, TransmissionDesc &server_data)
+    {
+        if (isStringPosInt(args) == false) {
+            std::cerr << "Error: sst: bad arguments" << std::endl;
+            return 0;
+        }
+
+        this->dep_sst(std::stoi(args));
+        return 0;
+    }
 }

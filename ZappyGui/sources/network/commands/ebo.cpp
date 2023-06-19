@@ -5,27 +5,30 @@
 ** ebo
 */
 
-#include "gui_struct.hpp"
+#include "graphic.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 
-
-// Player connected to egg
-// So it's now a trantor ? or still egg status ?
-void gui_struct::dep_ebo(int egg_nb)
+namespace ZappyGui
 {
-    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
-        if (trantor->number == egg_nb) {
-            this->change_trantor_status(egg_nb, BASIC);
+    // Player connected to egg
+    // So it's now a trantor ? or still egg status ?
+    void Graphic::dep_ebo(int egg_nb)
+    {
+        for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+            if (trantor->number == egg_nb) {
+                this->change_trantor_status(egg_nb, BASIC);
+            }
         }
     }
-}
 
-void gui_struct::command_ebo(std::string args)
-{
-    if (isStringPosInt(args) == false) {
-        std::cerr << "Error: ebo: bad arguments" << std::endl;
-        return;
+    int Graphic::command_ebo(std::string args, TransmissionDesc &server_data)
+    {
+        if (isStringPosInt(args) == false) {
+            std::cerr << "Error: ebo: bad arguments" << std::endl;
+            return 0;
+        }
+
+        this->dep_ebo(std::stoi(args));
+        return 0;
     }
-
-    this->dep_ebo(std::stoi(args));
 }

@@ -8,7 +8,7 @@
 #include <raylib.h>
 #include "map.hpp"
 
-namespace Zappy_gui
+namespace ZappyGui
 {
     Map::Map(int mapSize, int mapY)
     {

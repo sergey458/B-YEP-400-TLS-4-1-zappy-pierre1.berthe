@@ -38,6 +38,7 @@ namespace ZappyGui
         if (FD_ISSET(_serverTransmission.fd, &write_fd_set)) {
             write_outputs(_serverTransmission);
         }
+        _gui.update();
         return status;
     }
 }

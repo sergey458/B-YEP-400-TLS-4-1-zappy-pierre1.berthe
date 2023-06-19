@@ -7,7 +7,7 @@
 
 #include "cube.hpp"
 
-namespace Zappy_gui
+namespace ZappyGui
 {
     Cube::Cube(float cubeX, float cubeY, float cubeZ, float cubeWidth, float cubeHeight, float cubeLength, Color cubeColor)
     {

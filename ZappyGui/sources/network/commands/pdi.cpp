@@ -5,26 +5,29 @@
 ** pdi
 */
 
-#include "gui_struct.hpp"
+#include "graphic.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 
-
-// The trantor nb is dead
-void gui_struct::dep_pdi(int nb)
+namespace ZappyGui
 {
-    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
-        if (trantor->number == nb) {
-            trantor->is_alive = false;
+    // The trantor nb is dead
+    void Graphic::dep_pdi(int nb)
+    {
+        for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+            if (trantor->number == nb) {
+                trantor->is_alive = false;
+            }
         }
     }
-}
 
-void gui_struct::command_pdi(std::string args)
-{
-    if (isStringPosInt(args) == false) {
-        std::cerr << "Error: pdi: bad arguments" << std::endl;
-        return;
+    int Graphic::command_pdi(std::string args, TransmissionDesc &server_data)
+    {
+        if (isStringPosInt(args) == false) {
+            std::cerr << "Error: pdi: bad arguments" << std::endl;
+            return 0;
+        }
+
+        this->dep_pdi(std::stoi(args));
+        return 0;
     }
-
-    this->dep_pdi(std::stoi(args));
 }

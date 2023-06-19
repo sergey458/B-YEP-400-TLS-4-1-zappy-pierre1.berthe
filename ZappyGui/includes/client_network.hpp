@@ -8,6 +8,7 @@
 #ifndef CLIENT_NETWORK_H
     #define CLIENT_NETWORK_H
 
+    #include "graphic.hpp"
     #include <stdio.h>
     #include <stdlib.h>
     #include <string.h>
@@ -18,10 +19,12 @@
     #include <netinet/in.h>
     #include <arpa/inet.h>
     #include <string>
-
+    #include <memory>
 
 namespace ZappyGui
 {
+    class Graphic;
+
     struct TransmissionDesc {
         int fd;
         std::string input;
@@ -51,6 +54,7 @@ namespace ZappyGui
         private:
             TransmissionDesc _serverTransmission;
             bool _isHandshakeDone = false;
+            Graphic _gui;
     };
 }
 

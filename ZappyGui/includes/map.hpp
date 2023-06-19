@@ -10,7 +10,7 @@
 
 #include <raylib.h>
 
-namespace Zappy_gui
+namespace ZappyGui
 {
     class Map {
         public:

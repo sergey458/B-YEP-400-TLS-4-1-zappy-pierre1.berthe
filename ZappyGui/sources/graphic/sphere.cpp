@@ -7,7 +7,7 @@
 
 #include "sphere.hpp"
 
-namespace Zappy_gui
+namespace ZappyGui
 {
     Sphere::Sphere(float sphereX, float sphereY, float sphereZ, float sphereRadius, Color sphereColor)
     {

@@ -5,26 +5,29 @@
 ** edi
 */
 
-#include "gui_struct.hpp"
+#include "graphic.hpp"
 #include "../../../includes/isStringPosInt.hpp"
-  
 
-// Death of an egg
-void gui_struct::dep_edi(int egg_nb)
+namespace ZappyGui
 {
-    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
-        if (trantor->number == egg_nb) {
-            trantor->is_alive = false;
+    // Death of an egg
+    void Graphic::dep_edi(int egg_nb)
+    {
+        for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+            if (trantor->number == egg_nb) {
+                trantor->is_alive = false;
+            }
         }
     }
-}
 
-void gui_struct::command_edi(std::string args)
-{
-    if (isStringPosInt(args) == false) {
-        std::cerr << "Error: edi: bad arguments" << std::endl;
-        return;
+    int Graphic::command_edi(std::string args, TransmissionDesc &server_data)
+    {
+        if (isStringPosInt(args) == false) {
+            std::cerr << "Error: edi: bad arguments" << std::endl;
+            return 0;
+        }
+
+        this->dep_edi(std::stoi(args));
+        return 0;
     }
-
-    this->dep_edi(std::stoi(args));
 }

@@ -7,7 +7,7 @@
 
 #include "window.hpp"
 
-namespace Zappy_gui
+namespace ZappyGui
 {
     Window::Window(int screenWidth, int screenHeight, const char *title)
     {

@@ -12,7 +12,7 @@
 #include <iostream>
 #include <vector>
 
-namespace Zappy_gui
+namespace ZappyGui
 {
     class Camera {
         public:

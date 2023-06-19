@@ -7,10 +7,13 @@
 
 #include "../../../includes/isStringPosInt.hpp"
 
-bool isStringPosInt(std::string str)
+namespace ZappyGui
 {
-    for (int i = 0; i < str.length(); i++)
-        if (isdigit(str[i]) == false)
-            return false;
-    return true;
+    bool isStringPosInt(std::string str)
+    {
+        for (int i = 0; i < str.length(); i++)
+            if (isdigit(str[i]) == false)
+                return false;
+        return true;
+    }
 }

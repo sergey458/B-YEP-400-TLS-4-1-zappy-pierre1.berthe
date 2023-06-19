@@ -5,11 +5,15 @@
 ** seg
 */
 
-#include "gui_struct.hpp"
+#include "graphic.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 
-void gui_struct::command_seg(std::string args)
+namespace ZappyGui
 {
-    (void)args;
-    this->is_end = true;
+    int Graphic::command_seg(std::string args, TransmissionDesc &server_data)
+    {
+        (void)args;
+        this->is_end = true;
+        return 0;
+    }
 }

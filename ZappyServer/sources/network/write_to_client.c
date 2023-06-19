@@ -16,11 +16,20 @@ void add_output(client_t **client, const char *msg)
     concat_str(&((*client)->output), msg);
 }
 
-void broadcast_everyone(client_t **clients, const char *msg)
+void broadcast_ai(client_t **clients, const char *msg)
 {
     for (int i = 0; i < MAX_CONNECTIONS; i++) {
-        if (clients[i]->fd != -1) {
-            concat_str(&(clients[i]->output), msg);
+        if (clients[i]->fd != -1 && clients[i]->type == AI) {
+            add_output(&(clients[i]), msg);
+        }
+    }
+}
+
+void broadcast_gui(client_t **clients, const char *msg)
+{
+    for (int i = 0; i < MAX_CONNECTIONS; i++) {
+        if (clients[i]->fd != -1 && clients[i]->type == GRAPHIC) {
+            add_output(&(clients[i]), msg);
         }
     }
 }

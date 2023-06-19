@@ -23,7 +23,7 @@
     #include <arpa/inet.h>
 
     #define MAX_CONNECTIONS 1000
-    #define CMD_BUFFER_SIZE 10
+    #define CMD_BUFFER_SIZE 11
 
     typedef struct global_map_s global_map_t;
     typedef struct command_s command_t;
@@ -81,5 +81,11 @@
     size_t time_to_unit(const struct timeval time, const size_t freq);
     size_t curr_time_to_unit(const size_t freq);
     void update_time(data_t *data);
+
+    // /app/map/update_map.c
+    void update_map(data_t *data);
+
+    // /app/trantors/trantors_life.c
+    void update_life(data_t *data);
 
 #endif /* SERVER_NETWORK_H */

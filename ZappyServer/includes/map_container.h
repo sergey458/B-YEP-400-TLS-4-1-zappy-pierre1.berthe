@@ -17,6 +17,7 @@
     #define MENDIANE_DENSITY 0.1
     #define PHIRAS_DENSITY 0.08
     #define THYSTAME_DENSITY 0.05
+    #define MAP_SPAWN_DELAY 20
 
 typedef enum food_type_e {
     FOOD,
@@ -52,6 +53,7 @@ typedef struct global_map_s {
     int height;
     int nb_clients;
     map_box_t ***map;
+    size_t spawn_time_units;
 } global_map_t;
 
 global_map_t *create_map(zappy_arg_t *zappy_arg_v);

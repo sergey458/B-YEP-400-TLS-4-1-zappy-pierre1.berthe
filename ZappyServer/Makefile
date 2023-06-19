@@ -10,6 +10,7 @@ SRC			=	$(addprefix sources/,							\
 				app/parsing/args_parsing.c						\
 				app/map/create_map.c							\
 				app/map/fill_map.c								\
+				app/map/update_map.c							\
 				app/trantors/trantors_eject.c					\
 				app/trantors/trantors_elevate_level.c			\
 				app/trantors/trantors_elevate.c					\
@@ -22,6 +23,7 @@ SRC			=	$(addprefix sources/,							\
 				app/trantors/trantors_broadcast_two.c			\
 				app/trantors/trantors_vision.c					\
 				app/trantors/trantors_vision_two.c				\
+				app/trantors/trantors_life.c 					\
         		network/ai_communication/parse_commands.c 		\
 				network/ai_communication/commands/broadcast.c 	\
 				network/ai_communication/commands/connect_nbr.c \

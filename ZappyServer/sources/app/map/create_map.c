@@ -47,6 +47,7 @@ void alloc_map(global_map_t *my_map)
     my_map->total_mendiane = 0;
     my_map->total_phiras = 0;
     my_map->total_thystame = 0;
+    my_map->spawn_time_units = 0;
     fill_map(my_map);
 }
 

@@ -96,6 +96,8 @@ zappy_arg_t args_parser(int argc, char **argv);
         zappy_arg_v.names[0] = strdup(BASE_TEAM_NAME_1); \
         zappy_arg_v.names[1] = strdup(BASE_TEAM_NAME_2); \
         zappy_arg_v.names[2] = strdup(BASE_TEAM_NAME_3); \
-        zappy_arg_v.names[3] = strdup(BASE_TEAM_NAME_4);
+        zappy_arg_v.names[3] = strdup(BASE_TEAM_NAME_4); \
+        zappy_arg_v.names[4] = NULL;
+
 
 #endif // !_HEADER_H_

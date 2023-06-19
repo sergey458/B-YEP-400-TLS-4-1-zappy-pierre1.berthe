@@ -5,8 +5,8 @@
 ** gui_struct
 */
 
-#include "gui_struct.hpp"
-#include "gui_struct_define.hpp"
+#include "../includes/gui_struct.hpp"
+#include "../includes/gui_struct_define.hpp"
 
 gui_struct::gui_struct() : window_(1300, 800, "Zappy"), text_("Hello World"), camera_(10, 10, 10, 0, 0, 0, 0, 1, 0, 0, 45, 0), map_(10, 10)
 {
@@ -15,6 +15,10 @@ gui_struct::gui_struct() : window_(1300, 800, "Zappy"), text_("Hello World"), ca
     
     int time_unit = 0;
     bool is_end = false;
+    blue_team_name = "";
+    red_team_name = "";
+    lightgray_team_name = "";
+    yellow_team_name = "";
 }
 
 int gui_struct::count_trantor_on_case(int x, int z)
@@ -76,31 +80,48 @@ void gui_struct::create_item(int x, int z, Color item_type)
 {
     float pseudo_random_value = 0.2;
     float extra_y = 0.0;
+    TypeItem typeItem = food;
 
     extra_y = (this->count_item_on_case(x, z, item_type) * pseudo_random_value);
 
     Zappy_gui::Sphere item(x, ITEM_Y + extra_y, z, ITEM_RADIUS, item_type);
 
-    if (compare_color(item_type, FOOD))
+    if (compare_color(item_type, FOOD)) {
         item = Zappy_gui::Sphere(x + FOOD_X, ITEM_Y + extra_y, z + FOOD_Z, ITEM_RADIUS, item_type);
-    else if (compare_color(item_type, LINEMATE))
+        typeItem = food;
+    }
+    else if (compare_color(item_type, LINEMATE)) {
         item = Zappy_gui::Sphere(x + LINEMATE_X, ITEM_Y + extra_y, z + LINEMATE_Z, ITEM_RADIUS, item_type);
-    else if (compare_color(item_type, DERAUMERE))
+        typeItem = linemate;
+    }
+    else if (compare_color(item_type, DERAUMERE)) {
         item = Zappy_gui::Sphere(x + DERAUMERE_X, ITEM_Y + extra_y, z + DERAUMERE_Z, ITEM_RADIUS, item_type);
-    else if (compare_color(item_type, SIBUR))
+        typeItem = deraumere;
+    }
+    else if (compare_color(item_type, SIBUR)) {
         item = Zappy_gui::Sphere(x + SIBUR_X, ITEM_Y + extra_y, z + SIBUR_Z, ITEM_RADIUS, item_type);
-    else if (compare_color(item_type, MENDIANE))
+        typeItem = sibur;
+    }
+    else if (compare_color(item_type, MENDIANE)) {
         item = Zappy_gui::Sphere(x + MENDIANE_X, ITEM_Y + extra_y, z + MENDIANE_Z, ITEM_RADIUS, item_type);
-    else if (compare_color(item_type, PHIRAS))
+        typeItem = mendiane;
+    }
+    else if (compare_color(item_type, PHIRAS)) {
         item = Zappy_gui::Sphere(x + PHIRAS_X, ITEM_Y + extra_y, z + PHIRAS_Z, ITEM_RADIUS, item_type);
-    else if (compare_color(item_type, THYSTAME))
+        typeItem = phiras;
+    }
+    else if (compare_color(item_type, THYSTAME)) {
         item = Zappy_gui::Sphere(x + THYSTAME_X, ITEM_Y + extra_y, z + THYSTAME_Z, ITEM_RADIUS, item_type);
     else if (compare_color(item_type, EGG))
         item = Zappy_gui::Sphere(x + EGG_X, ITEM_Y + extra_y, z + EGG_Z, ITEM_RADIUS, item_type);
     else //Should never happen //But if if does happen it will be food under the map
+        typeItem = thystame;
+    }
+    else {//Should never happen //But if if does happen it will be food under the map
         item = Zappy_gui::Sphere(x, -1, z, ITEM_RADIUS, item_type);
+    }
 
-    item_t new_item = {x, z, item, item_type};
+    item_t new_item = {x, z, item, item_type, typeItem};
     this->items.push_back(new_item);
 }
 
@@ -115,24 +136,33 @@ void gui_struct::change_trantor_status(int nb, Color status_color)
 
 void gui_struct::change_trantor_orientation(int nb, int orientation)
 {
+    float pseudo_random_value = 0.7;
+    float extra_y = 0.0;
+
+
     for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
         if (trantor->number == nb) {
+            extra_y = ((this->count_trantor_on_case(trantor->x, trantor->y) - 1) * pseudo_random_value);
+
+            if (extra_y < 0) //Should never happen
+                extra_y = 0;
+
             if (orientation == NORTH) {
                 trantor->nose.cubeX = trantor->x + NOSE_X;
                 trantor->nose.cubeZ = trantor->y;
-                trantor->nose.cubeY = TRANTOR_Y;
+                trantor->nose.cubeY = TRANTOR_Y + extra_y;
             } if (orientation == EAST) {
                 trantor->nose.cubeX = trantor->x;
                 trantor->nose.cubeZ = trantor->y + NOSE_Z;
-                trantor->nose.cubeY = TRANTOR_Y;
+                trantor->nose.cubeY = TRANTOR_Y + extra_y;
             } if (orientation == SOUTH) {
                 trantor->nose.cubeX = trantor->x - NOSE_X;
                 trantor->nose.cubeZ = trantor->y;
-                trantor->nose.cubeY = TRANTOR_Y;
+                trantor->nose.cubeY = TRANTOR_Y + extra_y;
             } if (orientation == WEST) {
                 trantor->nose.cubeX = trantor->x;
                 trantor->nose.cubeZ = trantor->y - NOSE_Z;
-                trantor->nose.cubeY = TRANTOR_Y;
+                trantor->nose.cubeY = TRANTOR_Y + extra_y;
             }
         }
     }
@@ -172,6 +202,13 @@ int gui_struct::loop()
         this->draw_text();
         this->camera_.Stop3DMode();
         this->window_.StopDrawing();
+        if (debug == 50)
+            this->move_trantor(0, 7, 7);
+        if (debug == 100) {
+            move_trantor(0, 8, 8);
+            debug = 0;
+        }
+        debug++;
     }
     return 0;
 }
@@ -228,6 +265,29 @@ void gui_struct::draw_text()
             DrawText(this->text_to_draw[i].message.c_str(), 10, 10 + (i * 20), 20, BLACK);
         } else {
             this->text_to_draw.erase(this->text_to_draw.begin() + i);
+// In raylib z is y
+void gui_struct::move_trantor(int nb, int x, int z)
+{
+    float pseudo_random_value = 0.7;
+    float extra_y = 0.0;
+
+    extra_y = (this->count_trantor_on_case(x, z) * pseudo_random_value);
+
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        if (trantor->number == nb) {
+
+            trantor->x = x;
+            trantor->y = z;
+
+            change_trantor_orientation(nb, trantor->orientation);
+
+            trantor->body.cubeY = TRANTOR_Y + extra_y;
+            trantor->body.cubeX = x;
+            trantor->body.cubeZ = z;
+
+            trantor->status.cubeY = STATUS_Y + extra_y;
+            trantor->status.cubeX = x;
+            trantor->status.cubeZ = z;
         }
     }
 }

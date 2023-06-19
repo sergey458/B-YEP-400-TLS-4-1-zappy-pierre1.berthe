@@ -19,6 +19,16 @@
 #include "client_network.hpp"
 #include "gui_struct_define.hpp"
 
+enum TypeItem {
+    food,
+    linemate,
+    deraumere,
+    sibur,
+    mendiane,
+    phiras,
+    thystame
+};
+
 struct trantor{
     bool is_alive;
     int x;
@@ -38,6 +48,7 @@ struct item{
     int y;
     Zappy_gui::Sphere item;
     Color team_color;
+    TypeItem typeItem;
 } typedef item_t;
 
 struct text_message{
@@ -113,6 +124,25 @@ class gui_struct {
         void command_sbp(std::string args);
 
         void draw_text();
+        void move_trantor(int nb, int x, int y);
+        std::pair<int, int> set_msz(std::string args);
+        int set_bct(std::string args);
+        int set_tna(std::string args);
+        int set_pnw(std::string args);
+        int set_ppo(std::string args);
+        int set_plv(std::string args);
+        int set_pin(std::string args);
+        int set_pex(std::string args);
+        int set_pbc(std::string args);
+        int set_pic(std::string args);
+
+        std::vector<item> items;
+        std::vector<trantor> trantors;
+
+        std::string blue_team_name;
+        std::string red_team_name;
+        std::string lightgray_team_name;
+        std::string yellow_team_name;
 
     private:
         Zappy_gui::Window window_;
@@ -121,11 +151,6 @@ class gui_struct {
         Zappy_gui::Map map_;
 
         int Number_of_team;
-        std::string blue_team_name;
-        std::string red_team_name;
-        std::string lightgray_team_name;
-        std::string yellow_team_name;
-
         std::vector<trantor> trantors;
         std::vector<item> items;
         std::vector<text_message> text_to_draw;

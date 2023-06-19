@@ -18,7 +18,7 @@ typedef struct trantor_s {
     int level;
     int id;
     int inventory[7];
-    int team;
+    char *team;
     int isEgg;
     enum {NORTH, EAST, SOUTH, WEST} orientation;
 } trantor_t;

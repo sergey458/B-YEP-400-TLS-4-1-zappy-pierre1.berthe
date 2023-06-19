@@ -231,28 +231,3 @@ void gui_struct::draw_text()
         }
     }
 }
-
-// End of the game
-void gui_struct::command_seg(std::string team_name)
-{
-    this->is_end = true;
-}
-
-// Message to display
-void gui_struct::command_smg(std::string message)
-{
-    text_message new_text = {message, MESSAGE_DISPLAY_TIME};
-    this->text_to_draw.push_back(new_text);
-}
-
-//Unknown command
-void gui_struct::command_suc()
-{
-    ;
-}
-
-//Unknown command parameter
-void gui_struct::command_sbp()
-{
-    ;
-}

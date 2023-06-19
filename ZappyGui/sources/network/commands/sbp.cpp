@@ -5,3 +5,10 @@
 ** sbp
 */
 
+#include "gui_struct.hpp"
+
+// Not handled by the GUI
+void gui_struct::command_sbp(std::string args)
+{
+    (void)args;
+}

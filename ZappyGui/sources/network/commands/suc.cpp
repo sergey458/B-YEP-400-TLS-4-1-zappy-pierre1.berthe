@@ -4,3 +4,11 @@
 ** File description:
 ** suc
 */
+
+#include "gui_struct.hpp"
+
+// Not handled by the GUI
+void gui_struct::command_suc(std::string args)
+{
+    (void)args;
+}

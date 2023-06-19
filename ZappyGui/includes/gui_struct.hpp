@@ -107,10 +107,10 @@ class gui_struct {
         void dep_sgt(int time_unit);
         void command_sst(std::string args);
         void dep_sst(int time_unit);
-        void command_seg(std::string team_name);
-        void command_smg(std::string message);
-        void command_suc();
-        void command_sbp();
+        void command_seg(std::string args);
+        void command_smg(std::string args);
+        void command_suc(std::string args);
+        void command_sbp(std::string args);
 
         void draw_text();
 

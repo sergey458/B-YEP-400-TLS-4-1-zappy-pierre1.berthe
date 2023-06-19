@@ -5,3 +5,10 @@
 ** seg
 */
 
+#include "gui_struct.hpp"
+
+void gui_struct::command_seg(std::string args)
+{
+    (void)args;
+    this->is_end = true;
+}

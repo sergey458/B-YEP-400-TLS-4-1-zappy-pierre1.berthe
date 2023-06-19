@@ -44,27 +44,18 @@ void handle_names(zappy_arg_t *zappy_arg_v, int argc, char **argv, int i)
 
 zappy_arg_t zappy_arg_init(int argc, char **argv)
 {
-    zappy_arg_t zappy_arg_v = {0, 0, 0, NULL, 0, 100, 0};
+    zappy_arg_t zappy_arg_v = {BASE_PORT, BASE_WIDTH, BASE_HEIGHT, NULL, BASE_CLIENTS_NB, BASE_FREQ, 0};
+    INITIALIZE_NAMES_ARRAY
 
     for (int i = 1; i < argc; i++) {
-        if (strcmp(argv[i], "-p") == 0)
-            zappy_arg_v.port = atoi(argv[i + 1]);
-        if (strcmp(argv[i], "-x") == 0)
-            zappy_arg_v.width = atoi(argv[i + 1]);
-        if (strcmp(argv[i], "-y") == 0)
-            zappy_arg_v.height = atoi(argv[i + 1]);
-        if (strcmp(argv[i], "-c") == 0)
-            zappy_arg_v.clientsNb = atoi(argv[i + 1]);
-        if (strcmp(argv[i], "-f") == 0)
-            zappy_arg_v.freq = atoi(argv[i + 1]);
-        if (strcmp(argv[i], "-n") == 0)
-            handle_names(&zappy_arg_v, argc, argv, i);
-        if (strcmp(argv[i], "-debug") == 0)
-            zappy_arg_v.debug = 1;
-        if (strcmp(argv[i], "--help") == 0) {
-            print_help();
-            exit(0);
-        }
+        PARSE_PORT_ARG
+        PARSE_WIDTH_ARG
+        PARSE_HEIGHT_ARG
+        PARSE_CLIENT_NB_ARG
+        PARSE_FREQ_ARG
+        PARSE_TEAM_NAME_ARG
+        PARSE_GET_HELP
+        PARSE_DEBUG_ARG
     }
     return (zappy_arg_v);
 }

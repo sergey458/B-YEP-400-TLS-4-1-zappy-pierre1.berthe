@@ -85,4 +85,7 @@
     // /app/map/update_map.c
     void update_map(data_t *data);
 
+    // /app/trantors/trantors_life.c
+    void update_life(data_t *data);
+
 #endif /* SERVER_NETWORK_H */

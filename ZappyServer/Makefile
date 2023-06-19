@@ -23,6 +23,7 @@ SRC			=	$(addprefix sources/,							\
 				app/trantors/trantors_broadcast_two.c			\
 				app/trantors/trantors_vision.c					\
 				app/trantors/trantors_vision_two.c				\
+				app/trantors/trantors_life.c 					\
         		network/ai_communication/parse_commands.c 		\
 				network/ai_communication/commands/broadcast.c 	\
 				network/ai_communication/commands/connect_nbr.c \

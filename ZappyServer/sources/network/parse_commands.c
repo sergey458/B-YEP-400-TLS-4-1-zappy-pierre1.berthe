@@ -15,6 +15,7 @@
 #include "gui_commands.h"
 #include "ai_commands.h"
 #include "utils.h"
+#include "trantors.h"
 
 static int does_team_exist(char *team_name, data_t *data)
 {

@@ -10,7 +10,6 @@
 
     #include "args_parsing.h"
     #include "map_container.h"
-    #include "trantors.h"
     #include <stdio.h>
     #include <stdlib.h>
     #include <string.h>
@@ -27,6 +26,7 @@
 
     typedef struct global_map_s global_map_t;
     typedef struct command_s command_t;
+    typedef struct trantor_s trantor_t;
 
     enum cl_type {
         UNDEFINED,

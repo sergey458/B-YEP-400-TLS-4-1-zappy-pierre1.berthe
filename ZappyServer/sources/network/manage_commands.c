@@ -5,8 +5,10 @@
 ** manage_commands
 */
 
+#include <stdbool.h>
 #include "server_network.h"
 #include "utils.h"
+#include "trantors.h"
 
 void destroy_command(command_t *command)
 {

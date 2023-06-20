@@ -8,6 +8,7 @@
 #include "server_network.h"
 #include "utils.h"
 #include "commands.h"
+#include "trantors.h"
 
 static void cmd_eject_two(data_t *data)
 {

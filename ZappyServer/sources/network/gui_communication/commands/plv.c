@@ -8,6 +8,7 @@
 #include "server_network.h"
 #include "commands.h"
 #include "utils.h"
+#include "trantors.h"
 #include <stdio.h>
 
 int cmd_plv(data_t *data, char **args)

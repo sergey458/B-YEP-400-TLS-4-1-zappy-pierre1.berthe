@@ -7,6 +7,7 @@
 
 #include "server_network.h"
 #include "commands.h"
+#include "trantors.h"
 
 static char *inventory_to_string(int inventory[7])
 {

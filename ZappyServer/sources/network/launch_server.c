@@ -50,6 +50,7 @@ static void listen_to_inputs(struct sockaddr_in *addr, int server_fd,
     data_t *data = NULL;
 
     data = init_data(zappy_args);
+    update_time(data);
     while (1) {
         update_time(data);
         update_life(data);

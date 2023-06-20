@@ -7,7 +7,7 @@
 
 #include "text.hpp"
 
-namespace Zappy_gui
+namespace ZappyGui
 {
     Text::Text(std::string text)
     {

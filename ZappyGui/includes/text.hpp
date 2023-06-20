@@ -12,7 +12,7 @@
 #include <raylib.h>
 #include <string>
 
-namespace Zappy_gui
+namespace ZappyGui
 {
     class Text {
         public:

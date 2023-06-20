@@ -37,30 +37,32 @@ void gui_struct::create_trantor(int x, int z, std::string team_name, Color team_
     float pseudo_random_value = 0.7;
     float extra_y = 0.0;
 
-    extra_y = (this->count_trantor_on_case(x, z) * pseudo_random_value);
+    int height = 0;
+    height = this->count_trantor_on_case(x, z);
+    extra_y = (height * pseudo_random_value);
 
     Zappy_gui::Cube trantor(x, TRANTOR_Y + extra_y, z, TRANTOR_WIDTH, TRANTOR_HEIGHT, TRANTOR_LENGTH, team_color);
     Zappy_gui::Cube status(x, STATUS_Y + extra_y, z, STATUS_WIDTH, STATUS_HEIGHT, STATUS_LENGTH, EGG);
     //Change the nose to reflect the direction faced by the trantor
     if (orientation == NORTH) {
         Zappy_gui::Cube nose(x + NOSE_X, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color, height};
         this->trantors.push_back(new_trantor);
     } if (orientation == EAST) {
         Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z + NOSE_Z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color, height};
         this->trantors.push_back(new_trantor);
     } if (orientation == SOUTH) {
         Zappy_gui::Cube nose(x - NOSE_X, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color, height};
         this->trantors.push_back(new_trantor);
     } if (orientation == WEST) {
         Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z - NOSE_Z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color, height};
         this->trantors.push_back(new_trantor);
     } if (orientation == NO_ORIENTATION) {
         Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color, height};
         this->trantors.push_back(new_trantor);
     }
 }
@@ -141,7 +143,7 @@ void gui_struct::change_trantor_orientation(int nb, int orientation)
 
     for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
         if (trantor->number == nb) {
-            extra_y = ((this->count_trantor_on_case(trantor->x, trantor->y) - 1) * pseudo_random_value);
+            extra_y = (trantor->height * pseudo_random_value);
 
             if (extra_y < 0) //Should never happen
                 extra_y = 0;
@@ -167,9 +169,29 @@ void gui_struct::change_trantor_orientation(int nb, int orientation)
     }
 }
 
+void gui_struct::reset_trantor_height(int x, int z, int removed)
+{
+    float pseudo_random_value = 0.7;
+    float extra_y = 0.0;
+
+    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+        if (trantor->x == x && trantor->y == z && trantor->is_alive == true && trantor->height > removed) {
+            trantor->height--;
+            extra_y = (trantor->height * pseudo_random_value);
+            trantor->body.cubeY = TRANTOR_Y + extra_y;
+            trantor->body.cubeX = x;
+            trantor->body.cubeZ = z;
+
+            trantor->status.cubeY = STATUS_Y + extra_y;
+            trantor->status.cubeX = x;
+            trantor->status.cubeZ = z;
+            change_trantor_orientation(trantor->number, trantor->orientation);
+        }
+    }
+}
+
 int gui_struct::loop()
 {
-    int debug = 0;
     while (!WindowShouldClose()) {
         this->camera_.MoveCamera();
         this->camera_.CheckForRecentering();
@@ -191,23 +213,9 @@ int gui_struct::loop()
         for (auto item = this->items.begin(); item != this->items.end(); ++item) {
             item->item.Draw();
         }
-        if (debug == 20)
-            this->command_smg("Yo le s");
-        if (debug == 200)
-            this->command_smg("Hello World");
-        if (debug == 400)
-            this->command_smg("ratio fdp World");
-        debug++;
         this->draw_text();
         this->camera_.Stop3DMode();
         this->window_.StopDrawing();
-        if (debug == 50)
-            this->move_trantor(0, 7, 7);
-        if (debug == 100) {
-            move_trantor(0, 8, 8);
-            debug = 0;
-        }
-        debug++;
     }
     return 0;
 }
@@ -272,15 +280,22 @@ void gui_struct::move_trantor(int nb, int x, int z)
 {
     float pseudo_random_value = 0.7;
     float extra_y = 0.0;
+    int old_x = 0;
+    int old_z = 0;
+    int old_height = 0;
 
-    extra_y = (this->count_trantor_on_case(x, z) * pseudo_random_value);
+    int height = this->count_trantor_on_case(x, z);
+    extra_y = (height * pseudo_random_value);
 
     for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
         if (trantor->number == nb) {
-
+            old_height = trantor->height;
+            old_x = trantor->x;
+            old_z = trantor->y;
+            trantor->height = height;
             trantor->x = x;
             trantor->y = z;
-
+            this->reset_trantor_height(old_x, old_z, old_height);
             change_trantor_orientation(nb, trantor->orientation);
 
             trantor->body.cubeY = TRANTOR_Y + extra_y;

@@ -41,6 +41,7 @@ struct trantor{
     int level;
     std::string team_name;
     Color team_color;
+    int height;
 } typedef trantor_t;
 
 struct item{
@@ -68,6 +69,7 @@ class gui_struct {
         // @param team_color : color of the Trantor
         void create_trantor(int x, int z, std::string team_name, Color team_color, int number, int orientation, int level);
 
+        void reset_trantor_height(int x, int z, int removed);
         // @brief Create an item on the map
         // @param x, y, z : position of the item
         // @param item_type : type of the item (Food, Linemate, etc...)

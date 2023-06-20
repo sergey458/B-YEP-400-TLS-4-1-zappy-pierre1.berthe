@@ -75,6 +75,7 @@ namespace ZappyGui
         if (evt_name == "WELCOME" && this->_isHandshakeDone == false) {
             this->_isHandshakeDone = true;
             add_output(server_data, "GRAPHIC\n");
+            return 0;
         }
         if (status == -1)
             std::cout << "Unknow event [" << evt_name << "]" << std::endl;

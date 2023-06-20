@@ -9,26 +9,30 @@
 #include "utils.h"
 #include "commands.h"
 
+static void cmd_eject_two(data_t *data)
+{
+    for (int i = 0; i != data->map->nb_clients; i++) {
+        if (data->trantors[i] == NULL)
+            continue;
+        if (data->trantors[data->current_client_index]->x ==
+            data->trantors[i]->x &&
+            data->trantors[data->current_client_index]->y ==
+            data->trantors[i]->y) {
+                remove_cmd_from_queue(data->clients[i]);
+                //TO DO need to send eject here
+        }
+    }
+}
+
 int cmd_eject(data_t *data, char **args)
 {
     client_t *client = data->clients[data->current_client_index];
-
     if (args != NULL)
         return error_cmd_parameter(data);
     if (eject(data->trantors, data->trantors[data->current_client_index],
         data->map)) {
         add_output(&client, "ok\n");
-        for (int i = 0; i != data->map->nb_clients; i++) {
-            if (data->trantors[i] == NULL)
-                continue;
-            if (data->trantors[data->current_client_index]->x ==
-                data->trantors[i]->x &&
-                data->trantors[data->current_client_index]->y ==
-                data->trantors[i]->y) {
-                    remove_cmd_from_queue(data->clients[i]);
-                    //TO DO need to send eject here
-            }
-        }
+        cmd_eject_two(data);
     } else
         add_output(&client, "ko\n");
     return 0;

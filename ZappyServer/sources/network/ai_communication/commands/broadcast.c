@@ -15,7 +15,6 @@ int cmd_broadcast(data_t *data, char **args)
 
     if (args == NULL || word_array_len(args) != 1)
         return error_cmd_parameter(data);
-    // to do
     add_output(&client, "ok\n");
     return 0;
 }

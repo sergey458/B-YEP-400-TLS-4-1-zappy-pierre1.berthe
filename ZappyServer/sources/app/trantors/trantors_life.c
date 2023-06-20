@@ -54,3 +54,12 @@ void update_life_two(data_t *data, int i)
         }
     }
 }
+
+void update_life(data_t *data)
+{
+    for (int i = 0; i < data->map->nb_clients; i++) {
+        data->current_client_index = i;
+        data->trantors[i]->life_tu -= data->add_time_unit;
+        update_life_two(data, i);
+    }
+}

@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "trantors.h"
+#include "commands.h"
 #include "args_parsing.h"
 #include "macro.h"
 #include "map_container.h"

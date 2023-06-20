@@ -30,6 +30,7 @@ int main(int ac, char **av)
 
     gui_struct gui;
 
+<<<<<<< HEAD
 // Put a trantor and each item on the same case
     gui.create_trantor(2, 1, "TEAM_BLUE", TEAM_BLUE, 0, NORTH, 0);
     gui.create_item(2, 1, FOOD);
@@ -140,6 +141,8 @@ int main(int ac, char **av)
     std::cout << gui.lightgray_team_name << std::endl;
     std::cout << gui.yellow_team_name << std::endl;
 
+=======
+>>>>>>> 80f5d03 (:remove: debug)
     gui.loop();
     return 0;
 }

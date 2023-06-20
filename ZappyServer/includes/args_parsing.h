@@ -72,6 +72,10 @@ zappy_arg_t args_parser(int argc, char **argv);
             if (i + 1 < argc) { \
                 zappy_arg_v.freq = atoi(argv[i + 1]); \
                 i++; \
+                if (zappy_arg_v.freq < 2) \
+                    zappy_arg_v.freq = 2; \
+                if (zappy_arg_v.freq > 1000) \
+                    zappy_arg_v.freq = 1000; \
             } \
         }
 

@@ -55,6 +55,7 @@ namespace ZappyGui
             TransmissionDesc _serverTransmission;
             bool _isHandshakeDone = false;
             Graphic _gui;
+            std::string _readBuffer;
     };
 }
 

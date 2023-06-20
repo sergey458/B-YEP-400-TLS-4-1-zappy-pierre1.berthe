@@ -22,7 +22,7 @@
 
         struct EventHandler {
             std::string name;
-            int (*func)(std::vector<std::string> args, TransmissionDesc &server_data);
+            int (Graphic::*func)(std::string args, TransmissionDesc &server_data);
         };
 
         int send_cmd(std::string args, TransmissionDesc &server_data);

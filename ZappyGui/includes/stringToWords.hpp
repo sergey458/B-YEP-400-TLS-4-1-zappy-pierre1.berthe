@@ -9,6 +9,9 @@
 #include <vector>
 #include <string>
 
-std::vector<std::string> stringToWords(std::string str);
+namespace ZappyGui
+{
+    std::vector<std::string> stringToWords(std::string str);
+}
 
 #endif

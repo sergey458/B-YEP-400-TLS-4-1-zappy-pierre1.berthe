@@ -13,4 +13,10 @@
     int error_cmd_parameter(data_t *data);
     int error_cmd_not_found(data_t *data);
 
+    // network/gui_communication/handshake.c
+    void send_gui_handshake(data_t *data);
+
+    // network/ai_communication/handshake.c
+    void send_ai_handshake(data_t *data);
+
 #endif /* !COMMANDS_H_ */

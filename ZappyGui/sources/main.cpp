@@ -5,12 +5,13 @@
 ** main
 */
 
-#include "../includes/gui_struct.hpp"
+#include "../includes/graphic.hpp"
+#include "client_network.hpp"
 #include "../includes/gui_struct_define.hpp"
 
 int main(int ac, char **av)
 {
-    parsingGUI parser;
+    ZappyGui::parsingGUI parser;
     int retValue = 0;
 
     // [TODO] Uncomment this when graphic is ready
@@ -24,12 +25,7 @@ int main(int ac, char **av)
     // std::cout << "ip: " << parser.get_nameMachine() << std::endl;
     // std::cout << "port: " << parser.get_port() << std::endl;
 
-    // ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
-    // client.launch_client();
-
-
-    gui_struct gui;
-
-    gui.loop();
+    ZappyGui::ClientNetwork client(parser.get_nameMachine(), parser.get_port());
+    client.launch_client();
     return 0;
 }

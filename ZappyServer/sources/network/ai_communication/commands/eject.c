@@ -6,17 +6,30 @@
 */
 
 #include "server_network.h"
+#include "utils.h"
 #include "commands.h"
 
 int cmd_eject(data_t *data, char **args)
 {
     client_t *client = data->clients[data->current_client_index];
-    char *response = NULL;
-    size_t size = 0;
 
     if (args != NULL)
         return error_cmd_parameter(data);
-    eject(data->trantors, data->trantors[data->current_client_index],
-        data->map);
+    if (eject(data->trantors, data->trantors[data->current_client_index],
+        data->map)) {
+        add_output(&client, "ok\n");
+        for (int i = 0; i != data->map->nb_clients; i++) {
+            if (data->trantors[i] == NULL)
+                continue;
+            if (data->trantors[data->current_client_index]->x ==
+                data->trantors[i]->x &&
+                data->trantors[data->current_client_index]->y ==
+                data->trantors[i]->y) {
+                    remove_cmd_from_queue(data->clients[i]);
+                    //TO DO need to send eject here
+            }
+        }
+    } else
+        add_output(&client, "ko\n");
     return 0;
 }

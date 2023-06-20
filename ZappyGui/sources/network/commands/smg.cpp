@@ -5,13 +5,17 @@
 ** smg
 */
 
-#include "../../../includes/gui_struct.hpp"
+#include "../../../includes/graphic.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 
-// Not handled by the GUI
-// Message to display
-void gui_struct::command_smg(std::string message)
+namespace ZappyGui
 {
-    text_message new_text = {message, MESSAGE_DISPLAY_TIME};
-    this->text_to_draw.push_back(new_text);
+    // Not handled by the GUI
+    // Message to display
+    int Graphic::command_smg(std::string message, TransmissionDesc &server_data)
+    {
+        text_message new_text = {message, MESSAGE_DISPLAY_TIME};
+        this->text_to_draw.push_back(new_text);
+        return 0;
+    }
 }

@@ -4,32 +4,35 @@
 ** File description:
 ** PEX
 */
-#include "../../../includes/gui_struct.hpp"
+#include "../../../includes/graphic.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 #include "../../../includes/stringToWords.hpp"
 #include "../../../includes/gui_struct_define.hpp"
 
-int error_handling_pex(std::vector<std::string> args)
+namespace ZappyGui
 {
-    if (args.size() != 1)
-        return 84;
-    if (isStringPosInt(args[0]) == false)
-        return 84;
-    return 0;
-}
-
-int gui_struct::set_pex(std::string args)
-{
-    std::vector<std::string> words = stringToWords(args);
-
-    if (error_handling_pex(words) == 84)
-        return 84;
-
-    int number = stoi(words[0]);
-    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
-        if (trantor->number == number) {
-            change_trantor_status(number, EXPULTION);
-        }
+    int error_handling_pex(std::vector<std::string> args)
+    {
+        if (args.size() != 1)
+            return 84;
+        if (isStringPosInt(args[0]) == false)
+            return 84;
+        return 0;
     }
-    return 0;
+
+    int Graphic::set_pex(std::string args, TransmissionDesc &server_data)
+    {
+        std::vector<std::string> words = stringToWords(args);
+
+        if (error_handling_pex(words) == 84)
+            return 84;
+
+        int number = stoi(words[0]);
+        for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+            if (trantor->number == number) {
+                change_trantor_status(number, EXPULTION);
+            }
+        }
+        return 0;
+    }
 }

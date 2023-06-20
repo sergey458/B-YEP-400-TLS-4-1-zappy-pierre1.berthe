@@ -14,8 +14,8 @@ size_t time_to_unit(const struct timeval time, const size_t freq)
     size_t total_time_unit = 0;
     float freq_f = (float) freq;
 
-    total_time_unit = time.tv_sec / (1 / freq_f);
-    total_time_unit += time.tv_usec / (1000 / freq_f);
+    total_time_unit = (size_t)(time.tv_sec * freq);
+    total_time_unit += (size_t)(time.tv_usec / (1000000 / freq_f));
     return total_time_unit;
 }
 

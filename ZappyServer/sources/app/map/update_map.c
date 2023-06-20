@@ -14,7 +14,9 @@ void update_map(data_t *data)
     global_map_t *map = data->map;
     size_t *spawn_tu = &map->spawn_time_units;
 
-    *spawn_tu += data->add_time_unit;
-    for (;*spawn_tu >= MAP_SPAWN_DELAY; *spawn_tu -= MAP_SPAWN_DELAY)
+    *spawn_tu = *spawn_tu + data->add_time_unit;
+    while (*spawn_tu >= MAP_SPAWN_DELAY) {
         fill_map(map);
+        *spawn_tu = *spawn_tu - MAP_SPAWN_DELAY;
+    }
 }

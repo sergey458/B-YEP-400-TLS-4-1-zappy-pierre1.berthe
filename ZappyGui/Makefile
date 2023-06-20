@@ -18,7 +18,7 @@ SRC	=	$(addprefix sources/,							\
 			graphic/map.cpp		               			\
 			graphic/sphere.cpp	              			\
 			parsing.cpp							      	\
-			gui_struct.cpp								\
+			graphic.cpp									\
 			network/commands/send.cpp					\
 			network/commands/msz.cpp					\
 			network/commands/bct.cpp					\

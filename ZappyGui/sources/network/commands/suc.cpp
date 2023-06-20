@@ -5,11 +5,15 @@
 ** suc
 */
 
-#include "../../../includes/gui_struct.hpp"
+#include "../../../includes/graphic.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 
-// Not handled by the GUI
-void gui_struct::command_suc(std::string args)
+namespace ZappyGui
 {
-    (void)args;
+    // Not handled by the GUI
+    int Graphic::command_suc(std::string args, TransmissionDesc &server_data)
+    {
+        (void)args;
+        return 0;
+    }
 }

@@ -35,7 +35,10 @@ int cmd_set(data_t *data, char **args)
         food_type = THYSTAME;
     if (food_type == -1)
         return error_cmd_parameter(data);
-    set_object(data->trantors[data->current_client_index], data->map,
-        food_type);
+    if (set_object(data->trantors[data->current_client_index], data->map,
+        food_type))
+        add_output(&client, "ok\n");
+    else
+        add_output(&client, "ko\n");
     return 0;
 }

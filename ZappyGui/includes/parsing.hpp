@@ -12,23 +12,25 @@
 #include <vector>
 #include <sstream>
 
-class parsingGUI {
-    private:
-        //4242
-        int port;
-        //127.0.0.1
-        std::string nameMachine;
-    public:
-        parsingGUI();
-        ~parsingGUI();
+namespace ZappyGui
+{
+    class parsingGUI {
+        private:
+            //4242
+            int port;
+            //127.0.0.1
+            std::string nameMachine;
+        public:
+            parsingGUI();
+            ~parsingGUI();
 
-        void print_help(void);
-        int parseArgs(int argc, char **argv);
-        int get_port(void);
-        std::string get_nameMachine(void);
-        int error_handling(int argc, char **argv);
-        bool check_port(std::string port);
-        bool check_nameMachine(std::string nameMachine);
+            void print_help(void);
+            int parseArgs(int argc, char **argv);
+            int get_port(void);
+            std::string get_nameMachine(void);
+            int error_handling(int argc, char **argv);
+            bool check_port(std::string port);
+            bool check_nameMachine(std::string nameMachine);
+    };
 };
-
 #endif

@@ -196,7 +196,7 @@ int gui_struct::loop()
         if (debug == 200)
             this->command_smg("Hello World");
         if (debug == 400)
-            this->command_smg("ratio fdp World");
+            this->command_smg("World");
         debug++;
         this->draw_text();
         this->camera_.Stop3DMode();

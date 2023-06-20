@@ -28,8 +28,8 @@ namespace ZappyGui
 
         if (error_handling_msz(words) == 84)
             return 0;
-        msz.first = stoi(words[1]);
-        msz.second = stoi(words[2]);
+        msz.first = stoi(words[0]);
+        msz.second = stoi(words[1]);
         return 0;
     }
 }

@@ -12,7 +12,7 @@
 #include "macro.h"
 #include "map_container.h"
 
-bool notPresentInTab(look_t *look, int x, int y)
+bool not_present_in_tab(look_t *look, int x, int y)
 {
     for (int i = 0; i < look->len; i++) {
         if (look->tabx[look->len] == x && look->taby[look->len] == y) {
@@ -37,9 +37,10 @@ int nb_player_on_tile(trantor_t **trantors, int y,
     return nb_player;
 }
 
-void look_entities(trantor_t **trantors, global_map_t *my_map, int x, int y,
+void look_entities(trantor_t **trantors, global_map_t *my_map, int *cord,
     look_t *look)
 {
+    int x = cord[0], y = cord[1];
     for (int a1 = 0, a2 = my_map->map[y][x]->food; a1 != a2 ; a1++)
         strcat(look->look, "food ");
     for (int b1 = 0, b2 = my_map->map[y][x]->linemate; b1 != b2 ; b1++)
@@ -61,21 +62,22 @@ void look_entities(trantor_t **trantors, global_map_t *my_map, int x, int y,
 }
 
 void look_north(trantor_t *trantor, trantor_t **trantors,
-    global_map_t *my_map, int k, look_t *look)
+    global_map_t *my_map, look_t *look)
 {
+    int cord[2] = {0, 0};
     if (trantor->orientation == NORTH) {
-        int y = trantor->y - look->i;
-        int x = trantor->x + k;
+        cord[1] = trantor->y - look->i;
+        cord[0] = trantor->x + look->k;
         if (trantor->y - look->i < 0) {
-            int y = my_map->height + trantor->y - look->i;
+            cord[1] = my_map->height + trantor->y - look->i;
         }
-        if (trantor->x + k > my_map->width - 1) {
-            int x = trantor->x + k - my_map->width;
+        if (trantor->x + look->k > my_map->width - 1) {
+            cord[0] = trantor->x + look->k - my_map->width;
         }
-        if (trantor->x + k < 0) {
-            int x = my_map->width + trantor->x + k;
+        if (trantor->x + look->k < 0) {
+            int x = my_map->width + trantor->x + look->k;
         }
-        if (notPresentInTab(look, x, y) == true)
-            look_entities(trantors, my_map, x, y, look);
+        if (not_present_in_tab(look, cord[0], cord[1]) == true)
+            look_entities(trantors, my_map, cord, look);
     }
 }

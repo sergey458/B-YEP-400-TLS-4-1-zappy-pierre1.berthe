@@ -81,6 +81,8 @@
     client_t **clients);
     void read_selected_client(data_t *data);
     void write_to_selected_client(client_t **client);
+    void remove_cmd_from_queue(client_t *client);
+    void destroy_command(command_t *command);
 
     // calc_time.c
     size_t time_to_unit(const struct timeval time, const size_t freq);

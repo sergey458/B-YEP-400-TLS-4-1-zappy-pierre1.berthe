@@ -45,17 +45,12 @@ static void trantor_death(data_t *data)
     handle_quit(data->clients[data->current_client_index]);
 }
 
-
-void update_life(data_t *data)
+void update_life_two(data_t *data, int i)
 {
-    for (int i = 0; i < data->map->nb_clients; i++) {
-        data->current_client_index = i;
-        data->trantors[i]->life_tu -= data->add_time_unit;
-        while (data->trantors[i]->life_tu <= 0) {
-            if (eat(data->trantors[i]) == 0) {
-                trantor_death(data);
-                break;
-            }
+    while (data->trantors[i]->life_tu <= 0) {
+        if (eat(data->trantors[i]) == 0) {
+            trantor_death(data);
+            break;
         }
     }
 }

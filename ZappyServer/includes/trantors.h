@@ -11,7 +11,9 @@
     #include "map_container.h"
     #include "args_parsing.h"
     #include <stdbool.h>
-#include <stddef.h>
+    #include <stddef.h>
+    #include <stdio.h>
+    #include "commands.h"
 
 typedef struct trantor_s {
     int x;
@@ -32,6 +34,7 @@ typedef struct look_s {
     int *tabx;
     int *taby;
     int i;
+    int k;
 } look_t;
 
 bool eject(trantor_t **trantors,trantor_t *trantor,
@@ -63,21 +66,22 @@ int elevate(trantor_t **trantors, trantor_t *trantor, global_map_t *map);
 int elevate_two(trantor_t **trantors, trantor_t *trantor, global_map_t *map,
     int nb_players_on_tile);
 void look_south(trantor_t *trantor, trantor_t **trantors,
-    global_map_t *my_map, int k, look_t *look);
+    global_map_t *my_map, look_t *look);
 void look_east(trantor_t *trantor, trantor_t **trantors,
-    global_map_t *my_map, int k, look_t *look);
+    global_map_t *my_map, look_t *look);
 void look_west(trantor_t *trantor, trantor_t **trantors,
-    global_map_t *my_map, int k, look_t *look);
+    global_map_t *my_map, look_t *look);
 void free_struct(look_t *look);
 char *look(trantor_t *trantor, trantor_t **trantors, global_map_t *my_map);
-bool notPresentInTab(look_t *look, int x, int y);
+bool not_present_in_tab(look_t *look, int x, int y);
 int nb_player_on_tile(trantor_t **trantors, int y,
     int x, global_map_t *my_map);
-void look_entities(trantor_t **trantors, global_map_t *my_map, int x, int y,
+void look_entities(trantor_t **trantors, global_map_t *my_map, int *cord,
     look_t *look);
 void look_north(trantor_t *trantor, trantor_t **trantors,
-    global_map_t *my_map, int k, look_t *look);
+    global_map_t *my_map, look_t *look);
 int move_x_destination_trantor(int direction0to8, zappy_arg_t *zap);
 int move_y_destination_trantor(int direction0to8, zappy_arg_t *zap);
+void update_life_two(data_t *data, int i);
 
 #endif /* !TRANTORS_HPP_ */

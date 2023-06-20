@@ -34,8 +34,7 @@ zappy_arg_t args_parser(int argc, char **argv);
     #define BASE_CLIENTS_NB 10
     #define BASE_FREQ 100
     #define BASE_DEBUG 0
-
-    #define setport 
+    #define setport
     #define PARSE_PORT_ARG \
         if (strcmp(argv[i], "-p") == 0) { \
             if (i + 1 < argc) { \

@@ -12,6 +12,16 @@
 #include "args_parsing.h"
 #include "macro.h"
 #include "map_container.h"
+#include "server_network.h"
+
+void update_life(data_t *data)
+{
+    for (int i = 0; i < data->map->nb_clients; i++) {
+        data->current_client_index = i;
+        data->trantors[i]->life_tu -= data->add_time_unit;
+        update_life_two(data, i);
+    }
+}
 
 static bool take_object_three(trantor_t *trantor, global_map_t *my_map,
     food_type_t type)

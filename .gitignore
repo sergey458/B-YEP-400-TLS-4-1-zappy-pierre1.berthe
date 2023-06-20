@@ -66,5 +66,8 @@ zappy_server
 debug
 unit_test
 
+
+# Python .venv
+.venv
 # script tmp file
 coding-style-report*

@@ -5,7 +5,7 @@
 ** pgt
 */
 
-#include "graphic.hpp"
+#include "../../../includes/graphic.hpp"
 #include "../../../includes/stringToWords.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 

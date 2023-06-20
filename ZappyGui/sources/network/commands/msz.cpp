@@ -12,13 +12,11 @@ namespace ZappyGui
 {
     int error_handling_msz(std::vector<std::string> args)
     {
-        if (args.size() != 3)
+        if (args.size() != 2)
             return 84;
-        if (args[0] != "msz")
+        if (isStringPosInt(args[0]) == false)
             return 84;
         if (isStringPosInt(args[1]) == false)
-            return 84;
-        if (isStringPosInt(args[2]) == false)
             return 84;
         return 0;
     }

@@ -12,9 +12,9 @@ namespace ZappyGui
 {
     int error_handling_pin(std::vector<std::string> args)
     {
-        if (args.size() != 11)
+        if (args.size() != 10)
             return 84;
-        if (args[0] != "pin")
+        if (isStringPosInt(args[0]) == false)
             return 84;
         if (isStringPosInt(args[1]) == false)
             return 84;
@@ -33,8 +33,6 @@ namespace ZappyGui
         if (isStringPosInt(args[8]) == false)
             return 84;
         if (isStringPosInt(args[9]) == false)
-            return 84;
-        if (isStringPosInt(args[10]) == false)
             return 84;
         return 0;
     }

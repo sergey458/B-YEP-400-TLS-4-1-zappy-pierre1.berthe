@@ -12,9 +12,9 @@ namespace ZappyGui
 {
     int error_handling_pnw(std::vector<std::string> args)
     {
-        if (args.size() != 7)
+        if (args.size() != 6)
             return 84;
-        if (args[0] != "pnw")
+        if (isStringPosInt(args[0]) == false)
             return 84;
         if (isStringPosInt(args[1]) == false)
             return 84;
@@ -23,8 +23,6 @@ namespace ZappyGui
         if (isStringPosInt(args[3]) == false)
             return 84;
         if (isStringPosInt(args[4]) == false)
-            return 84;
-        if (isStringPosInt(args[5]) == false)
             return 84;
         return 0;
     }
@@ -36,12 +34,12 @@ namespace ZappyGui
         if (error_handling_pnw(words) == 84)
             return 84;
 
-        int number = stoi(words[1]);
-        int xTile = stoi(words[2]);
-        int yTile = stoi(words[3]);
-        int orientation = stoi(words[4]);
-        int level = stoi(words[5]);
-        std::string teamName = words[6];
+        int number = stoi(words[0]);
+        int xTile = stoi(words[1]);
+        int yTile = stoi(words[2]);
+        int orientation = stoi(words[3]);
+        int level = stoi(words[4]);
+        std::string teamName = words[5];
 
         if (blue_team_name == teamName && teamName != "")
             create_trantor(xTile, yTile, teamName, TEAM_BLUE, number, orientation, level);

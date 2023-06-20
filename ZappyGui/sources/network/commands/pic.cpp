@@ -14,13 +14,11 @@ namespace ZappyGui
     {
         if (args.size() < 3)
             return 84;
-        if (args[0] != "pic")
+        if (isStringPosInt(args[0]) == false)
             return 84;
         if (isStringPosInt(args[1]) == false)
             return 84;
         if (isStringPosInt(args[2]) == false)
-            return 84;
-        if (isStringPosInt(args[3]) == false)
             return 84;
         return 0;
     }
@@ -32,9 +30,9 @@ namespace ZappyGui
         if (error_handling_pic(words) == 84)
             return 84;
 
-        int xTile = stoi(words[1]);
-        int yTile = stoi(words[2]);
-        int lvlTrantor = stoi(words[3]);
+        int xTile = stoi(words[0]);
+        int yTile = stoi(words[1]);
+        int lvlTrantor = stoi(words[2]);
 
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
             if (trantor->level == lvlTrantor && trantor->x == xTile && trantor->y == yTile) {

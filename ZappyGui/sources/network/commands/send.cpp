@@ -8,8 +8,8 @@
 #include <stdio.h>
 #include <vector>
 #include <string>
-#include "client_network.hpp"
-#include "utils.hpp"
+#include "../../../includes/client_network.hpp"
+#include "../../../includes/utils.hpp"
 
 namespace ZappyGui
 {

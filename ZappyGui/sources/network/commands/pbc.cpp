@@ -12,9 +12,7 @@ namespace ZappyGui
 {
     int error_handling_pbc(std::vector<std::string> args, TransmissionDesc &server_data)
     {
-        if (args.size() != 3)
-            return 84;
-        if (args[0] != "pbc")
+        if (args.size() != 2)
             return 84;
         if (isStringPosInt(args[1]) == false)
             return 84;
@@ -23,7 +21,6 @@ namespace ZappyGui
 
     int Graphic::set_pbc(std::string args, TransmissionDesc &server_data)
     {
-        
         return 0;
     }
 }

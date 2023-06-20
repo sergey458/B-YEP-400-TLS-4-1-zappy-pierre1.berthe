@@ -19,7 +19,7 @@ int cmd_mct(data_t *data, char **args)
         return error_cmd_parameter(data);
     for (int y = 0; y < data->map->height; y++) {
         for (int x = 0; x < data->map->width; x++) {
-            size = snprintf(response, 0, "mct %d %d %d %d %d %d %d %d %d\n",
+            size = snprintf(response, 0, "bct %d %d %d %d %d %d %d %d %d\n",
                 x, y,
                 data->map->map[y][x]->food,
                 data->map->map[y][x]->linemate,
@@ -31,7 +31,7 @@ int cmd_mct(data_t *data, char **args)
             response = malloc(sizeof(char) * (size + 1));
             if (response == NULL)
                 return 84;
-            sprintf(response, "mct %d %d %d %d %d %d %d %d %d\n",
+            sprintf(response, "bct %d %d %d %d %d %d %d %d %d\n",
                 x, y,
                 data->map->map[y][x]->food,
                 data->map->map[y][x]->linemate,

@@ -5,7 +5,7 @@
 ** pdi
 */
 
-#include "graphic.hpp"
+#include "../../../includes/graphic.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 
 namespace ZappyGui

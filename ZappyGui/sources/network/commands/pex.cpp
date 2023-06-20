@@ -13,11 +13,9 @@ namespace ZappyGui
 {
     int error_handling_pex(std::vector<std::string> args)
     {
-        if (args.size() != 2)
+        if (args.size() != 1)
             return 84;
-        if (args[0] != "pex")
-            return 84;
-        if (isStringPosInt(args[1]) == false)
+        if (isStringPosInt(args[0]) == false)
             return 84;
         return 0;
     }
@@ -29,7 +27,7 @@ namespace ZappyGui
         if (error_handling_pex(words) == 84)
             return 84;
 
-        int number = stoi(words[1]);
+        int number = stoi(words[0]);
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
             if (trantor->number == number) {
                 change_trantor_status(number, EXPULTION);

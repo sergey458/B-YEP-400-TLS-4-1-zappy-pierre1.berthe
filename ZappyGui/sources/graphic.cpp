@@ -144,7 +144,7 @@ namespace ZappyGui
 
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
             if (trantor->number == nb) {
-                extra_y = ((this->count_trantor_on_case(trantor->x, trantor->y) - 1) * pseudo_random_value);
+                extra_y = (trantor->height * pseudo_random_value);
 
                 if (extra_y < 0) //Should never happen
                     extra_y = 0;
@@ -255,21 +255,53 @@ namespace ZappyGui
             }
         }
     }
+
+    void Graphic::reset_trantor_height(int x, int z, int removed)
+    {
+        float pseudo_random_value = 0.7;
+        float extra_y = 0.0;
+
+        for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+            if (trantor->x == x && trantor->y == z && trantor->is_alive == true && trantor->height > removed) {
+                trantor->height--;
+                extra_y = (trantor->height * pseudo_random_value);
+                trantor->body.cubeY = TRANTOR_Y + extra_y;
+                trantor->body.cubeX = x;
+                trantor->body.cubeZ = z;
+
+                trantor->status.cubeY = STATUS_Y + extra_y;
+                trantor->status.cubeX = x;
+                trantor->status.cubeZ = z;
+                change_trantor_orientation(trantor->number, trantor->orientation);
+            }
+        }
+    }
+
     // In raylib z is y
     void Graphic::move_trantor(int nb, int x, int z)
     {
         float pseudo_random_value = 0.7;
         float extra_y = 0.0;
+        int old_x = 0;
+        int old_z = 0;
+        int old_height = 0;
+
+        int height = this->count_trantor_on_case(x, z);
+        extra_y = (height * pseudo_random_value);
 
         extra_y = (this->count_trantor_on_case(x, z) * pseudo_random_value);
 
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
             if (trantor->number == nb) {
-
+                old_height = trantor->height;
+                old_x = trantor->x;
+                old_z = trantor->y;
+                trantor->height = height;
                 trantor->x = x;
                 trantor->y = z;
 
-                change_trantor_orientation(nb, trantor->orientation);
+                this->reset_trantor_height(old_x, old_z, old_height);
+                this->change_trantor_orientation(nb, trantor->orientation);
 
                 trantor->body.cubeY = TRANTOR_Y + extra_y;
                 trantor->body.cubeX = x;

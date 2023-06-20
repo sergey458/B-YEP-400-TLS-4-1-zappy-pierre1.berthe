@@ -34,12 +34,12 @@ static void fill_deraumere_sibur(global_map_t *my_map, int deraumere,
     int x = 0;
     int y = 0;
 
-    for (int i = 0; i < deraumere; i++) {
+    for (int i = 0; i < deraumere - my_map->total_deraumere; i++) {
         x = rand() % my_map->width;
         y = rand() % my_map->height;
         my_map->map[y][x]->deraumere++;
     }
-    for (int i = 0; i < sibur; i++) {
+    for (int i = 0; i < sibur - my_map->total_sibur; i++) {
         x = rand() % my_map->width;
         y = rand() % my_map->height;
         my_map->map[y][x]->sibur++;
@@ -91,6 +91,7 @@ void fill_map(global_map_t *my_map)
     fill_deraumere_sibur(my_map, deraumere, sibur);
     fill_mendiane_phiras(my_map, mendiane, phiras);
     fill_thystame(my_map, thystame);
+
     my_map->total_food = food;
     my_map->total_linemate = linemate;
     my_map->total_deraumere = deraumere;

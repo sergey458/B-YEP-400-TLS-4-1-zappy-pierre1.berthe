@@ -5,9 +5,11 @@
 ** trantors_life
 */
 
+#include <stdio.h>
 #include "map_container.h"
 #include "server_network.h"
 #include "trantors.h"
+#include "utils.h"
 
 static int eat(trantor_t *trantor)
 {
@@ -20,16 +22,12 @@ static int eat(trantor_t *trantor)
 
 static void send_gui_death(data_t *data)
 {
-    char *msg = malloc(sizeof(char) * 100);
-
     if (data->trantors[data->current_client_index]->isEgg)
-        msg = strcat(msg, "edi %d\n");
+        broadcast_gui(data->clients, "edi ");
     else
-        msg = strcat(msg, "pdi %d\n");
-    sprintf(msg, msg, data->trantors[data->current_client_index]->id);
-    broadcast_gui(data->clients, msg);
-    if (msg != NULL)
-        free(msg);
+        broadcast_gui(data->clients, "pdi ");
+    broadcast_gui(data->clients, inttos(data->current_client_index));
+    broadcast_gui(data->clients, "\n");
 }
 
 static void trantor_death(data_t *data)

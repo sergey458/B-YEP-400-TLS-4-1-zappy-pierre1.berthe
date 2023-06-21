@@ -33,11 +33,13 @@ namespace ZappyGui
 
     struct trantor{
         bool is_alive;
+        bool isBroadcast;
         int x;
         int y;
         ZappyGui::Cube body;
         ZappyGui::Cube nose;
         ZappyGui::Cube status;
+        //ZappyGui::Cube boadcast;
         int number; //Trantor number
         int orientation; //NORTH EAST SOUTH WEST
         int level;
@@ -162,6 +164,8 @@ namespace ZappyGui
             int time_unit;
 
             bool is_end;
+
+            int checkBroadcastEvery100;
     };
 
     bool compare_color(Color color1, Color color2);

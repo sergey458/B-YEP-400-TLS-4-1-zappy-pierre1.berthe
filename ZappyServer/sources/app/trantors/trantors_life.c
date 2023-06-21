@@ -34,6 +34,7 @@ static void send_gui_death(data_t *data)
 
 static void trantor_death(data_t *data)
 {
+    data->trantors[data->current_client_index]->is_dead = true;
     send_gui_death(data);
     send_ai_death(data);
     handle_quit(data->clients[data->current_client_index]);

@@ -24,6 +24,7 @@ typedef struct trantor_s {
     char *team;
     int isEgg;
     int isIncanting;
+    int is_dead;
     size_t life_tu;
     enum {NORTH, EAST, SOUTH, WEST} orientation;
 } trantor_t;

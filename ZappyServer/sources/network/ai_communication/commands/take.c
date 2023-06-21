@@ -31,6 +31,16 @@ static int take_two(char **args)
     return food_type;
 }
 
+static void send_gui_message(data_t *data, int food_type)
+{
+    broadcast_gui(data->clients, "pgt ");
+    broadcast_gui(data->clients, inttos(data->current_client_index));
+    broadcast_gui(data->clients, " ");
+    broadcast_gui(data->clients, inttos(food_type));
+    broadcast_gui(data->clients, "\n");
+
+}
+
 int cmd_take(data_t *data, char **args)
 {
     client_t *client = data->clients[data->current_client_index];
@@ -44,9 +54,11 @@ int cmd_take(data_t *data, char **args)
     if (food_type == -1)
         return error_cmd_parameter(data);
     if (take_object(data->trantors[data->current_client_index], data->map,
-        food_type))
+        food_type)) {
         add_output(&client, "ok\n");
-    else
+        send_gui_message(data, food_type);
+
+        } else
         add_output(&client, "ko\n");
     return 0;
 }

@@ -43,6 +43,7 @@ static void init_trantors(zappy_arg_t *zappy, trantor_t **trantors)
         trantors[i]->isIncanting = false;
         trantors[i]->life_tu = 0;
         trantors[i]->team = NULL;
+        trantors[i]->is_dead = false;
     }
 }
 

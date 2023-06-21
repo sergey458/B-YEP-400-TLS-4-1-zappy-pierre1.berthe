@@ -51,6 +51,7 @@ SRC			=	$(addprefix sources/,							\
 				network/gui_communication/commands/tna.c 		\
 				network/gui_communication/events/pnw.c 			\
 				network/calc_time.c								\
+				network/check_game_end.c 						\
 				network/error_messages.c						\
 				network/launch_server.c							\
 				network/manage_commands.c						\

@@ -34,6 +34,9 @@ int cmd_eject(data_t *data, char **args)
         data->map)) {
         add_output(&client, "ok\n");
         cmd_eject_two(data);
+        broadcast_gui(data->clients, "pex ");
+        broadcast_gui(data->clients, inttos(data->current_client_index));
+        broadcast_gui(data->clients, "\n");
     } else
         add_output(&client, "ko\n");
     return 0;

@@ -20,6 +20,7 @@
     #include <sys/types.h>
     #include <netinet/in.h>
     #include <arpa/inet.h>
+    #include <stdbool.h>
 
     #define MAX_CONNECTIONS 1000
     #define CMD_BUFFER_SIZE 11
@@ -94,5 +95,8 @@
 
     // /app/trantors/trantors_life.c
     void update_life(data_t *data);
+
+    // /network/check_game_end.c
+    bool check_game_end(data_t *data);
 
 #endif /* SERVER_NETWORK_H */

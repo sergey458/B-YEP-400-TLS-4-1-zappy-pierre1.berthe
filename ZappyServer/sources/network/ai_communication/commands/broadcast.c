@@ -17,7 +17,7 @@ static void send_ai_message(client_t *client, char *packet, int pos)
     char *msg = NULL;
     int size = 0;
 
-    size = snprintf(msg, 100, "message %s, %s\n", inttos(pos), packet);
+    size = snprintf(msg, 0, "message %s, %s\n", inttos(pos), packet);
     msg = malloc(sizeof(char) * size);
     if (msg == NULL)
         return;
@@ -32,7 +32,7 @@ static void send_gui_message(data_t *data, char *packet)
     char *msg = NULL;
     int size = 0;
 
-    size = snprintf(msg, 100, "pbc %d %s\n", data->current_client_index, packet);
+    size = snprintf(msg, 0, "pbc %d %s\n", data->current_client_index, packet);
     msg = malloc(sizeof(char) * size);
     if (msg == NULL)
         return;

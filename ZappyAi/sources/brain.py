@@ -212,7 +212,7 @@ class AI:
         self.receive()
         while True:
             self.send(self.team)
-            if self.receive() == "ko":
+            if self.receive() != "ko":
                 break
         self.receive()
         self.bc_add()

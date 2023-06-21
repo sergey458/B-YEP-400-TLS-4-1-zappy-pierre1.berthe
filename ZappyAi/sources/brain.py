@@ -130,6 +130,9 @@ class AI:
             7: {}
         }
         self.fork_timing = 0
+        self.map_heigth = 0
+        self.map_width = 0
+        self.available_conn = 0
 
     def set_tiles_coord(self, tile: list):
         for i, t in enumerate(tile):
@@ -210,11 +213,15 @@ class AI:
     def run(self):
         self.cli.connect(self.ip, self.port)
         self.receive()
+        self.send(self.team)
         while True:
-            self.send(self.team)
-            if self.receive() != "ko":
+            msg = self.receive()
+            if msg == "ko":
+                print("Team name is invalid")
+                exit(84)
+            elif msg == "ok":
                 break
-        self.receive()
+        self.handshake()
         self.bc_add()
         try:
             while True:
@@ -304,9 +311,22 @@ class AI:
     def count_below_lvl(self) -> int:
         return sum(len(y) for i, y in self.others.items() if i <= self.lvl)
 
+    # parse received handshake "connectedNb\nmap_height map_width\n"
+    def handshake(self) -> None:
+        msg = ""
+
+        while msg.count('\n') < 2:
+            msg += self.receive()
+        msg = msg.split('\n')
+        self.available_conn = int(msg[0])
+        self.map_height, self.map_width = map(int, msg[1].split())
+
     def receive(self, is_incant=False) -> str:
         while True:
-            msg = self.cli.receive()
+            try:
+                msg = self.cli.receive()
+            except RuntimeError:
+                exit(0)
             if msg.startswith("Elevation") and not is_incant:
                 self.is_incanting = True
             elif msg.startswith('Current') and not is_incant:

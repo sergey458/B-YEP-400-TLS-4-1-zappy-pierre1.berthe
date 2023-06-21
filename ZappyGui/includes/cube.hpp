@@ -28,7 +28,7 @@ namespace ZappyGui
             float cubeLength;
             Color cubeColor;
             float semi_length;
-            void Draw();
+            void Draw(bool isBroadcast = false, float xTrantor = 0.0, float yTrantor = 0.0, float zTrantor = 0.0);
         private:
         protected:
     };

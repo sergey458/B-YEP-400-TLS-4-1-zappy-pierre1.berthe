@@ -193,6 +193,11 @@ namespace ZappyGui
                 trantor->status.Draw();
                 if (trantor->orientation != NO_ORIENTATION)
                     trantor->nose.Draw();
+                if (trantor->isBroadcast) {
+                    for (auto trantor2 = this->trantors.begin(); trantor2 != this->trantors.end(); ++trantor2) {
+                        trantor2->body.Draw(true, float(trantor2->x), float(trantor->y), 0.00);
+                    }
+                }
             }
         }
 

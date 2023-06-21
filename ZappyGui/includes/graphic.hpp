@@ -39,6 +39,7 @@ namespace ZappyGui
         ZappyGui::Cube body;
         ZappyGui::Cube nose;
         ZappyGui::Cube status;
+        //ZappyGui::Cube boadcast;
         int number; //Trantor number
         int orientation; //NORTH EAST SOUTH WEST
         int level;

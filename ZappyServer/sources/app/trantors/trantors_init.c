@@ -53,7 +53,7 @@ trantor_t **create_trantors(zappy_arg_t *zappy)
     int clients_nb = 0;
 
     clients_nb = word_array_len(zappy->names) * zappy->clientsNb;
-    trantors = malloc(sizeof(trantor_t *) * clients_nb);
+    trantors = malloc(sizeof(trantor_t *) * (clients_nb + 1));
     if (trantors == NULL)
         exit(ERROR_LEAVE);
     for (int i = 0; i < clients_nb; i++) {
@@ -61,6 +61,7 @@ trantor_t **create_trantors(zappy_arg_t *zappy)
         if (trantors[i] == NULL)
             exit(ERROR_LEAVE);
     }
+    trantors[clients_nb] = NULL;
     init_trantors(zappy, trantors);
     return trantors;
 }

@@ -12,6 +12,8 @@
 static char *get_last_team(data_t *data)
 {
     for (int i = 0; data->trantors[i] != NULL; i++) {
+        if (data->clients[i]->type == GRAPHIC)
+            continue;
         if (data->trantors[i]->is_dead == false)
             return strdup(data->trantors[i]->team);
     }
@@ -24,6 +26,8 @@ bool check_game_end(data_t *data)
     char *last_team = NULL;
 
     for (int i = 0; data->trantors[i] != NULL; i++) {
+        if (data->clients[i]->type == GRAPHIC)
+            continue;
         if (data->trantors[i]->is_dead == false)
             nb_players++;
     }

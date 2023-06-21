@@ -7,6 +7,7 @@
 
 #include "gui_commands.h"
 #include "server_network.h"
+#include "events.h"
 
 void send_gui_handshake(data_t *data)
 {
@@ -16,5 +17,5 @@ void send_gui_handshake(data_t *data)
     cmd_sgt(data, args);
     cmd_mct(data, args);
     cmd_tna(data, args);
-    // pnw(data, args);
+    pnw(data);
 }

@@ -49,6 +49,7 @@ SRC			=	$(addprefix sources/,							\
 				network/gui_communication/commands/sgt.c 		\
 				network/gui_communication/commands/sst.c 		\
 				network/gui_communication/commands/tna.c 		\
+				network/gui_communication/events/pnw.c 			\
 				network/calc_time.c								\
 				network/error_messages.c						\
 				network/launch_server.c							\

@@ -10,6 +10,5 @@
 Test(test, first_test)
 {
     int result = 0;
-
     cr_assert_eq(result, 42);
 }

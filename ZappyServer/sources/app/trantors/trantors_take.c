@@ -40,22 +40,19 @@ static bool take_object_two(trantor_t *trantor, global_map_t *my_map,
     if (type == DERAUMERE &&
         my_map->map[trantor->y][trantor->x]->deraumere > 0) {
         my_map->map[trantor->y][trantor->x]->deraumere--;
-        trantor->inventory[DERAUMERE]++;
-        my_map->total_deraumere--;
+        trantor->inventory[DERAUMERE]++, my_map->total_deraumere--;
         return true;
     }
     if (type == MENDIANE &&
         my_map->map[trantor->y][trantor->x]->mendiane > 0) {
         my_map->map[trantor->y][trantor->x]->mendiane--;
-        trantor->inventory[MENDIANE]++;
-        my_map->total_mendiane--;
+        trantor->inventory[MENDIANE]++, my_map->total_mendiane--;
         return true;
     }
     if (type == PHIRAS &&
         my_map->map[trantor->y][trantor->x]->phiras > 0) {
         my_map->map[trantor->y][trantor->x]->phiras--;
-        trantor->inventory[PHIRAS]++;
-        my_map->total_phiras--;
+        trantor->inventory[PHIRAS]++, my_map->total_phiras--;
         return true;
     }
     return false;

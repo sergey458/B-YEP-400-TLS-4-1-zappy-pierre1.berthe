@@ -18,5 +18,6 @@
 
     // network/ai_communication/handshake.c
     void send_ai_handshake(data_t *data);
+    void send_ai_death(data_t *data);
 
 #endif /* !COMMANDS_H_ */

@@ -27,4 +27,3 @@ int cmd_tna(data_t *data, char **args)
     }
     return 0;
 }
-

@@ -45,15 +45,16 @@ static int handle_new_client(data_t *data)
         client->type = AI;
         client->team_name = strdup(client->input);
         client->is_init = 1;
-        // TODO  CLIENT-NUM indicates the number of slots available on the server for the TEAM-NAME team.
-        // If this number is greater than or equal to 1, a new client can connect. Otherwise, the connection is
-        // aborted.
-        // TODO  X and Y indicate the world’s dimensions.
         data->trantors[data->current_client_index]->isEgg = 0;
         return 0;
     }
     return 0;
 }
+
+// TODO line 47-48 CLIENT-NUM indicates the number of slots available on the server for the TEAM-NAME team.
+// If this number is greater than or equal to 1, a new client can connect. Otherwise, the connection is
+// aborted.
+// TODO  X and Y indicate the world’s dimensions.
 
 int parse_command(data_t *data)
 {

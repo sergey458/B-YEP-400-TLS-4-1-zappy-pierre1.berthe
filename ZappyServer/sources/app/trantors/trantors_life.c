@@ -31,7 +31,7 @@ static void send_gui_death(data_t *data)
     free(msg);
 }
 
-static void send_ai_death(data_t *data)
+void send_ai_death(data_t *data)
 {
     client_t *client = data->clients[data->current_client_index];
 

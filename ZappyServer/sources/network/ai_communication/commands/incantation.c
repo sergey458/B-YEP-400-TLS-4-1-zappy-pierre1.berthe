@@ -12,12 +12,14 @@
 
 static void send_gui_message(data_t *data)
 {
+    trantor_t *curr_trantor = data->trantors[data->current_client_index];
+
     broadcast_gui(data->clients, "pie ");
-    broadcast_gui(data->clients, inttos(data->trantors[data->current_client_index]->x));
+    broadcast_gui(data->clients, inttos(curr_trantor->x));
     broadcast_gui(data->clients, " ");
-    broadcast_gui(data->clients, inttos(data->trantors[data->current_client_index]->y));
+    broadcast_gui(data->clients, inttos(curr_trantor->y));
     broadcast_gui(data->clients, " ");
-    broadcast_gui(data->clients, inttos(data->trantors[data->current_client_index]->level));
+    broadcast_gui(data->clients, inttos(curr_trantor->level));
     broadcast_gui(data->clients, "\n");
 }
 

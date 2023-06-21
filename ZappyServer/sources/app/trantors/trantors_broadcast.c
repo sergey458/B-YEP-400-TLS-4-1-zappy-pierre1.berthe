@@ -36,7 +36,8 @@ static int adjust_direction_of_trator(int oldDirection)
     return oldDirection;
 }
 
-static int get_direction_depends_of_orintation(int oldDirect, trantor_t *trantorsOUT)
+static int get_direction_depends_of_orintation(int oldDirect,
+    trantor_t *trantorsOUT)
 {
     if (trantorsOUT->orientation == NORTH)
         return oldDirect;
@@ -49,7 +50,8 @@ static int get_direction_depends_of_orintation(int oldDirect, trantor_t *trantor
     return oldDirect;
 }
 
-static int get_direction(trantor_t *Tsrc, trantor_t *Tdest, int dr, global_map_t *map)
+static int get_direction(trantor_t *Tsrc, trantor_t *Tdest, int dr,
+    global_map_t *map)
 {
     int x = Tsrc->x - (Tdest->x + move_x_destination_trantor(dr, map));
     int y = Tsrc->y - (Tdest->y + move_y_destination_trantor(dr, map));

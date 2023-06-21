@@ -33,7 +33,7 @@ namespace ZappyGui
     }
 
     // The trantor nb is picking up an item
-    void Graphic::dep_pgt(int nb, int item_type) 
+    void Graphic::dep_pgt(int nb, int item_type)
     {
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
             if (trantor->number == nb) {

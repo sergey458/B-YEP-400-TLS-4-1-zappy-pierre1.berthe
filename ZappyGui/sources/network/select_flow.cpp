@@ -26,8 +26,8 @@ namespace ZappyGui
 
     int ClientNetwork::select_flow()
     {
-        fd_set read_fd_set;
-        fd_set write_fd_set;
+        fd_set read_fd_set = {0};
+        fd_set write_fd_set = {0};
         struct timeval timeout = {0, 0};
         int status = 0;
 
@@ -41,6 +41,8 @@ namespace ZappyGui
             write_outputs(_serverTransmission);
         }
         std::cout << "status: " << status << std::endl;
+        if (status >= 1)
+            return 1;
         if (_gui.update())
             return 1;
         return 0;

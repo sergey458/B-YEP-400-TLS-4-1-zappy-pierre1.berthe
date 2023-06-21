@@ -28,7 +28,7 @@ namespace ZappyGui
         std::vector<std::string> words = stringToWords(args);
 
         if (error_handling_pic(words) == 84)
-            return 84;
+            return 0;
 
         int xTile = stoi(words[0]);
         int yTile = stoi(words[1]);

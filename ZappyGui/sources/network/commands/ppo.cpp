@@ -30,7 +30,7 @@ namespace ZappyGui
         std::vector<std::string> words = stringToWords(args);
 
         if (error_handling_ppo(words) == 84)
-            return 84;
+            return 0;
 
         int number = stoi(words[0]);
         int xTile = stoi(words[1]);

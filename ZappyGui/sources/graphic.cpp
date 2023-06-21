@@ -16,13 +16,13 @@ namespace ZappyGui
         this->camera_.SetFPS(60);
         this->window_.init(this->window_.screenWidth, this->window_.screenHeight, this->window_.title);
 
-        int time_unit = 0;
-        bool is_end = false;
-        blue_team_name = "";
-        red_team_name = "";
-        lightgray_team_name = "";
-        yellow_team_name = "";
-        checkBroadcastEvery100 = 0;
+        this->time_unit = 0;
+        this->is_end = false;
+        this->blue_team_name = "";
+        this->red_team_name = "";
+        this->lightgray_team_name = "";
+        this->yellow_team_name = "";
+        this->checkBroadcastEvery100 = 0;
     }
 
     int Graphic::count_trantor_on_case(int x, int z)
@@ -174,6 +174,8 @@ namespace ZappyGui
     int Graphic::update()
     {
         if (WindowShouldClose())
+            return 1;
+        if (this->is_end)
             return 1;
         this->camera_.MoveCamera();
         this->camera_.CheckForRecentering();

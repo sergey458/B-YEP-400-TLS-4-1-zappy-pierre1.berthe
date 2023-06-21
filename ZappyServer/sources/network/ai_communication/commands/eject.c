@@ -20,7 +20,8 @@ static void cmd_eject_two(data_t *data)
             data->trantors[data->current_client_index]->y ==
             data->trantors[i]->y) {
                 remove_cmd_from_queue(data->clients[i]);
-                //TO DO need to send eject here
+                add_output(&data->clients[i], "ko\n");
+                add_output(&data->clients[i], "eject\n");
         }
     }
 }

@@ -80,8 +80,9 @@ void look_entities(trantor_t **trantors, global_map_t *my_map, int *cord,
     look_t *look);
 void look_north(trantor_t *trantor, trantor_t **trantors,
     global_map_t *my_map, look_t *look);
-int move_x_destination_trantor(int direction0to8, zappy_arg_t *zap);
-int move_y_destination_trantor(int direction0to8, zappy_arg_t *zap);
+int move_x_destination_trantor(int direction0to8, global_map_t *map);
+int move_y_destination_trantor(int direction0to8, global_map_t *map);
+int calculate_broadcast(trantor_t *Tsrc, trantor_t *Tdest, global_map_t *map);
 void update_life_two(data_t *data, int i);
 
 #endif /* !TRANTORS_HPP_ */

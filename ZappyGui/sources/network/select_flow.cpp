@@ -31,11 +31,8 @@ namespace ZappyGui
         struct timeval timeout = {0, 0};
         int status = 0;
 
-        std::cout << "get_fd_sets" << std::endl;
         get_fd_sets(&read_fd_set, &write_fd_set);
-        std::cout << "select" << std::endl;
         select(FD_SETSIZE, &read_fd_set, &write_fd_set, nullptr, &timeout);
-        std::cout << "read_server_input" << std::endl;
         if (FD_ISSET(_serverTransmission.fd, &read_fd_set)) {
             status += read_server_input();
         }

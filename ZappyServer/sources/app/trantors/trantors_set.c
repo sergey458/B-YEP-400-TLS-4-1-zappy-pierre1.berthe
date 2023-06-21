@@ -18,7 +18,7 @@ void send_ai_death(data_t *data)
 {
     client_t *client = data->clients[data->current_client_index];
 
-    add_output(&client, "dead\n");
+    send(client->fd, "dead\n", 5, 0);
 }
 
 static bool set_object_three(trantor_t *trantor, global_map_t *my_map,

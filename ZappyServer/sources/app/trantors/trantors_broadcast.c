@@ -7,11 +7,12 @@
 
 #include "../../../includes/args_parsing.h"
 #include "../../../includes/trantors.h"
+#include "map_container.h"
 
 #include <math.h>
 #include <stdio.h>
 
-int get_direction_sphere_0to8(float spherical[9])
+static int get_direction_sphere_0to8(float spherical[9])
 {
     int i = 0;
     float minimum = spherical[0];
@@ -26,7 +27,7 @@ int get_direction_sphere_0to8(float spherical[9])
     return diraction1to8;
 }
 
-int adjust_direction_of_trator(int oldDirection)
+static int adjust_direction_of_trator(int oldDirection)
 {
     if (oldDirection > 8)
         oldDirection = oldDirection - 8;
@@ -35,7 +36,7 @@ int adjust_direction_of_trator(int oldDirection)
     return oldDirection;
 }
 
-int get_direction_depends_of_orintation(int oldDirect, trantor_t *trantorsOUT)
+static int get_direction_depends_of_orintation(int oldDirect, trantor_t *trantorsOUT)
 {
     if (trantorsOUT->orientation == NORTH)
         return oldDirect;
@@ -48,10 +49,10 @@ int get_direction_depends_of_orintation(int oldDirect, trantor_t *trantorsOUT)
     return oldDirect;
 }
 
-int get_direction(trantor_t *Tsrc, trantor_t *Tdest, int dr, zappy_arg_t *zap)
+static int get_direction(trantor_t *Tsrc, trantor_t *Tdest, int dr, global_map_t *map)
 {
-    int x = Tsrc->x - (Tdest->x + move_x_destination_trantor(dr, zap));
-    int y = Tsrc->y - (Tdest->y + move_y_destination_trantor(dr, zap));
+    int x = Tsrc->x - (Tdest->x + move_x_destination_trantor(dr, map));
+    int y = Tsrc->y - (Tdest->y + move_y_destination_trantor(dr, map));
 
     if (x == 0 && y < 0)
         return get_direction_depends_of_orintation(1, Tsrc);
@@ -72,14 +73,14 @@ int get_direction(trantor_t *Tsrc, trantor_t *Tdest, int dr, zappy_arg_t *zap)
     return 0;
 }
 
-int calculate_broadcast(trantor_t *Tsrc, trantor_t *Tdest, zappy_arg_t *zap)
+int calculate_broadcast(trantor_t *Tsrc, trantor_t *Tdest, global_map_t *map)
 {
     float sphere[9];
     int direction0to8 = 0;
-    int xTdestLeft = Tsrc->x - (Tdest->x - zap->width);
-    int xTdestRight = Tsrc->x - (Tdest->x + zap->width);
-    int yTdestUp = Tsrc->y -(Tdest->y + zap->height);
-    int yTdestDown = Tsrc->y -(Tdest->y - zap->height);
+    int xTdestLeft = Tsrc->x - (Tdest->x - map->width);
+    int xTdestRight = Tsrc->x - (Tdest->x + map->width);
+    int yTdestUp = Tsrc->y -(Tdest->y + map->height);
+    int yTdestDown = Tsrc->y -(Tdest->y - map->height);
 
     sphere[0] = sqrtf(pow(Tsrc->x - Tdest->x, 2) + pow(Tsrc->y - Tdest->y, 2));
     sphere[1] = sqrtf(pow(Tsrc->x - Tdest->x, 2) + pow(yTdestUp, 2));
@@ -92,6 +93,6 @@ int calculate_broadcast(trantor_t *Tsrc, trantor_t *Tdest, zappy_arg_t *zap)
     sphere[8] = sqrtf(pow(xTdestRight, 2) + pow(yTdestUp, 2));
     direction0to8 = get_direction_sphere_0to8(sphere);
     if (direction0to8 == 0)
-        return get_direction(Tsrc, Tdest, 0, zap);
-    return get_direction(Tsrc, Tdest, direction0to8, zap);
+        return get_direction(Tsrc, Tdest, 0, map);
+    return get_direction(Tsrc, Tdest, direction0to8, map);
 }

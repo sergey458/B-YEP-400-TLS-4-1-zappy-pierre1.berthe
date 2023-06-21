@@ -28,7 +28,8 @@ static void send_gui_death(data_t *data)
         msg = strcat(msg, "pdi %d\n");
     sprintf(msg, msg, data->trantors[data->current_client_index]->id);
     broadcast_gui(data->clients, msg);
-    free(msg);
+    if (msg != NULL)
+        free(msg);
 }
 
 static void trantor_death(data_t *data)

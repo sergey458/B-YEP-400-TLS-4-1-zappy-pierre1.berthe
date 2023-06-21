@@ -54,6 +54,7 @@ SRC			=	$(addprefix sources/,							\
 				network/error_messages.c						\
 				network/launch_server.c							\
 				network/manage_commands.c						\
+				network/manage_teams.c							\
 				network/handle_clients.c 						\
 				network/single_client_lifecycle.c				\
 				network/welcome_single_client.c					\
@@ -69,7 +70,7 @@ SRC			=	$(addprefix sources/,							\
 				utils/inttos.c									\
 				utils/word_array_len.c							\
 				utils/revstr.c									\
-				utils/parse_words.c							\
+				utils/parse_words.c								\
 				utils/rm_line_from_file.c						\
 				utils/is_int.c                              	\
 				)

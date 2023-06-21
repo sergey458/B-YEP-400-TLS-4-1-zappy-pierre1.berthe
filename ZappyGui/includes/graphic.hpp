@@ -33,6 +33,7 @@ namespace ZappyGui
 
     struct trantor{
         bool is_alive;
+        bool isBroadcast;
         int x;
         int y;
         ZappyGui::Cube body;

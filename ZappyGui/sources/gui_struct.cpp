@@ -44,23 +44,23 @@ void gui_struct::create_trantor(int x, int z, std::string team_name, Color team_
     //Change the nose to reflect the direction faced by the trantor
     if (orientation == NORTH) {
         Zappy_gui::Cube nose(x + NOSE_X, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, false, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     } if (orientation == EAST) {
         Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z + NOSE_Z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, false, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     } if (orientation == SOUTH) {
         Zappy_gui::Cube nose(x - NOSE_X, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, false, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     } if (orientation == WEST) {
         Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z - NOSE_Z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, false, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     } if (orientation == NO_ORIENTATION) {
         Zappy_gui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-        trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+        trantor_t new_trantor = {true, false, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
         this->trantors.push_back(new_trantor);
     }
 }
@@ -170,6 +170,8 @@ void gui_struct::change_trantor_orientation(int nb, int orientation)
 int gui_struct::loop()
 {
     int debug = 0;
+    int checkBroadcast100 = 0;
+
     while (!WindowShouldClose()) {
         this->camera_.MoveCamera();
         this->camera_.CheckForRecentering();
@@ -177,19 +179,23 @@ int gui_struct::loop()
         this->camera_.SetBackgroundColor(BLACK);
         this->camera_.InitCamera();
 
-        this->map_.Draw();
+        this->map_.Draw(false, {});
 
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+            if (trantor->isBroadcast && checkBroadcast100 == 99) {
+                change_trantor_status(number, BASIC);
+                trantor->isBroadcast = false;
+            }
             if (trantor->is_alive == true) {
-                trantor->body.Draw();
-                trantor->status.Draw();
+                trantor->body.Draw(trantor->isBroadcast, trantors);
+                trantor->status.Draw(false, {});
                 if (trantor->orientation != NO_ORIENTATION)
-                    trantor->nose.Draw();
+                    trantor->nose.Draw(false, {});
             }
         }
 
         for (auto item = this->items.begin(); item != this->items.end(); ++item) {
-            item->item.Draw();
+            item->item.Draw(false, {});
         }
         if (debug == 20)
             this->command_smg("Yo le s");
@@ -208,6 +214,11 @@ int gui_struct::loop()
             debug = 0;
         }
         debug++;
+    
+        checkBroadcast100 += 1;
+        if (checkBroadcast100 == 100) {
+            checkBroadcast100 = 0;
+        }
     }
     return 0;
 }

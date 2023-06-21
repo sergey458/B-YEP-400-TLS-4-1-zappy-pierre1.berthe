@@ -25,9 +25,15 @@ namespace ZappyGui
     {
     }
 
-    void Cube::Draw()
+    //void Cube::Draw(bool isBroadcast, std::vector<ZappyGui::trantor_t> trantors)
+    void Cube::Draw(bool isBroadcast)
     {
         DrawCube(Vector3{cubeX - semi_length, cubeY, cubeZ - semi_length}, cubeWidth, cubeHeight, cubeLength, cubeColor);
         DrawCubeWires(Vector3{cubeX - semi_length, cubeY, cubeZ - semi_length}, cubeWidth, cubeHeight, cubeLength, BLACK);
+        if (isBroadcast) {
+            // for (auto trantor = trantors.begin(); trantor != trantors.end(); ++trantor) {
+            //     DrawLine3D(Vector3{cubeX - semi_length, cubeY, cubeZ - semi_length}, Vector3{float(trantor->x), float(trantor->y), 0.0}, {0, 255, 255, 255});
+            // }
+        }
     }
 }

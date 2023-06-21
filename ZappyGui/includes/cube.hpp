@@ -9,9 +9,12 @@
 #define CUBE_HPP_
 
 #include <raylib.h>
+#include <vector>
+#include "graphic.hpp"
 
 namespace ZappyGui
 {
+    //typedef struct trantor trantor_t;
     class Cube {
         public:
             // @brief Create a cube
@@ -28,7 +31,8 @@ namespace ZappyGui
             float cubeLength;
             Color cubeColor;
             float semi_length;
-            void Draw();
+            //void Draw(bool isBroadcast, std::vector<ZappyGui::trantor_t> trantors);
+            void Draw(bool isBroadcast);
         private:
         protected:
     };

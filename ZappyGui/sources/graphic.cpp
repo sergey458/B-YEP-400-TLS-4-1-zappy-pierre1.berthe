@@ -22,6 +22,7 @@ namespace ZappyGui
         red_team_name = "";
         lightgray_team_name = "";
         yellow_team_name = "";
+        checkBroadcastEvery100 = 0;
     }
 
     int Graphic::count_trantor_on_case(int x, int z)
@@ -47,23 +48,23 @@ namespace ZappyGui
         //Change the nose to reflect the direction faced by the trantor
         if (orientation == NORTH) {
             ZappyGui::Cube nose(x + NOSE_X, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-            trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+            trantor_t new_trantor = {true, false, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
             this->trantors.push_back(new_trantor);
         } if (orientation == EAST) {
             ZappyGui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z + NOSE_Z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-            trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+            trantor_t new_trantor = {true, false, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
             this->trantors.push_back(new_trantor);
         } if (orientation == SOUTH) {
             ZappyGui::Cube nose(x - NOSE_X, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-            trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+            trantor_t new_trantor = {true, false, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
             this->trantors.push_back(new_trantor);
         } if (orientation == WEST) {
             ZappyGui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z - NOSE_Z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-            trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+            trantor_t new_trantor = {true, false, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
             this->trantors.push_back(new_trantor);
         } if (orientation == NO_ORIENTATION) {
             ZappyGui::Cube nose(x, TRANTOR_Y + extra_y + NOSE_Y, z, NOSE_WIDTH, NOSE_HEIGHT, NOSE_LENGTH, team_color);
-            trantor_t new_trantor = {true, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
+            trantor_t new_trantor = {true, false, x, z, trantor, nose, status, number, orientation, level, team_name, team_color};
             this->trantors.push_back(new_trantor);
         }
     }
@@ -183,6 +184,10 @@ namespace ZappyGui
         this->map_.Draw();
 
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+            if (trantor->isBroadcast && checkBroadcastEvery100 == 99) {
+                change_trantor_status(trantor->number, BASIC);
+                trantor->isBroadcast = false;
+            }
             if (trantor->is_alive == true) {
                 trantor->body.Draw();
                 trantor->status.Draw();
@@ -197,6 +202,11 @@ namespace ZappyGui
         this->draw_text();
         this->camera_.Stop3DMode();
         this->window_.StopDrawing();
+
+        checkBroadcastEvery100 += 1;
+        if (checkBroadcastEvery100 == 100) {
+            checkBroadcastEvery100 = 0;
+        }
         return 0;
     }
 

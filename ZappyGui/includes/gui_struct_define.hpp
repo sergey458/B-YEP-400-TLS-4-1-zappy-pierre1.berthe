@@ -47,6 +47,7 @@
 #define LAYING Color{255, 0, 0, 255}// red
 #define EXPULTION Color{0, 0, 0, 255}// black
 #define INCANTATION Color{255, 128, 0, 255}// light orage
+#define BROADCAST Color{0, 255, 255, 255}// light blue
     // TODO: add other status
 
 // Status position

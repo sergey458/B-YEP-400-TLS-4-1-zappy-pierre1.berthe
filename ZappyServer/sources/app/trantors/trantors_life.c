@@ -31,13 +31,6 @@ static void send_gui_death(data_t *data)
     free(msg);
 }
 
-void send_ai_death(data_t *data)
-{
-    client_t *client = data->clients[data->current_client_index];
-
-    add_output(&client, "dead\n");
-}
-
 static void trantor_death(data_t *data)
 {
     send_gui_death(data);

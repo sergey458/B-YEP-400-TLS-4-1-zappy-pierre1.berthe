@@ -16,5 +16,7 @@ int cmd_connect_nbr(data_t *data, char **args)
     if (args != NULL)
         return error_cmd_parameter(data);
     add_output(&client, response);
+    if (response != NULL)
+        free(response);
     return 0;
 }

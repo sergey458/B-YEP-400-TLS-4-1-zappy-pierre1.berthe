@@ -24,7 +24,7 @@ int elevate_level_four(trantor_t **trantors,
         return -1;
     }
 
-    for (int i = 0; i < map->nb_clients; i++) {
+    for (int i = 0; i < map->nb_trantors; i++) {
         if (trantors[i] == NULL)
             continue;
         if (trantor->y == trantors[i]->y && trantor->x == trantors[i]->x
@@ -46,7 +46,7 @@ int elevate_level_five(trantor_t **trantors,
         return -1;
     }
 
-    for (int i = 0; i < map->nb_clients; i++) {
+    for (int i = 0; i < map->nb_trantors; i++) {
         if (trantors[i] == NULL)
             continue;
         if (trantor->y == trantors[i]->y && trantor->x == trantors[i]->x
@@ -68,7 +68,7 @@ int elevate_level_six(trantor_t **trantors,
         return -1;
     }
 
-    for (int i = 0; i < map->nb_clients; i++) {
+    for (int i = 0; i < map->nb_trantors; i++) {
         if (trantors[i] == NULL)
             continue;
         if (trantor->y == trantors[i]->y && trantor->x == trantors[i]->x
@@ -90,7 +90,7 @@ int elevate_level_seven(trantor_t **trantors,
         return -1;
     }
 
-    for (int i = 0; i < map->nb_clients; i++) {
+    for (int i = 0; i < map->nb_trantors; i++) {
         if (trantors[i] == NULL)
             continue;
         if (trantor->y == trantors[i]->y && trantor->x == trantors[i]->x
@@ -113,7 +113,7 @@ int elevate_level_height(trantor_t **trantors,
         return -1;
     }
 
-    for (int i = 0; i < map->nb_clients; i++) {
+    for (int i = 0; i < map->nb_trantors; i++) {
         if (trantors[i] == NULL)
             continue;
         if (trantor->y == trantors[i]->y && trantor->x == trantors[i]->x

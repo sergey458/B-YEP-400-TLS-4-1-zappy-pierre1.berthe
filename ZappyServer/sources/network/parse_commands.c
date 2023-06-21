@@ -51,12 +51,20 @@ static int handle_new_client(data_t *data)
         client->type = GRAPHIC;
         client->is_init = 1;
         send_gui_handshake(data);
-    } else if (does_team_exist(client->input, data)) {
-        if (get_team_available_slots(data, client->input) > 0) {
+    } else {
+        if (does_team_exist(client->input, data)) {
+            puts("team exist");
+            printf("available slots: %d\n",
+                get_team_available_slots(data, client->input));
+        } else
+            puts("team does not exist");
+        if (does_team_exist(client->input, data) &&
+            get_team_available_slots(data, client->input) > 0) {
             printf("New AI client\n");
             set_ai_client(data);
             send_ai_handshake(data);
         } else {
+            printf("bad ai client, closing connection\n");
             send(client->fd, "ko\n", 3, 0);
             handle_quit(client);
         }

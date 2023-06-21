@@ -28,7 +28,7 @@ int cmd_plv(data_t *data, char **args)
     size_t size = 0;
     if (args == NULL || word_array_len(args) != 1 || !is_int(args[0]))
         return error_cmd_parameter(data);
-    for (int i = 0; i < data->map->nb_clients; i++) {
+    for (int i = 0; i < data->map->nb_trantors; i++) {
         if (data->trantors[i] == NULL)
             continue;
         if (data->trantors[i]->id == atoi(args[0])) {

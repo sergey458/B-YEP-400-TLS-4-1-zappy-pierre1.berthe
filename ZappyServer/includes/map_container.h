@@ -52,7 +52,7 @@ typedef struct global_map_s {
     int time; // to change (time in ms)
     int width;
     int height;
-    int nb_clients;
+    int nb_trantors;
     map_box_t ***map;
     size_t spawn_time_units;
 } global_map_t;

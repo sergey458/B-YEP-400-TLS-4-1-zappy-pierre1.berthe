@@ -21,6 +21,7 @@
 #include "utils.h"
 #include "map_container.h"
 #include "manage_commands.h"
+#include "team_managment.h"
 
 data_t *init_data(zappy_arg_t *zappy_args)
 {
@@ -29,6 +30,7 @@ data_t *init_data(zappy_arg_t *zappy_args)
     data->current_client_index = -1;
     data->clients = init_clients();
     data->trantors = create_trantors(zappy_args);
+    set_trantors_teams(data->trantors, zappy_args);
     data->teams = zappy_args->names;
     data->add_time_unit = 0;
     data->last_time_unit = curr_time_to_unit(zappy_args->freq);
@@ -40,7 +42,7 @@ void free_data(data_t *data)
 {
     close_clients(data->clients);
     printf("@free teams\n");
-    free_trantors(data->trantors, data->map->nb_clients);
+    free_trantors(data->trantors, data->map->nb_trantors);
     free(data);
 }
 

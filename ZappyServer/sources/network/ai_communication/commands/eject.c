@@ -12,7 +12,7 @@
 
 static void cmd_eject_two(data_t *data)
 {
-    for (int i = 0; i != data->map->nb_clients; i++) {
+    for (int i = 0; i != data->map->nb_trantors; i++) {
         if (data->trantors[i] == NULL)
             continue;
         if (data->trantors[data->current_client_index]->x ==

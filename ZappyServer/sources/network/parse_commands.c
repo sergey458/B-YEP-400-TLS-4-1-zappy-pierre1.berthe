@@ -17,6 +17,7 @@
 #include "utils.h"
 #include "trantors.h"
 #include "team_managment.h"
+#include "events.h"
 
 static int does_team_exist(char *team_name, data_t *data)
 {
@@ -49,6 +50,7 @@ static void set_ai_client(data_t *data)
     data->trantors[data->current_client_index]->team = strdup(client->input);
     data->trantors[data->current_client_index]->isEgg = 0;
     send_ai_handshake(data);
+    pnw(data);
     broadcast_gui(data->clients, "ebo ");
     broadcast_gui(data->clients, inttos(data->current_client_index));
     broadcast_gui(data->clients, "\n");

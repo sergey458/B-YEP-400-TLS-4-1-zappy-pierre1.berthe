@@ -17,7 +17,8 @@ bool check_game_end(data_t *data)
         if (data->trantors[i]->is_dead == false)
             nb_players++;
     }
-    if (nb_players <= 1)
-        return true;
-    return false;
+    if (nb_players > 1)
+        return false;
+    puts("Game ended");
+    return true;
 }

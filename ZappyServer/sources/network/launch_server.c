@@ -41,7 +41,7 @@ data_t *init_data(zappy_arg_t *zappy_args)
 void free_data(data_t *data)
 {
     close_clients(data->clients);
-    printf("@free teams\n");
+    puts("freeing trantors");
     free_trantors(data->trantors, data->map->nb_trantors);
     free(data);
 }

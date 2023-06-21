@@ -36,11 +36,9 @@ namespace ZappyGui
         if (FD_ISSET(_serverTransmission.fd, &read_fd_set)) {
             status += read_server_input();
         }
-        std::cout << "write_outputs" << std::endl;
         if (FD_ISSET(_serverTransmission.fd, &write_fd_set)) {
             write_outputs(_serverTransmission);
         }
-        std::cout << "status: " << status << std::endl;
         if (status >= 1)
             return 1;
         if (_gui.update())

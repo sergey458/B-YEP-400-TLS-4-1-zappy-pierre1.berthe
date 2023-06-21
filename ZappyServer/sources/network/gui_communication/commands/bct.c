@@ -23,6 +23,8 @@ static void cmd_bct_two(data_t *data, char **args, client_t *client,
         data->map->map[atoi(args[1])][atoi(args[0])]->phiras,
         data->map->map[atoi(args[1])][atoi(args[0])]->thystame);
     add_output(&client, response);
+    if (response != NULL)
+        free(response);
 }
 
 int cmd_bct(data_t *data, char **args)

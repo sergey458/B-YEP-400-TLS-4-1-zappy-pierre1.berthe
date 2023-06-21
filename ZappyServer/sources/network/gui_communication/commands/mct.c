@@ -47,6 +47,8 @@ int cmd_mct(data_t *data, char **args)
                 data->map->map[y][x]->sibur, data->map->map[y][x]->mendiane,
                 data->map->map[y][x]->phiras, data->map->map[y][x]->thystame);
             add_output(&client, response);
+            if (response != NULL)
+                free(response);
         }
     }
     return 0;

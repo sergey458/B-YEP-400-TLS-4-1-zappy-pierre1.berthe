@@ -45,5 +45,7 @@ int cmd_ppo(data_t *data, char **args)
         }
     }
     add_output(&client, response);
+    if (response != NULL)
+        free(response);
     return 0;
 }

@@ -9,10 +9,9 @@
 #include "client_network.hpp"
 #include "../includes/gui_struct_define.hpp"
 
-int main(int ac, char **av)
+int main()
 {
     ZappyGui::parsingGUI parser;
-    int retValue = 0;
 
     // [TODO] Uncomment this when graphic is ready
     // retValue = parser.parseArgs(ac, av);

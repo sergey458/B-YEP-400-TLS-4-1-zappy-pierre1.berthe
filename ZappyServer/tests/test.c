@@ -6,7 +6,6 @@
 */
 
 #include <criterion/criterion.h>
-#include "includes/header.h"
 
 Test(test, first_test)
 {

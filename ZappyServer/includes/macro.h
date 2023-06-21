@@ -6,8 +6,8 @@
 */
 
 #ifndef MACRO_H_
-#define MACRO_H_
+    #define MACRO_H_
 
-#define ERROR_LEAVE 84
+    #define ERROR_LEAVE 84
 
 #endif /* !MACRO_H_ */

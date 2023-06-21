@@ -10,13 +10,14 @@
 void init_single_client(client_t **client)
 {
     (*client)->fd = -1;
-    (*client)->username = NULL;
-    (*client)->uuid = NULL;
     (*client)->input = NULL;
     (*client)->output = strdup("");
-    (*client)->team_uuid = NULL;
-    (*client)->channel_uuid = NULL;
-    (*client)->thread_uuid = NULL;
+    (*client)->uuid = NULL;
+    (*client)->username = NULL;
+    (*client)->team_name = NULL;
+    (*client)->is_init = 0;
+    (*client)->time_unit = 0;
+    (*client)->type = UNDEFINED;
 }
 
 void close_single_client(client_t *client)
@@ -31,10 +32,10 @@ void close_single_client(client_t *client)
         free(client->input);
     if (client->output != NULL)
         free(client->output);
-    if (client->team_uuid != NULL)
-        free(client->team_uuid);
-    if (client->channel_uuid != NULL)
-        free(client->channel_uuid);
-    if (client->thread_uuid != NULL)
-        free(client->thread_uuid);
+    if (client->team_name != NULL)
+        free(client->team_name);
+    client->fd = -1;
+    client->is_init = 0;
+    client->time_unit = 0;
+    client->type = UNDEFINED;
 }

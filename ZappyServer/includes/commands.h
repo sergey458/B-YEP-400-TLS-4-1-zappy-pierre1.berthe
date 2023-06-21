@@ -1,0 +1,16 @@
+/*
+** EPITECH PROJECT, 2023
+** B-YEP-400-TLS-4-1-zappy-pierre1.berthe
+** File description:
+** commands
+*/
+
+#ifndef COMMANDS_H_
+    #define COMMANDS_H_
+    #include "server_network.h"
+
+    // network/error_messages.c/
+    int error_cmd_parameter(data_t *data);
+    int error_cmd_not_found(data_t *data);
+
+#endif /* !COMMANDS_H_ */

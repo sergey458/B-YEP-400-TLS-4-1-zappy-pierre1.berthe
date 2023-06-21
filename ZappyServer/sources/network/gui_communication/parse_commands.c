@@ -10,6 +10,7 @@
 #include "gui_commands.h"
 #include "utils.h"
 #include "manage_commands.h"
+#include "trantors.h"
 
 static const command_t GUI_COMMANDS[] = {
     {"msz", &cmd_msz, 0, NULL},

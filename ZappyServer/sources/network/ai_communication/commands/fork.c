@@ -7,6 +7,14 @@
 
 #include "server_network.h"
 #include "commands.h"
+#include "utils.h"
+
+static void send_gui_message(data_t *data)
+{
+    broadcast_gui(data->clients, "pfk ");
+    broadcast_gui(data->clients, inttos(data->current_client_index));
+    broadcast_gui(data->clients, "\n");
+}
 
 int cmd_fork(data_t *data, char **args)
 {
@@ -14,7 +22,7 @@ int cmd_fork(data_t *data, char **args)
 
     if (args != NULL)
         return error_cmd_parameter(data);
-    // to do
+    send_gui_message(data);
     add_output(&client, "ok\n");
     return 0;
 }

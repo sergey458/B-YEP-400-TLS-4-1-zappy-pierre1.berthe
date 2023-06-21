@@ -15,6 +15,8 @@
 #include "gui_commands.h"
 #include "ai_commands.h"
 #include "utils.h"
+#include "trantors.h"
+#include "team_managment.h"
 
 static int does_team_exist(char *team_name, data_t *data)
 {
@@ -26,6 +28,29 @@ static int does_team_exist(char *team_name, data_t *data)
     return 0;
 }
 
+static void set_gui_client(data_t *data)
+{
+    client_t *client = data->clients[data->current_client_index];
+
+    printf("New graphic client\n");
+    client->type = GRAPHIC;
+    client->is_init = 1;
+    send_gui_handshake(data);
+}
+
+static void set_ai_client(data_t *data)
+{
+    client_t *client = data->clients[data->current_client_index];
+
+    printf("New AI client\n");
+    client->type = AI;
+    client->team_name = strdup(client->input);
+    client->is_init = 1;
+    data->trantors[data->current_client_index]->team = strdup(client->input);
+    data->trantors[data->current_client_index]->isEgg = 0;
+    send_ai_handshake(data);
+}
+
 static int handle_new_client(data_t *data)
 {
     client_t *client = data->clients[data->current_client_index];
@@ -33,22 +58,18 @@ static int handle_new_client(data_t *data)
     if (client->is_init)
         return -1;
     if (strcmp(client->input, "GRAPHIC") == 0) {
-        printf("New graphic client\n");
-        client->type = GRAPHIC;
-        client->is_init = 1;
-        return 0;
-    }
-    if (does_team_exist(client->input, data)) {
-        printf("New AI client\n");
-        client->type = AI;
-        client->team_name = strdup(client->input);
-        client->is_init = 1;
-        // TODO  CLIENT-NUM indicates the number of slots available on the server for the TEAM-NAME team.
-        // If this number is greater than or equal to 1, a new client can connect. Otherwise, the connection is
-        // aborted.
-        // TODO  X and Y indicate the world’s dimensions.
-        data->trantors[data->current_client_index]->isEgg = 0;
-        return 0;
+        set_gui_client(data);
+    } else {
+        if (does_team_exist(client->input, data)) {
+            if (get_team_available_slots(data, client->input) >= 1) {
+                    set_ai_client(data);
+            } else {
+                printf("Team %s is full\n", client->input);
+                send(client->fd, "ko\n", 3, 0);
+            }
+        } else {
+            send(client->fd, "ko\n", 3, 0);
+        }
     }
     return 0;
 }
@@ -60,6 +81,8 @@ int parse_command(data_t *data)
     int status = -1;
     client_t *client = data->clients[data->current_client_index];
 
+    if (client->input == NULL)
+        return -1;
     command_name = strtok(strdup(client->input), " ");
     if (strlen(client->input) > strlen(command_name))
         args = parse_words(client->input + strlen(command_name) + 1);

@@ -5,6 +5,7 @@
 ** handle_clients
 */
 
+#include <bits/types/struct_timeval.h>
 #include <errno.h>
 #include <signal.h>
 #include <string.h>
@@ -45,10 +46,11 @@ void select_clients(struct sockaddr_in *addr, int server_fd, data_t *data)
 {
     fd_set read_fd_set;
     fd_set write_fd_set;
+    struct timeval timeout = {0, 0};
 
     get_fd_set(data->clients, &read_fd_set, &write_fd_set);
     FD_SET(server_fd, &read_fd_set);
-    select(FD_SETSIZE, &read_fd_set, &write_fd_set, NULL, NULL);
+    select(FD_SETSIZE, &read_fd_set, &write_fd_set, NULL, &timeout);
     if (FD_ISSET(server_fd, &read_fd_set))
         welcome_selected_client((struct sockaddr *) addr, server_fd,
             data->clients);

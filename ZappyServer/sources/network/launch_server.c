@@ -21,6 +21,7 @@
 #include "utils.h"
 #include "map_container.h"
 #include "manage_commands.h"
+#include "team_managment.h"
 
 data_t *init_data(zappy_arg_t *zappy_args)
 {
@@ -29,6 +30,7 @@ data_t *init_data(zappy_arg_t *zappy_args)
     data->current_client_index = -1;
     data->clients = init_clients();
     data->trantors = create_trantors(zappy_args);
+    set_trantors_teams(data->trantors, zappy_args);
     data->teams = zappy_args->names;
     data->add_time_unit = 0;
     data->last_time_unit = curr_time_to_unit(zappy_args->freq);
@@ -39,8 +41,8 @@ data_t *init_data(zappy_arg_t *zappy_args)
 void free_data(data_t *data)
 {
     close_clients(data->clients);
-    printf("@free teams\n");
-    free_trantors(data->trantors, data->map->nb_clients);
+    puts("freeing trantors");
+    free_trantors(data->trantors, data->map->nb_trantors);
     free(data);
 }
 
@@ -48,15 +50,17 @@ static void listen_to_inputs(struct sockaddr_in *addr, int server_fd,
     zappy_arg_t *zappy_args)
 {
     data_t *data = NULL;
+    bool end = false;
 
     data = init_data(zappy_args);
-    while (1) {
+    update_time(data);
+    while (!end) {
         update_time(data);
         update_life(data);
         update_map(data);
         select_clients(addr, server_fd, data);
         manage_clients_commands(data);
-        // TODO check if the game is over
+        end = check_game_end(data);
     }
     free_data(data);
 }

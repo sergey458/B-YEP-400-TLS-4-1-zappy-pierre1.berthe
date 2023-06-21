@@ -27,12 +27,10 @@ class Client:
         self.disconnect()
 
     def receive(self) -> str:
-        if b'\n' in self.read_buffer:
-            tmp = self.read_buffer[:self.read_buffer.index(b'\n')]
-            self.read_buffer = self.read_buffer[self.read_buffer.index(
-                b'\n') + 1:]
-            if tmp == b"dead":
-                raise RuntimeError("I'm dead lul")
-            return tmp.decode()
-        self.read_buffer += self.sock.recv(1024)
-        return self.receive()
+        while b'\n' not in self.read_buffer:
+            self.read_buffer += self.sock.recv(1024)
+        tmp = self.read_buffer[:self.read_buffer.index(b'\n')]
+        self.read_buffer = self.read_buffer[self.read_buffer.index(b'\n') + 1:]
+        if tmp == b"dead":
+            raise RuntimeError("I'm dead lul")
+        return tmp.decode()

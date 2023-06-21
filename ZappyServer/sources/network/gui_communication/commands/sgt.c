@@ -22,5 +22,7 @@ int cmd_sgt(data_t *data, char **args)
         return 84;
     sprintf(response, "sgt %d\n", data->map->freq);
     add_output(&client, response);
+    if (response != NULL)
+        free(response);
     return 0;
 }

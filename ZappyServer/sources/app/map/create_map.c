@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include "macro.h"
 #include "map_container.h"
+#include "utils.h"
 
 void alloc_map_line(global_map_t *my_map, int i)
 {
@@ -65,13 +66,15 @@ void free_map(global_map_t *my_map)
 global_map_t *create_map(zappy_arg_t *zappy_arg_v)
 {
     global_map_t *my_map;
+    int clients_nb = 0;
 
+    clients_nb = word_array_len(zappy_arg_v->names) * zappy_arg_v->clientsNb;
     my_map = malloc(sizeof(global_map_t));
     if (my_map == NULL)
         exit(ERROR_LEAVE);
     my_map->width = zappy_arg_v->width;
     my_map->height = zappy_arg_v->height;
-    my_map->nb_clients = zappy_arg_v->clientsNb;
+    my_map->nb_trantors = clients_nb;
     my_map->freq = zappy_arg_v->freq;
     alloc_map(my_map);
     return my_map;

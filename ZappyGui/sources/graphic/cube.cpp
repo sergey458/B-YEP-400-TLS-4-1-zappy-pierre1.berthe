@@ -7,7 +7,7 @@
 
 #include "cube.hpp"
 
-namespace Zappy_gui
+namespace ZappyGui
 {
     Cube::Cube(float cubeX, float cubeY, float cubeZ, float cubeWidth, float cubeHeight, float cubeLength, Color cubeColor)
     {
@@ -25,9 +25,12 @@ namespace Zappy_gui
     {
     }
 
-    void Cube::Draw()
+    void Cube::Draw(bool isBroadcast, float xTrantor, float yTrantor, float zTrantor)
     {
         DrawCube(Vector3{cubeX - semi_length, cubeY, cubeZ - semi_length}, cubeWidth, cubeHeight, cubeLength, cubeColor);
         DrawCubeWires(Vector3{cubeX - semi_length, cubeY, cubeZ - semi_length}, cubeWidth, cubeHeight, cubeLength, BLACK);
+        if (isBroadcast == true) {
+            DrawLine3D(Vector3{cubeX - semi_length, cubeY, cubeZ - semi_length}, Vector3{xTrantor, yTrantor, zTrantor}, Color{0, 255, 255, 255});
+        }
     }
 }

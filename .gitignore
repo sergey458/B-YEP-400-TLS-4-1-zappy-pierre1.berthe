@@ -66,8 +66,11 @@ zappy_server
 debug
 unit_test
 
+# Python cache
+__pycache__/
 
 # Python .venv
 .venv
+
 # script tmp file
 coding-style-report*

@@ -17,14 +17,15 @@ int cmd_tna(data_t *data, char **args)
 
     if (args != NULL)
         return error_cmd_parameter(data);
-    for (int i = 0; i < data->team_cli_nbr; i++) {
+    for (int i = 0; data->teams[i] != NULL; i++) {
         size = snprintf(response, 0, "tna %s\n", data->teams[i]);
         response = malloc(sizeof(char) * (size + 1));
         if (response == NULL)
             return 84;
         sprintf(response, "tna %s\n", data->teams[i]);
         add_output(&client, response);
+        if (response != NULL)
+            free(response);
     }
     return 0;
 }
-

@@ -25,6 +25,7 @@ SRC			=	$(addprefix sources/,							\
 				app/trantors/trantors_vision_two.c				\
 				app/trantors/trantors_life.c 					\
         		network/ai_communication/parse_commands.c 		\
+				network/ai_communication/handshake.c 			\
 				network/ai_communication/commands/broadcast.c 	\
 				network/ai_communication/commands/connect_nbr.c \
 				network/ai_communication/commands/eject.c 		\
@@ -38,6 +39,7 @@ SRC			=	$(addprefix sources/,							\
 				network/ai_communication/commands/set.c 		\
 				network/ai_communication/commands/take.c 		\
 				network/gui_communication/parse_commands.c 		\
+				network/gui_communication/handshake.c 			\
 				network/gui_communication/commands/bct.c 		\
 				network/gui_communication/commands/mct.c 		\
 				network/gui_communication/commands/msz.c 		\
@@ -47,10 +49,13 @@ SRC			=	$(addprefix sources/,							\
 				network/gui_communication/commands/sgt.c 		\
 				network/gui_communication/commands/sst.c 		\
 				network/gui_communication/commands/tna.c 		\
+				network/gui_communication/events/pnw.c 			\
 				network/calc_time.c								\
+				network/check_game_end.c 						\
 				network/error_messages.c						\
 				network/launch_server.c							\
 				network/manage_commands.c						\
+				network/manage_teams.c							\
 				network/handle_clients.c 						\
 				network/single_client_lifecycle.c				\
 				network/welcome_single_client.c					\
@@ -66,14 +71,14 @@ SRC			=	$(addprefix sources/,							\
 				utils/inttos.c									\
 				utils/word_array_len.c							\
 				utils/revstr.c									\
-				utils/parse_words.c							\
+				utils/parse_words.c								\
 				utils/rm_line_from_file.c						\
 				utils/is_int.c                              	\
 				)
 MAIN		=	sources/main.c
-TEST		=	tests/unit_test.c
+# TEST		=	tests/unit_test.c
 INCLUDEPATH	=	includes
-TESTOBJ		=	$(TEST:.c=.o)
+# TESTOBJ		=	$(TEST:.c=.o)
 OBJ			=	$(SRC:.c=.o)
 MAINOBJ		=	$(MAIN:.c=.o)
 
@@ -85,7 +90,7 @@ MAINOBJ		=	$(MAIN:.c=.o)
 ## name of the binaries
 EXEC		=	../zappy_server
 DEBUGBIN	=	debug
-TESTBIN		=	unit_test
+TESTBIN		=	tests/test.sh
 
 ## flags
 CFLAGS		=	-Wextra -Wall $(addprefix -I, $(INCLUDEPATH)) -lm
@@ -93,7 +98,7 @@ LDFLAGS		=	$(foreach lib, $(LIBS), $(addprefix -L, $(dir $(lib)))		\
 				$(addprefix -l, $(subst lib,,$(basename $(notdir $(lib))))))\
 				-ldl
 DEBUGFLAGS	=	-g3
-TESTFLAGS	=	-lcriterion
+# TESTFLAGS	=	-lcriterion
 
 ## compilator
 $(CC)	=	gcc
@@ -129,7 +134,7 @@ clean:
 fclean: clean
 	@rm -f $(EXEC)
 	@rm -f $(DEBUGBIN)
-	@rm -f $(TESTBIN)
+	# @rm -f $(TESTBIN)
 	@printf "\e[0;33mDeleted $(EXEC) binary\e[0m\n"
 	$(foreach lib, $(LIBS), $(MAKE) -C $(dir $(lib)) fclean;)
 	@echo -e "\e[1;36mDeleted all temporary files\e[0m"
@@ -141,9 +146,9 @@ debug: fclean do_libs $(OBJ) $(MAINOBJ)
 	@$(CC) -o $(DEBUGBIN) $(OBJ) $(MAINOBJ) $(LDFLAGS) $(CFLAGS)
 	@echo -e "\e[1;36mFinished compiling $(DEBUGBIN) $@\e[0m"
 
-unit_tests: fclean do_libs $(OBJ)
-	@$(CC) -o $(TESTBIN) $(OBJ) $(TEST OBJ) $(LDFLAGS) $(CFLAGS) $(TESTFLAGS)
-	@echo -e "\e[1;36mFinished compiling $(TESTBIN) $@\e[0m"
+# unit_tests: fclean do_libs $(OBJ)
+# 	@$(CC) -o $(TESTBIN) $(OBJ) $(TEST OBJ) $(LDFLAGS) $(CFLAGS) $(TESTFLAGS)
+# 	@echo -e "\e[1;36mFinished compiling $(TESTBIN) $@\e[0m"
 
 run_tests: unit_tests
 	./$(TESTBIN)

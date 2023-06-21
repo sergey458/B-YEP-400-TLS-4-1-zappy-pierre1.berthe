@@ -7,7 +7,7 @@
 
 #include "camera.hpp"
 
-namespace Zappy_gui
+namespace ZappyGui
 {
     Camera::Camera(int posX, int posY, int posZ, int targetX, int targetY, int targetZ, int upX, int upY, int upZ, int fovX, int fovY, int fovZ)
     {

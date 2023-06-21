@@ -10,7 +10,7 @@
 /**
  * @brief send error message to client depending on its type
  *
- * @param data 
+ * @param data
  * @return int (84)
  */
 int error_cmd_parameter(data_t *data)

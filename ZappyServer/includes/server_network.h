@@ -10,7 +10,6 @@
 
     #include "args_parsing.h"
     #include "map_container.h"
-    #include "trantors.h"
     #include <stdio.h>
     #include <stdlib.h>
     #include <string.h>
@@ -21,12 +20,14 @@
     #include <sys/types.h>
     #include <netinet/in.h>
     #include <arpa/inet.h>
+    #include <stdbool.h>
 
     #define MAX_CONNECTIONS 1000
     #define CMD_BUFFER_SIZE 11
 
     typedef struct global_map_s global_map_t;
     typedef struct command_s command_t;
+    typedef struct trantor_s trantor_t;
 
     enum cl_type {
         UNDEFINED,
@@ -81,6 +82,8 @@
     client_t **clients);
     void read_selected_client(data_t *data);
     void write_to_selected_client(client_t **client);
+    void remove_cmd_from_queue(client_t *client);
+    void destroy_command(command_t *command);
 
     // calc_time.c
     size_t time_to_unit(const struct timeval time, const size_t freq);
@@ -92,5 +95,8 @@
 
     // /app/trantors/trantors_life.c
     void update_life(data_t *data);
+
+    // /network/check_game_end.c
+    bool check_game_end(data_t *data);
 
 #endif /* SERVER_NETWORK_H */

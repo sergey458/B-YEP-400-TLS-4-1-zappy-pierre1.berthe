@@ -20,7 +20,7 @@ int elevate_level_two(trantor_t **trantors,
     map->map[trantor->x][trantor->y]->linemate < 1) {
         return -1;
     }
-    for (int i = 0; i < map->nb_clients; i++) {
+    for (int i = 0; i < map->nb_trantors; i++) {
         if (trantors[i] == NULL)
             continue;
         if (trantor->y == trantors[i]->y && trantor->x == trantors[i]->x
@@ -41,7 +41,7 @@ int elevate_level_three(trantor_t **trantors,
         return -1;
     }
 
-    for (int i = 0; i < map->nb_clients; i++) {
+    for (int i = 0; i < map->nb_trantors; i++) {
         if (trantors[i] == NULL)
             continue;
         if (trantor->y == trantors[i]->y && trantor->x == trantors[i]->x
@@ -76,7 +76,7 @@ int elevate(trantor_t **trantors, trantor_t *trantor, global_map_t *map)
 {
     int nb_players_on_tile = 0;
 
-    for (int i = 0; i < map->nb_clients; i++) {
+    for (int i = 0; i < map->nb_trantors; i++) {
         if (trantors[i] == NULL)
             continue;
         if (trantor->y == trantors[i]->y && trantor->x == trantors[i]->x

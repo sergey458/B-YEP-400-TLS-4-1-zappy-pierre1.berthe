@@ -24,5 +24,7 @@ int cmd_msz(data_t *data, char **args)
         return 84;
     sprintf(response, "msz %d %d\n", data->map->width, data->map->height);
     add_output(&client, response);
+    if (response != NULL)
+        free(response);
     return 0;
 }

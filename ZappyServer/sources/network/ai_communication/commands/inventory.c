@@ -7,19 +7,24 @@
 
 #include "server_network.h"
 #include "commands.h"
+#include "trantors.h"
 
 static char *inventory_to_string(int inventory[7])
 {
     char *msg = NULL;
     size_t size = 0;
 
-    size = snprintf(msg, 0, "[food %d, linemate %d, deraumere %d, sibur %d, mendiane %d, phiras %d, tystame %d]\n",
-        inventory[0], inventory[1], inventory[2], inventory[3], inventory[4], inventory[5], inventory[6]);
+    size = snprintf(msg, 0,"[food %d, linemate %d, deraumere %d"\
+        ", sibur %d, mendiane %d, phiras %d, tystame %d]\n",
+        inventory[0], inventory[1], inventory[2], inventory[3],
+        inventory[4], inventory[5], inventory[6]);
     msg = malloc(sizeof(char) * (size + 1));
     if (msg == NULL)
         return NULL;
-    sprintf(msg, "[food %d, linemate %d, deraumere %d, sibur %d, mendiane %d, phiras %d, tystame %d]\n",
-        inventory[0], inventory[1], inventory[2], inventory[3], inventory[4], inventory[5], inventory[6]);
+    sprintf(msg, "[food %d, linemate %d, deraumere %d"\
+        ", sibur %d, mendiane %d, phiras %d, tystame %d]\n",
+        inventory[0], inventory[1], inventory[2], inventory[3],
+        inventory[4], inventory[5], inventory[6]);
     return msg;
 }
 

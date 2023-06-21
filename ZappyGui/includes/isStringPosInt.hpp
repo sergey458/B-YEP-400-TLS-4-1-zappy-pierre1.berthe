@@ -6,11 +6,12 @@
 */
 
 #ifndef ISSTRINGPOSINT_HPP_
-#define ISSTRINGPOSINT_HPP_
+    #define ISSTRINGPOSINT_HPP_
+    #include <string>
 
-#include <string>
-
-bool isStringPosInt(std::string str);
-
+namespace ZappyGui
+{
+    bool isStringPosInt(std::string str);
+}
 
 #endif

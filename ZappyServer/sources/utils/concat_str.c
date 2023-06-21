@@ -18,6 +18,8 @@ int concat_str(char **str_origin, const char *str_append)
 {
     char *result = NULL;
 
+    if (str_origin == NULL || *str_origin == NULL || str_append == NULL)
+        return 84;
     result = malloc(strlen(*str_origin) + strlen(str_append) + 1);
     if (result == NULL)
         return 84;

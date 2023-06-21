@@ -36,9 +36,18 @@ namespace ZappyGui
         input = read_input(_serverTransmission.fd);
         if (input.empty())
             return 0;
-        events = str_to_word_array(input, '\r');
-        for (std::string event : events)
+        std::cout << input<< "." << std::endl;
+        _readBuffer += input;
+        events = str_to_word_array(_readBuffer, '\n');
+        for (std::string event : events) {
+            if (_readBuffer.back() != '\n' && event == events.back())
+                break;
             status = parse_event(event, _serverTransmission);
+        }
+        size_t pos = _readBuffer.find_last_of("\n");
+        if (pos != std::string::npos) {
+            _readBuffer.erase(0, pos + 1);
+        }
         return status;
     }
 }

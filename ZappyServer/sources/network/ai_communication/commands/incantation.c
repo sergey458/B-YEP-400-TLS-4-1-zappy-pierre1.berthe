@@ -8,11 +8,38 @@
 #include "server_network.h"
 #include "commands.h"
 #include "utils.h"
+#include "trantors.h"
+
+static void send_gui_message(data_t *data)
+{
+    trantor_t *curr_trantor = data->trantors[data->current_client_index];
+
+    broadcast_gui(data->clients, "pie ");
+    broadcast_gui(data->clients, inttos(curr_trantor->x));
+    broadcast_gui(data->clients, " ");
+    broadcast_gui(data->clients, inttos(curr_trantor->y));
+    broadcast_gui(data->clients, " ");
+    broadcast_gui(data->clients, inttos(curr_trantor->level));
+    broadcast_gui(data->clients, "\n");
+}
+
+static void send_ai_message(data_t *data, int level)
+{
+    client_t *client = data->clients[data->current_client_index];
+    char *response = NULL;
+
+    response = inttos(level);
+    add_output(&client, "Elevation underway\n");
+    add_output(&client, "Current level: ");
+    add_output(&client, response);
+    add_output(&client, "\n");
+    if (response != NULL)
+        free(response);
+}
 
 int cmd_incantation(data_t *data, char **args)
 {
     client_t *client = data->clients[data->current_client_index];
-    char *response = NULL;
     int level = 0;
 
     if (args != NULL)
@@ -20,13 +47,8 @@ int cmd_incantation(data_t *data, char **args)
     level = elevate(data->trantors, data->trantors[data->current_client_index],
         data->map);
     if (level != -1) {
-        response = inttos(level);
-        add_output(&client, "Elevation underway\n");
-        add_output(&client, "Current level: ");
-        add_output(&client, response);
-        add_output(&client, "\n");
-        if (response != NULL)
-            free(response);
+        send_ai_message(data, level);
+        send_gui_message(data);
     } else
         add_output(&client, "ko\n");
     return 0;

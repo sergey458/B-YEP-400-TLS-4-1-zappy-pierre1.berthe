@@ -5,25 +5,29 @@
 ** pfk
 */
 
-#include "gui_struct.hpp"
+#include "graphic.hpp"
 #include "../../../includes/isStringPosInt.hpp"
 
-void gui_struct::command_pfk(std::string args)
+namespace ZappyGui
 {
-    if (isStringPosInt(args) == false) {
-        std::cerr << "Error: pfk: bad arguments" << std::endl;
-        return;
+    int Graphic::command_pfk(std::string args, TransmissionDesc &server_data)
+    {
+        if (isStringPosInt(args) == false) {
+            std::cerr << "Error: pfk: bad arguments" << std::endl;
+            return 0;
+        }
+        this->dep_pfk(std::stoi(args));
+        return 0;
     }
-    this->dep_pfk(std::stoi(args));
-}
 
-// The trantor nb is laying an egg
-void gui_struct::dep_pfk(int nb)
-{
-    //Create an egg of the same
-    for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
-        if (trantor->number == nb) {
-            this->change_trantor_status(nb, LAYING);
+    // The trantor nb is laying an egg
+    void Graphic::dep_pfk(int nb)
+    {
+        //Create an egg of the same
+        for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
+            if (trantor->number == nb) {
+                this->change_trantor_status(nb, LAYING);
+            }
         }
     }
 }

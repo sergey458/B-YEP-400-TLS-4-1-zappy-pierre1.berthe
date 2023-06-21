@@ -45,7 +45,8 @@ void handle_names(zappy_arg_t *zappy_arg_v, int argc, char **argv, int i)
 
 zappy_arg_t zappy_arg_init(int argc, char **argv)
 {
-    zappy_arg_t zappy_arg_v = {BASE_PORT, BASE_WIDTH, BASE_HEIGHT, NULL, BASE_CLIENTS_NB, BASE_FREQ, 0};
+    zappy_arg_t zappy_arg_v = {BASE_PORT, BASE_WIDTH, BASE_HEIGHT,
+        NULL, BASE_CLIENTS_NB, BASE_FREQ, 0};
     INITIALIZE_NAMES_ARRAY
 
     for (int i = 1; i < argc; i++) {

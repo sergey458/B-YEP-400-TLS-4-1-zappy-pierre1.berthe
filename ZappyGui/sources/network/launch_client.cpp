@@ -17,6 +17,7 @@
 #include <stdexcept>
 #include <iostream>
 #include "client_network.hpp"
+#include "graphic.hpp"
 #include "utils.hpp"
 
 namespace ZappyGui

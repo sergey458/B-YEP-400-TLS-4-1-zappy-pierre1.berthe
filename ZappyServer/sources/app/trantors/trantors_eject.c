@@ -63,7 +63,7 @@ bool eject(trantor_t **trantors,trantor_t *trantor,
     int tmpx = trantor->x;
     int tmpy = trantor->y;
 
-    for (int i = 0; i != my_map->nb_clients; i++) {
+    for (int i = 0; i != my_map->nb_trantors; i++) {
         if (trantors[i] == NULL)
             continue;
         if (tmpx == trantors[i]->x && trantors[i]->y == tmpy) {

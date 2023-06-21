@@ -28,10 +28,21 @@ static int does_team_exist(char *team_name, data_t *data)
     return 0;
 }
 
+static void set_gui_client(data_t *data)
+{
+    client_t *client = data->clients[data->current_client_index];
+
+    printf("New graphic client\n");
+    client->type = GRAPHIC;
+    client->is_init = 1;
+    send_gui_handshake(data);
+}
+
 static void set_ai_client(data_t *data)
 {
     client_t *client = data->clients[data->current_client_index];
 
+    printf("New AI client\n");
     client->type = AI;
     client->team_name = strdup(client->input);
     client->is_init = 1;
@@ -47,26 +58,17 @@ static int handle_new_client(data_t *data)
     if (client->is_init)
         return -1;
     if (strcmp(client->input, "GRAPHIC") == 0) {
-        printf("New graphic client\n");
-        client->type = GRAPHIC;
-        client->is_init = 1;
-        send_gui_handshake(data);
+        set_gui_client(data);
     } else {
         if (does_team_exist(client->input, data)) {
-            puts("team exist");
-            printf("available slots: %d\n",
-                get_team_available_slots(data, client->input));
-        } else
-            puts("team does not exist");
-        if (does_team_exist(client->input, data) &&
-            get_team_available_slots(data, client->input) > 0) {
-            printf("New AI client\n");
-            set_ai_client(data);
-            send_ai_handshake(data);
+            if (get_team_available_slots(data, client->input) >= 1) {
+                    set_ai_client(data);
+            } else {
+                printf("Team %s is full\n", client->input);
+                send(client->fd, "ko\n", 3, 0);
+            }
         } else {
-            printf("bad ai client, closing connection\n");
             send(client->fd, "ko\n", 3, 0);
-            handle_quit(client);
         }
     }
     return 0;

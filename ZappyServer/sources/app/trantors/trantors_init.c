@@ -46,7 +46,6 @@ static void init_trantors(zappy_arg_t *zappy, trantor_t **trantors)
     }
 }
 
-//TODO fix clientNb
 trantor_t **create_trantors(zappy_arg_t *zappy)
 {
     trantor_t **trantors;

@@ -11,7 +11,7 @@
 #include "trantors.h"
 #include <stdio.h>
 
-void cmd_pin_three(data_t *data, char **response, int i)
+static void cmd_pin_three(data_t *data, char **response, int i)
 {
     sprintf(*response, "pin %d %d %d %d %d %d %d %d %d %d\n",
         data->trantors[i]->id,
@@ -25,7 +25,7 @@ void cmd_pin_three(data_t *data, char **response, int i)
         data->trantors[i]->inventory[THYSTAME]);
 }
 
-size_t cmd_pin_two(data_t *data, char **response, int i)
+static void cmd_pin_two(data_t *data, char **response, int i)
 {
     size_t size = snprintf(*response, 0, "pin %d %d %d %d %d %d %d %d %d %d\n",
         data->trantors[i]->id,
@@ -38,8 +38,6 @@ size_t cmd_pin_two(data_t *data, char **response, int i)
         data->trantors[i]->inventory[PHIRAS],
         data->trantors[i]->inventory[THYSTAME]);
     *response = malloc(sizeof(char) * (size + 1));
-    if (*response == NULL)
-        return 84;
 }
 
 int cmd_pin(data_t *data, char **args)

@@ -86,6 +86,7 @@ static void manage_client_commands(data_t *data)
         if (client->time_units < command->time_units) {
             break;
         }
+        client->time_units -= command->time_units;
         command->func(data, command->args);
         data->trantors[data->current_client_index]->isIncanting = false;
         remove_cmd_from_queue(client);

@@ -49,13 +49,15 @@ namespace ZappyGui
             int read_server_input();
             std::string read_input(const int fd);
             void listen_to_inputs();
-            void get_fd_sets(fd_set *read_fd_set, fd_set *write_fd_set);
+            int get_fd_sets(fd_set *read_fd_set, fd_set *write_fd_set);
+            void send_commands();
 
         private:
             TransmissionDesc _serverTransmission;
             bool _isHandshakeDone = false;
             Graphic _gui;
             std::string _readBuffer;
+            std::chrono::time_point<std::chrono::system_clock> lastUpdate;
     };
 }
 

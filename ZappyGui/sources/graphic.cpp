@@ -7,6 +7,9 @@
 
 #include "../includes/graphic.hpp"
 #include "../includes/gui_struct_define.hpp"
+#include <iostream>
+#include <chrono>
+#include <ctime>
 
 namespace ZappyGui
 {
@@ -22,7 +25,8 @@ namespace ZappyGui
         this->red_team_name = "";
         this->lightgray_team_name = "";
         this->yellow_team_name = "";
-        this->checkBroadcastEvery100 = 0;
+        this->checkBroadcast = 0;
+        this->lastUpdate = std::chrono::system_clock::now();
     }
 
     int Graphic::count_trantor_on_case(int x, int z)
@@ -177,6 +181,15 @@ namespace ZappyGui
             return 1;
         if (this->is_end)
             return 1;
+
+        auto currTime = std::chrono::system_clock::now();
+        std::chrono::duration<double> elapsedSeconds = currTime - lastUpdate;
+
+        if (elapsedSeconds.count() > UPDATE_DELAY) {
+            lastUpdate = currTime;
+            checkBroadcast += 1;
+        }
+
         this->camera_.MoveCamera();
         this->camera_.CheckForRecentering();
         this->window_.StartDrawing();
@@ -186,7 +199,7 @@ namespace ZappyGui
         this->map_.Draw();
 
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
-            if (trantor->isBroadcast && checkBroadcastEvery100 == 99) {
+            if (trantor->isBroadcast && checkBroadcast >= CHECK_BROADCAST_DELAY) {
                 change_trantor_status(trantor->number, BASIC);
                 trantor->isBroadcast = false;
             }
@@ -210,10 +223,9 @@ namespace ZappyGui
         this->camera_.Stop3DMode();
         this->window_.StopDrawing();
 
-        checkBroadcastEvery100 += 1;
-        if (checkBroadcastEvery100 == 100) {
-            checkBroadcastEvery100 = 0;
-        }
+        if (checkBroadcast > CHECK_BROADCAST_DELAY)
+            checkBroadcast = 0;
+
         return 0;
     }
 

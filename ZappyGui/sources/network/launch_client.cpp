@@ -16,6 +16,8 @@
 #include <string>
 #include <stdexcept>
 #include <iostream>
+#include <ctime>
+#include <chrono>
 #include "client_network.hpp"
 #include "graphic.hpp"
 #include "utils.hpp"
@@ -34,6 +36,7 @@ namespace ZappyGui
             return;
         }
         _serverTransmission.fd = sockFd;
+        this->lastUpdate = std::chrono::system_clock::now();
     }
 
     ClientNetwork::~ClientNetwork()

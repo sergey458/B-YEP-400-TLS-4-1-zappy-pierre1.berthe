@@ -8,6 +8,7 @@
 #include "../../../includes/graphic.hpp"
 #include "../../../includes/stringToWords.hpp"
 #include "../../../includes/isStringPosInt.hpp"
+#include "client_network.hpp"
 #include <string>
 
 namespace ZappyGui
@@ -50,6 +51,10 @@ namespace ZappyGui
         if (error_handling_pdr(words) == ERROR)
             return 0;
         this->dep_pdr(std::stoi(words[0]), std::stoi(words[1]));
+
+        auto trantor = this->trantors[std::stoi(words[0])];
+        ClientNetwork::add_output(server_data, "bct " + std::to_string(trantor.x) + " " + std::to_string(trantor.y) + "\n");
+        std::cout << "send [bct " + std::to_string(trantor.x) + " " + std::to_string(trantor.y) + "]\n";
         return 0;
     }
 }

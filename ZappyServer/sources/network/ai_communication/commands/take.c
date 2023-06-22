@@ -55,8 +55,7 @@ int cmd_take(data_t *data, char **args)
         food_type)) {
         add_output(&client, "ok\n");
         send_gui_message(data, food_type);
-
-        } else
+    } else
         add_output(&client, "ko\n");
     return 0;
 }

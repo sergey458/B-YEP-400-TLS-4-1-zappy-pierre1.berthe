@@ -38,6 +38,7 @@
     typedef struct client_s {
         int fd;
         char *input;
+        char *input_buffer;
         char *output;
         char *username;
         char *team_name;

@@ -18,13 +18,13 @@ static void forward_two(trantor_t *trantor, global_map_t *my_map)
         if (trantor->x == my_map->width - 1)
             trantor->x = 0;
         else
-            trantor->x++;
+            (trantor->x) += 1;
     }
     if (trantor->orientation == WEST) {
         if (trantor->x == 0)
             trantor->x = my_map->width - 1;
         else
-            trantor->x--;
+            (trantor->x) -= 1;
     }
 }
 
@@ -34,13 +34,13 @@ bool forward(trantor_t *trantor, global_map_t *my_map)
         if (trantor->y == my_map->height - 1)
             trantor->y = 0;
         else
-            trantor->y++;
+            (trantor->y) += 1;
     }
     if (trantor->orientation == SOUTH) {
         if (trantor->y == 0)
             trantor->y = my_map->height - 1;
         else
-            trantor->y++;
+            (trantor->y) -= 1;
     }
     forward_two(trantor, my_map);
     return true;

@@ -17,8 +17,7 @@ static void destroy_egg(trantor_t **trantors, int i)
 {
     if (trantors[i]->isEgg == false)
         return;
-    free(trantors[i]);
-    trantors[i] = NULL;
+    trantors[i]->is_dead = true;
 }
 
 static void eject_backward_two(trantor_t *trantor, global_map_t *my_map)

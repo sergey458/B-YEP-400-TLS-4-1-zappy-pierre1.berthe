@@ -1,3 +1,4 @@
+import select
 import socket
 
 
@@ -28,6 +29,9 @@ class Client:
 
     def receive(self) -> str:
         while b'\n' not in self.read_buffer:
+            ready, _, _ = select.select([self.sock], [], [], 0.3)
+            if not ready:
+                raise TimeoutError("Server didn't respond in time")
             self.read_buffer += self.sock.recv(1024)
         tmp = self.read_buffer[:self.read_buffer.index(b'\n')]
         self.read_buffer = self.read_buffer[self.read_buffer.index(b'\n') + 1:]

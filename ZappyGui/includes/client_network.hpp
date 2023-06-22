@@ -55,6 +55,7 @@ namespace ZappyGui
         private:
             TransmissionDesc _serverTransmission;
             bool _isHandshakeDone = false;
+            bool _isSocketClosed = false;
             Graphic _gui;
             std::string _readBuffer;
             std::chrono::time_point<std::chrono::system_clock> lastUpdate;

@@ -20,6 +20,8 @@ namespace ZappyGui
 
         status = dprintf(data.fd, flag, data.output.c_str());
         data.output = "";
+        if (status <= 0)
+            throw std::runtime_error("write socket closed");
         return status;
     }
 

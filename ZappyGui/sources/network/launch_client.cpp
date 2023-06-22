@@ -30,6 +30,9 @@ namespace ZappyGui
         struct sockaddr_in my_addr = get_sockaddr(inet_addr(address.c_str()), port);
         int connect_status = connect(sockFd, (const struct sockaddr *) &my_addr,
         sizeof(struct sockaddr_in));
+        _serverTransmission.input = "";
+        _serverTransmission.output = "";
+        _serverTransmission.fd = -1;
 
         if (connect_status != 0) {
             std::cerr << "Couldn't connect to server" << std::string(strerror(errno)) << std::endl;

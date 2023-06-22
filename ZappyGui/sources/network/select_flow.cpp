@@ -45,7 +45,16 @@ namespace ZappyGui
             status += read_server_input();
         }
         if (FD_ISSET(_serverTransmission.fd, &write_fd_set)) {
-            write_outputs(_serverTransmission);
+            try {
+                write_outputs(_serverTransmission);
+            } catch (std::runtime_error &e) {
+                std::cout << e.what() << std::endl;
+                _isSocketClosed = true;
+                return 1;
+            }
+        }
+        if (_isSocketClosed) {
+            return 1;
         }
         send_commands();
         if (status >= 1)

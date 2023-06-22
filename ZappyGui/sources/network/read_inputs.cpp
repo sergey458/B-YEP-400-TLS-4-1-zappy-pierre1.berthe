@@ -45,6 +45,7 @@ namespace ZappyGui
             input = read_input(_serverTransmission.fd);
         } catch (std::runtime_error &e) {
             std::cout << e.what() << std::endl;
+            _isSocketClosed = true;
             return 1;
         }
         if (input.empty())

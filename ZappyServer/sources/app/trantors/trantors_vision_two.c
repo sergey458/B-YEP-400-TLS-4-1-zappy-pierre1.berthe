@@ -102,7 +102,7 @@ char *look(trantor_t *trantor, trantor_t **trantors, global_map_t *my_map)
         }
     }
     size_t len = strlen(look->look);
-    look->look[len - 1] = '\0';
+    look->look[len - 1] = '\n';
     char *tmp = strdup(look->look);
     free_struct(look);
     return tmp;

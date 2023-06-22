@@ -30,7 +30,7 @@ int nb_player_on_tile(trantor_t **trantors, int y,
     int nb_player = 0;
 
     for (int i = 0; i != my_map->nb_trantors; i++) {
-        if (trantors[i] == NULL)
+        if (trantors[i]->isEgg == 1 || trantors[i]->is_dead == true)
             continue;
         if (trantors[i]->x == x && trantors[i]->y == y)
             nb_player++;

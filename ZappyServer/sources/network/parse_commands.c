@@ -18,7 +18,7 @@
 #include "trantors.h"
 #include "team_managment.h"
 
-int does_team_exist(char *team_name, data_t *data)
+static int does_team_exist(char *team_name, data_t *data)
 {
     if (team_name == NULL)
         return 0;
@@ -28,7 +28,7 @@ int does_team_exist(char *team_name, data_t *data)
     return 0;
 }
 
-void set_gui_client(data_t *data)
+static void set_gui_client(data_t *data)
 {
     client_t *client = data->clients[data->current_client_index];
 
@@ -38,7 +38,7 @@ void set_gui_client(data_t *data)
     send_gui_handshake(data);
 }
 
-void set_ai_client(data_t *data)
+static void set_ai_client(data_t *data)
 {
     client_t *client = data->clients[data->current_client_index];
 
@@ -51,7 +51,7 @@ void set_ai_client(data_t *data)
     send_ai_handshake(data);
 }
 
-int handle_new_client(data_t *data)
+static int handle_new_client(data_t *data)
 {
     client_t *client = data->clients[data->current_client_index];
 
@@ -61,7 +61,12 @@ int handle_new_client(data_t *data)
         set_gui_client(data);
     } else {
         if (does_team_exist(client->input, data)) {
-            handle_new_client_two(data, client);
+            if (get_team_available_slots(data, client->input) >= 1) {
+                    set_ai_client(data);
+            } else {
+                printf("Team %s is full\n", client->input);
+                send(client->fd, "ko\n", 3, 0);
+            }
         } else {
             send(client->fd, "ko\n", 3, 0);
         }

@@ -10,6 +10,18 @@
 #include "utils.h"
 #include "trantors.h"
 
+void destroy_command(command_t *command)
+{
+    if (command == NULL) {
+        return;
+    }
+    if (command->name != NULL)
+        free(command->name);
+    if (command->args != NULL)
+        free_word_array(command->args);
+    free(command);
+}
+
 command_t *copy_command(const command_t *command)
 {
     command_t *new_command = malloc(sizeof(command_t));
@@ -60,7 +72,7 @@ void remove_cmd_from_queue(client_t *client)
     client->cmd_queue[CMD_BUFFER_SIZE - 1] = NULL;
 }
 
-void manage_client_commands(data_t *data)
+static void manage_client_commands(data_t *data)
 {
     client_t *client = data->clients[data->current_client_index];
 
@@ -70,8 +82,7 @@ void manage_client_commands(data_t *data)
     }
     data->trantors[data->current_client_index]->isIncanting = true;
     client->time_units += data->add_time_unit;
-    for (const command_t *command = client->cmd_queue[0]; client->cmd_queue[0]
-        != NULL; command = client->cmd_queue[0]) {
+    for (const command_t *command = client->cmd_queue[0]; client->cmd_queue[0] != NULL; command = client->cmd_queue[0]) {
         if (client->time_units < command->time_units) {
             break;
         }

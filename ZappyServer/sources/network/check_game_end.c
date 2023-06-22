@@ -35,6 +35,7 @@ bool check_game_end(data_t *data)
         return false;
     last_team = get_last_team(data);
     puts("Game ended");
+    printf("Team %s won\n", last_team);
     broadcast_gui(data->clients, "seg ");
     broadcast_gui(data->clients, last_team);
     broadcast_gui(data->clients, "\n");

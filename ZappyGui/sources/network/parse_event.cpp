@@ -70,8 +70,6 @@ namespace ZappyGui
                 break;
             }
         }
-        std::cout << "Event: " << evt_name << "." << std::endl;
-        std::cout << "Args: " << args << "." << std::endl;
         if (evt_name == "WELCOME" && this->_isHandshakeDone == false) {
             this->_isHandshakeDone = true;
             add_output(server_data, "GRAPHIC\n");

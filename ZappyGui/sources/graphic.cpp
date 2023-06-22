@@ -154,6 +154,7 @@ namespace ZappyGui
                 if (extra_y < 0) //Should never happen
                     extra_y = 0;
 
+                trantor->orientation = orientation;
                 if (orientation == NORTH) {
                     trantor->nose.cubeX = trantor->x + NOSE_X;
                     trantor->nose.cubeZ = trantor->y;

@@ -13,21 +13,6 @@
 #include "macro.h"
 #include "map_container.h"
 
-bool not_present_in_tab(look_t *look, int x, int y)
-{
-
-    printf("debug1\n");
-    for (int i = 0; i < look->len - 1; i++) {
-        printf("debug2\n");
-        if (look->tabx[i] == x && look->taby[i] == y) {
-            printf("debug3\n");
-            return false;
-        }
-    }
-    look->len++;
-    return true;
-}
-
 int nb_player_on_tile(trantor_t **trantors, int y,
     int x, global_map_t *my_map)
 {

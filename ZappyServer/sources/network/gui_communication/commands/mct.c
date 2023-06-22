@@ -9,7 +9,8 @@
 #include "commands.h"
 #include <stdio.h>
 
-size_t cmd_mct_two(data_t *data, char **args, char **response, int *cord)
+size_t cmd_mct_two(data_t *data, __attribute__((unused)) char **args,
+    char **response, int *cord)
 {
     int x = cord[0];
     int y = cord[1];

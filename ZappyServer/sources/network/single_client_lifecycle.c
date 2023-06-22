@@ -11,6 +11,7 @@ void init_single_client(client_t **client)
 {
     (*client)->fd = -1;
     (*client)->input = NULL;
+    (*client)->input_buffer = NULL;
     (*client)->output = strdup("");
     (*client)->username = NULL;
     (*client)->team_name = NULL;
@@ -29,6 +30,8 @@ void close_single_client(client_t *client)
         free(client->username);
     if (client->input != NULL)
         free(client->input);
+    if (client->input_buffer != NULL)
+        free(client->input_buffer);
     if (client->output != NULL)
         free(client->output);
     if (client->team_name != NULL)

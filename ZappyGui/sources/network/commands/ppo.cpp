@@ -30,15 +30,15 @@ namespace ZappyGui
         std::vector<std::string> words = stringToWords(args);
 
         if (error_handling_ppo(words) == 84)
-            return 84;
+            return 0;
 
         int number = stoi(words[0]);
         int xTile = stoi(words[1]);
         int yTile = stoi(words[2]);
         int orientation = stoi(words[3]);
 
-        change_trantor_orientation(number, orientation);
         this->move_trantor(number, xTile, yTile);
+        change_trantor_orientation(number, orientation);
         return 0;
     }
 }

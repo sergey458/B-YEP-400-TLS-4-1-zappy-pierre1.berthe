@@ -34,9 +34,6 @@ static void send_trantor_info(trantor_t *trantor, int index, client_t **clients)
 // pnw n X Y O L N
 void pnw(data_t *data)
 {
-    for (int i = 0; data->trantors[i] != NULL; i++) {
-        if (data->trantors[i]->isEgg == true)
-            continue;
-        send_trantor_info(data->trantors[i], i, data->clients);
-    }
+    send_trantor_info(data->trantors[data->current_client_index],
+        data->current_client_index, data->clients);
 }

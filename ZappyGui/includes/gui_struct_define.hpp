@@ -99,4 +99,8 @@
 #define SUCCESS 0
 #define ERROR 84
 
+//Time
+#define UPDATE_DELAY 1
+#define CHECK_BROADCAST_DELAY 5
+
 #endif //ZAPPYGUI_GUI_STRUCT_DEFINE_HPP

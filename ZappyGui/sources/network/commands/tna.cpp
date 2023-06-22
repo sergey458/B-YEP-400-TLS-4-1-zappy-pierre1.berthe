@@ -23,7 +23,7 @@ namespace ZappyGui
         int lock = 0;
 
         if (error_handling_tna(words) == 84)
-            return 84;
+            return 0;
         if (blue_team_name == "") {
             blue_team_name = words[0];
             lock = 1;

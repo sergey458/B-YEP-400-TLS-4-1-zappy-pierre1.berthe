@@ -44,7 +44,6 @@ int cmd_pin(data_t *data, char **args)
 {
     client_t *client = data->clients[data->current_client_index];
     char *response = NULL;
-    size_t size = 0;
 
     if (args == NULL || word_array_len(args) != 1 || !is_int(args[0]))
         return error_cmd_parameter(data);

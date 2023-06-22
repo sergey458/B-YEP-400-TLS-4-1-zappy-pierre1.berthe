@@ -9,6 +9,8 @@
     #define ZAPPYGUI_GUI_STRUCT_HPP
     #include <iostream>
     #include <raylib.h>
+    #include <chrono>
+    #include <ctime>
     #include "window.hpp"
     #include "text.hpp"
     #include "camera.hpp"
@@ -81,7 +83,7 @@ namespace ZappyGui
             // @brief Create an item on the map
             // @param x, y, z : position of the item
             // @param item_type : type of the item (Food, Linemate, etc...)
-            void create_item(int x, int z, Color item_type); 
+            void create_item(int x, int z, Color item_type);
 
             // @brief Delete an item on the map
             // @param x, y, z : position of the item
@@ -165,7 +167,9 @@ namespace ZappyGui
 
             bool is_end;
 
-            int checkBroadcastEvery100;
+            int checkBroadcast;
+            std::chrono::time_point<std::chrono::system_clock> lastUpdate;
+            std::vector<int> connected_players;
     };
 
     bool compare_color(Color color1, Color color2);

@@ -24,7 +24,7 @@ namespace ZappyGui
         std::vector<std::string> words = stringToWords(args);
 
         if (error_handling_pbc(words, server_data) == 84)
-            return 84;
+            return 0;
 
         int number = stoi(words[0]);
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {

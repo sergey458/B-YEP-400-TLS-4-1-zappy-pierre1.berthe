@@ -24,6 +24,7 @@
 
     #define MAX_CONNECTIONS 1000
     #define CMD_BUFFER_SIZE 11
+    #define TIME_BEFORE_EXIT 5
 
     typedef struct global_map_s global_map_t;
     typedef struct command_s command_t;
@@ -38,6 +39,7 @@
     typedef struct client_s {
         int fd;
         char *input;
+        char *input_buffer;
         char *output;
         char *username;
         char *team_name;

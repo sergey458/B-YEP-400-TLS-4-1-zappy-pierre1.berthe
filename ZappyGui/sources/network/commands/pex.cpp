@@ -8,6 +8,7 @@
 #include "../../../includes/isStringPosInt.hpp"
 #include "../../../includes/stringToWords.hpp"
 #include "../../../includes/gui_struct_define.hpp"
+#include "client_network.hpp"
 
 namespace ZappyGui
 {
@@ -31,6 +32,14 @@ namespace ZappyGui
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
             if (trantor->number == number) {
                 change_trantor_status(number, EXPULTION);
+            }
+        }
+        for (auto trantor : this->trantors) {
+            if (trantor.x == this->trantors[number].x && trantor.y == this->trantors[number].y) {
+                if (trantor.is_alive == true) {
+                    ClientNetwork::add_output(server_data, "ppo " + std::to_string(trantor.number) + "\n");
+                    std::cout << "send [ppo " + std::to_string(trantor.number) + "]\n";
+                }
             }
         }
         return 0;

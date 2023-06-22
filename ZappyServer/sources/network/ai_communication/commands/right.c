@@ -12,8 +12,6 @@
 int cmd_right(data_t *data, char **args)
 {
     client_t *client = data->clients[data->current_client_index];
-    char *response = NULL;
-    size_t size = 0;
 
     if (args != NULL)
         return error_cmd_parameter(data);

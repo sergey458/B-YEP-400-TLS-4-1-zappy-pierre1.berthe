@@ -7,6 +7,9 @@
 
 #include "../includes/graphic.hpp"
 #include "../includes/gui_struct_define.hpp"
+#include <iostream>
+#include <chrono>
+#include <ctime>
 
 namespace ZappyGui
 {
@@ -16,13 +19,14 @@ namespace ZappyGui
         this->camera_.SetFPS(60);
         this->window_.init(this->window_.screenWidth, this->window_.screenHeight, this->window_.title);
 
-        int time_unit = 0;
-        bool is_end = false;
-        blue_team_name = "";
-        red_team_name = "";
-        lightgray_team_name = "";
-        yellow_team_name = "";
-        checkBroadcastEvery100 = 0;
+        this->time_unit = 0;
+        this->is_end = false;
+        this->blue_team_name = "";
+        this->red_team_name = "";
+        this->lightgray_team_name = "";
+        this->yellow_team_name = "";
+        this->checkBroadcast = 0;
+        this->lastUpdate = std::chrono::system_clock::now();
     }
 
     int Graphic::count_trantor_on_case(int x, int z)
@@ -150,21 +154,22 @@ namespace ZappyGui
                 if (extra_y < 0) //Should never happen
                     extra_y = 0;
 
+                trantor->orientation = orientation;
                 if (orientation == NORTH) {
-                    trantor->nose.cubeX = trantor->x + NOSE_X;
+                    trantor->nose.cubeX = trantor->x - NOSE_X;
                     trantor->nose.cubeZ = trantor->y;
                     trantor->nose.cubeY = TRANTOR_Y + extra_y;
                 } if (orientation == EAST) {
                     trantor->nose.cubeX = trantor->x;
-                    trantor->nose.cubeZ = trantor->y + NOSE_Z;
+                    trantor->nose.cubeZ = trantor->y - NOSE_Z;
                     trantor->nose.cubeY = TRANTOR_Y + extra_y;
                 } if (orientation == SOUTH) {
-                    trantor->nose.cubeX = trantor->x - NOSE_X;
+                    trantor->nose.cubeX = trantor->x + NOSE_X;
                     trantor->nose.cubeZ = trantor->y;
                     trantor->nose.cubeY = TRANTOR_Y + extra_y;
                 } if (orientation == WEST) {
                     trantor->nose.cubeX = trantor->x;
-                    trantor->nose.cubeZ = trantor->y - NOSE_Z;
+                    trantor->nose.cubeZ = trantor->y + NOSE_Z;
                     trantor->nose.cubeY = TRANTOR_Y + extra_y;
                 }
             }
@@ -175,6 +180,17 @@ namespace ZappyGui
     {
         if (WindowShouldClose())
             return 1;
+        if (this->is_end)
+            return 1;
+
+        auto currTime = std::chrono::system_clock::now();
+        std::chrono::duration<double> elapsedSeconds = currTime - lastUpdate;
+
+        if (elapsedSeconds.count() > UPDATE_DELAY) {
+            lastUpdate = currTime;
+            checkBroadcast += 1;
+        }
+
         this->camera_.MoveCamera();
         this->camera_.CheckForRecentering();
         this->window_.StartDrawing();
@@ -184,7 +200,7 @@ namespace ZappyGui
         this->map_.Draw();
 
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
-            if (trantor->isBroadcast && checkBroadcastEvery100 == 99) {
+            if (trantor->isBroadcast && checkBroadcast >= CHECK_BROADCAST_DELAY) {
                 change_trantor_status(trantor->number, BASIC);
                 trantor->isBroadcast = false;
             }
@@ -208,10 +224,9 @@ namespace ZappyGui
         this->camera_.Stop3DMode();
         this->window_.StopDrawing();
 
-        checkBroadcastEvery100 += 1;
-        if (checkBroadcastEvery100 == 100) {
-            checkBroadcastEvery100 = 0;
-        }
+        if (checkBroadcast > CHECK_BROADCAST_DELAY)
+            checkBroadcast = 0;
+
         return 0;
     }
 
@@ -308,6 +323,10 @@ namespace ZappyGui
 
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
             if (trantor->number == nb) {
+                if (trantor->is_alive == false)
+                    return;
+                if (trantor->x == x && trantor->y == z)
+                    return;
                 old_height = trantor->height;
                 old_x = trantor->x;
                 old_z = trantor->y;

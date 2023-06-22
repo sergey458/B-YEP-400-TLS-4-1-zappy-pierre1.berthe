@@ -18,13 +18,21 @@ namespace ZappyGui
     {
         char buff[1024];
         int size = 0;
+        std::string return_val = "";
 
         size = read(fd, buff, 1024);
+        if (size <= -1)
+            throw std::runtime_error("read socket closed");
         if (size == 0) {
             return nullptr;
         }
         buff[size] = '\0';
-        return std::string(buff);
+        try {
+            return_val = std::string(buff);
+        } catch (std::exception &e) {
+            throw std::runtime_error("read socket closed");
+        }
+        return return_val;
     }
 
     int ClientNetwork::read_server_input()
@@ -33,7 +41,13 @@ namespace ZappyGui
         std::vector<std::string> events;
         int status = 0;
 
-        input = read_input(_serverTransmission.fd);
+        try {
+            input = read_input(_serverTransmission.fd);
+        } catch (std::runtime_error &e) {
+            std::cout << e.what() << std::endl;
+            _isSocketClosed = true;
+            return 1;
+        }
         if (input.empty())
             return 0;
         std::cout << input<< "." << std::endl;

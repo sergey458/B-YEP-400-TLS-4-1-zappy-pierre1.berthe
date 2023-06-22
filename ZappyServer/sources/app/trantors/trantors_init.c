@@ -29,6 +29,7 @@ static void init_trantors(zappy_arg_t *zappy, trantor_t **trantors)
     clients_nb = word_array_len(zappy->names) * zappy->clientsNb;
     for (int i = 0; i < clients_nb; i++) {
         trantors[i]->isEgg = true;
+        trantors[i]->id = i;
         trantors[i]->x = rand() % zappy->width;
         trantors[i]->y = rand() % zappy->height;
         trantors[i]->orientation = rand() % 4;

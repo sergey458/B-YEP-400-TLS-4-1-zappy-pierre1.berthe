@@ -323,6 +323,10 @@ namespace ZappyGui
 
         for (auto trantor = this->trantors.begin(); trantor != this->trantors.end(); ++trantor) {
             if (trantor->number == nb) {
+                if (trantor->is_alive == false)
+                    return;
+                if (trantor->x == x && trantor->y == z)
+                    return;
                 old_height = trantor->height;
                 old_x = trantor->x;
                 old_z = trantor->y;

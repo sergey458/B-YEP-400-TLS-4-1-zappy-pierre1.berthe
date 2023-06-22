@@ -17,7 +17,9 @@ int cmd_look(data_t *data, char **args)
         return error_cmd_parameter(data);
     char *msg = look(data->trantors[data->current_client_index],
         data->trantors, data->map);
+    add_output(&client, "[");
     add_output(&client, msg);
+    add_output(&client, "]\n");
     if (msg != NULL)
         free(msg);
     return 0;

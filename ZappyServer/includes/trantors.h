@@ -32,8 +32,6 @@ typedef struct trantor_s {
 typedef struct look_s {
     int len;
     char *look;
-    int *tabx;
-    int *taby;
     int i;
     int k;
 } look_t;

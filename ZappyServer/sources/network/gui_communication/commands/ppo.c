@@ -11,7 +11,8 @@
 #include "trantors.h"
 #include <stdio.h>
 
-size_t ppo_two(data_t *data, char **args, char **response, int i)
+size_t ppo_two(data_t *data, __attribute__((unused)) char **args,
+    char **response, int i)
 {
     size_t size = snprintf(*response, 0, "ppo %d %d %d %d\n",
         data->trantors[i]->id,

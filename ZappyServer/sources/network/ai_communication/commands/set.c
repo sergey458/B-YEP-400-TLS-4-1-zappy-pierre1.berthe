@@ -41,8 +41,6 @@ static void send_gui_message(data_t *data)
 int cmd_set(data_t *data, char **args)
 {
     client_t *client = data->clients[data->current_client_index];
-    char *response = NULL;
-    size_t size = 0;
     int food_type = -1;
 
     if (args == NULL || word_array_len(args) != 1)

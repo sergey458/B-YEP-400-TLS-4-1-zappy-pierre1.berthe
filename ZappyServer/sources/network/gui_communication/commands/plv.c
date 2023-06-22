@@ -11,7 +11,8 @@
 #include "trantors.h"
 #include <stdio.h>
 
-size_t plv_two(data_t *data, char **args, char **response, int i)
+size_t plv_two(data_t *data, __attribute__((unused)) char **args,
+    char **response, int i)
 {
     size_t size = snprintf(*response, 0, "plv %d %d\n",
         data->trantors[i]->id, data->trantors[i]->level);

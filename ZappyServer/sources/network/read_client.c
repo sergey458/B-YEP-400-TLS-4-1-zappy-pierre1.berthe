@@ -70,16 +70,17 @@ void read_selected_client(data_t *data)
     client_t *cli = data->clients[data->current_client_index];
 
     size = read(cli->fd, buffer, 1024);
-    if (size > 0) {
-        buffer[size] = '\0';
-        bufferize_cmd(cli, buffer, size);
-        while (cli->input != NULL) {
-            parse_command(data);
-            free(cli->input);
-            cli->input = NULL;
-            bufferize_cmd(cli, NULL, 0);
-        }
-    } else if (size == 0) {
+    if (size == 0) {
         handle_quit(cli);
+        return;
+    }
+    buffer[size] = '\0';
+    bufferize_cmd(cli, buffer, size);
+    while (cli->input != NULL) {
+        if (strlen(cli->input) != 0)
+            parse_command(data);
+        free(cli->input);
+        cli->input = NULL;
+        bufferize_cmd(cli, NULL, 0);
     }
 }

@@ -37,8 +37,8 @@ namespace ZappyGui
         int yTile = stoi(words[2]);
         int orientation = stoi(words[3]);
 
-        change_trantor_orientation(number, orientation);
         this->move_trantor(number, xTile, yTile);
+        change_trantor_orientation(number, orientation);
         return 0;
     }
 }

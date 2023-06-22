@@ -26,7 +26,12 @@ typedef struct trantor_s {
     int isIncanting;
     int is_dead;
     size_t life_tu;
-    enum {NORTH, EAST, SOUTH, WEST} orientation;
+    enum dir {
+        NORTH = 1,
+        EAST = 2,
+        SOUTH = 3,
+        WEST = 4,
+    } orientation;
 } trantor_t;
 
 typedef struct look_s {

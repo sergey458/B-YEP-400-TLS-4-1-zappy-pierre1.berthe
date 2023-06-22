@@ -29,8 +29,7 @@ void look_south(trantor_t *trantor, trantor_t **trantors,
         if (trantor->x - look->k < 0) {
             cord[0] = my_map->width + trantor->x - look->k;
         }
-        if (not_present_in_tab(look, x, y) == true)
-            look_entities(trantors, my_map, cord, look);
+        look_entities(trantors, my_map, cord, look);
     }
 }
 
@@ -50,8 +49,7 @@ void look_east(trantor_t *trantor, trantor_t **trantors,
             int y = my_map->height + trantor->y + look->k;
         }
         int cord[2] = {x, y};
-        if (not_present_in_tab(look, x, y) == true)
-            look_entities(trantors, my_map, cord, look);
+        look_entities(trantors, my_map, cord, look);
     }
 }
 
@@ -71,8 +69,7 @@ void look_west(trantor_t *trantor, trantor_t **trantors,
             int y = trantor->y - look->k - my_map->height;
         }
         int cord[2] = {x, y};
-        if (not_present_in_tab(look, x, y) == true)
-            look_entities(trantors, my_map, cord, look);
+        look_entities(trantors, my_map, cord, look);
     }
 }
 
@@ -103,6 +100,8 @@ char *look(trantor_t *trantor, trantor_t **trantors, global_map_t *my_map)
     }
     size_t len = strlen(look->look);
     look->look[len - 1] = '\n';
+    look->look[len] = '\0';
+    printf("%s\n", look->look);
     char *tmp = strdup(look->look);
     free_struct(look);
     return tmp;

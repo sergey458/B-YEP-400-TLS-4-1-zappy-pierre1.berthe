@@ -15,8 +15,12 @@
 
 bool not_present_in_tab(look_t *look, int x, int y)
 {
-    for (int i = 0; i < look->len; i++) {
-        if (look->tabx[look->len] == x && look->taby[look->len] == y) {
+
+    printf("debug1\n");
+    for (int i = 0; i < look->len - 1; i++) {
+        printf("debug2\n");
+        if (look->tabx[i] == x && look->taby[i] == y) {
+            printf("debug3\n");
             return false;
         }
     }
@@ -78,7 +82,6 @@ void look_north(trantor_t *trantor, trantor_t **trantors,
         if (trantor->x + look->k < 0) {
             int x = my_map->width + trantor->x + look->k;
         }
-        if (not_present_in_tab(look, cord[0], cord[1]) == true)
-            look_entities(trantors, my_map, cord, look);
+        look_entities(trantors, my_map, cord, look);
     }
 }

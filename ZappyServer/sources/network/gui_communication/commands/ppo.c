@@ -28,16 +28,13 @@ int cmd_ppo(data_t *data, char **args)
 {
     client_t *client = data->clients[data->current_client_index];
     char *response = NULL;
-    size_t size = 0;
     if (args == NULL || word_array_len(args) != 1 || !is_int(args[0]))
         return error_cmd_parameter(data);
     for (int i = 0; i < data->map->nb_trantors; i++) {
         if (data->trantors[i] == NULL)
             continue;
         if (data->trantors[i]->id == atoi(args[0])) {
-            size = ppo_two(data, args, &response, i);
-            if (size == 84)
-                return 84;
+            size_t size = ppo_two(data, args, &response, i);
             sprintf(response, "ppo %d %d %d %d\n",
                 data->trantors[i]->id,
                 data->trantors[i]->x, data->trantors[i]->y,

@@ -38,8 +38,6 @@ int cmd_mct(data_t *data, char **args)
         for (int x = 0; x < data->map->width; x++) {
             int cord[2] = {x, y};
             size_t size = cmd_mct_two(data, args, &response, cord);
-            if (size == 84)
-                return 84;
             sprintf(response, "bct %d %d %d %d %d %d %d %d %d\n",
                 x, y,
                 data->map->map[y][x]->food, data->map->map[y][x]->linemate,

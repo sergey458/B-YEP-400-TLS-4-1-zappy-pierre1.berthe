@@ -156,20 +156,20 @@ namespace ZappyGui
 
                 trantor->orientation = orientation;
                 if (orientation == NORTH) {
-                    trantor->nose.cubeX = trantor->x + NOSE_X;
+                    trantor->nose.cubeX = trantor->x - NOSE_X;
                     trantor->nose.cubeZ = trantor->y;
                     trantor->nose.cubeY = TRANTOR_Y + extra_y;
                 } if (orientation == EAST) {
                     trantor->nose.cubeX = trantor->x;
-                    trantor->nose.cubeZ = trantor->y + NOSE_Z;
+                    trantor->nose.cubeZ = trantor->y - NOSE_Z;
                     trantor->nose.cubeY = TRANTOR_Y + extra_y;
                 } if (orientation == SOUTH) {
-                    trantor->nose.cubeX = trantor->x - NOSE_X;
+                    trantor->nose.cubeX = trantor->x + NOSE_X;
                     trantor->nose.cubeZ = trantor->y;
                     trantor->nose.cubeY = TRANTOR_Y + extra_y;
                 } if (orientation == WEST) {
                     trantor->nose.cubeX = trantor->x;
-                    trantor->nose.cubeZ = trantor->y - NOSE_Z;
+                    trantor->nose.cubeZ = trantor->y + NOSE_Z;
                     trantor->nose.cubeY = TRANTOR_Y + extra_y;
                 }
             }
